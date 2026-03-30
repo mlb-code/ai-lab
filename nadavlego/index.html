@@ -389,7 +389,36 @@
     margin-top: 3rem;
   }
 
-  @media (max-width: 640px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+  /* ===== CAROUSEL DOTS & COUNTER ===== */
+  .carousel-controls {
+    display: none;
+    text-align: center;
+    margin-top: 1rem;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+  }
+  .carousel-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s, transform 0.3s;
+    padding: 0;
+  }
+  .carousel-dot.active {
+    background: var(--yellow);
+    transform: scale(1.3);
+  }
+  .carousel-counter {
+    display: none;
+    text-align: center;
+    margin-top: 0.5rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
 
   .gallery-card {
     border-radius: 16px;
@@ -617,8 +646,6 @@
     justify-content: center;
   }
 
-  @media (max-width: 700px) { .location-grid { grid-template-columns: 1fr; } }
-
   .location-map {
     background: rgba(255,255,255,0.04);
     border: 1px solid rgba(255,255,255,0.1);
@@ -715,6 +742,9 @@
   .hamburger.active span:nth-child(2) { opacity: 0; }
   .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
 
+  /* ===== GLOBAL MOBILE IMAGE SAFETY ===== */
+  img { max-width: 100%; height: auto; }
+
   /* ===== TABLET (max 1024px) ===== */
   @media (max-width: 1024px) {
     .activities-grid { grid-template-columns: repeat(2, 1fr); }
@@ -725,17 +755,20 @@
     .stat-num { font-size: 2.2rem; }
     .about-photo-wrap { width: 220px; height: 260px; }
     .lightbox-nav { width: 44px; height: 44px; font-size: 2.2rem; }
+    .about-grid { gap: 2.5rem !important; }
   }
 
   /* ===== MOBILE (max 768px) ===== */
   @media (max-width: 768px) {
-    .hamburger { display: flex; }
+    /* --- Hamburger Nav --- */
+    .hamburger { display: flex; min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
     .nav-links {
       display: none;
       position: fixed;
       top: 0; right: 0;
       width: 260px;
       height: 100vh;
+      height: 100dvh;
       background: rgba(26,26,46,0.98);
       backdrop-filter: blur(16px);
       flex-direction: column;
@@ -744,11 +777,12 @@
       z-index: 101;
       box-shadow: -4px 0 30px rgba(0,0,0,0.5);
       border-left: 1px solid rgba(255,215,0,0.15);
+      overflow-y: auto;
     }
     .nav-links.open { display: flex; }
     .nav-links li { padding: 0.75rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); }
-    .nav-links a { font-size: 1.1rem; }
-    .nav-cta { text-align: center; margin-top: 0.5rem; }
+    .nav-links a { font-size: 1.1rem; min-height: 44px; display: flex; align-items: center; }
+    .nav-cta { text-align: center; margin-top: 0.5rem; min-height: 44px; justify-content: center; }
     .mobile-overlay {
       display: none;
       position: fixed;
@@ -758,20 +792,85 @@
     }
     .mobile-overlay.active { display: block; }
 
-    .activities-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    .hero-images-strip { grid-template-columns: repeat(2, 1fr); }
-    .form-grid { grid-template-columns: 1fr; }
-    .register-box { padding: 2rem 1.5rem; }
+    /* --- Hero --- */
+    .hero { padding: 5.5rem 1.25rem 3rem; }
+    h1 { font-size: clamp(2rem, 7vw, 3.5rem); }
+    .hero-sub { font-size: 1rem; }
+    .hero-images-strip { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
+
+    /* --- About section --- */
+    .about-grid {
+      grid-template-columns: 1fr !important;
+      gap: 2rem !important;
+      text-align: center;
+    }
+    .about-grid .section-sub { margin-left: auto; margin-right: auto; }
+    .about-photo-wrap { width: 200px; height: 240px; margin: 0 auto 1.5rem; }
+
+    /* --- Stats --- */
     .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .stat-num { font-size: 2rem; }
+
+    /* --- Activities --- */
+    .activities-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .activity-card { padding: 1.5rem; }
+    .activity-title { font-size: 1.05rem; }
+    .activity-desc { font-size: 0.88rem; }
+
+    /* --- Gallery Carousel --- */
+    .gallery-grid {
+      display: flex !important;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      gap: 1rem;
+      padding-bottom: 0.5rem;
+      scrollbar-width: none;
+    }
+    .gallery-grid::-webkit-scrollbar { display: none; }
+    .gallery-card {
+      min-width: 280px;
+      max-width: 300px;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+    }
+    .gallery-info-title { white-space: normal; word-break: break-word; }
+    .gallery-info-desc { min-height: auto; font-size: 0.82rem; }
+    .carousel-controls { display: flex; }
+    .carousel-counter { display: block; }
+
+    /* --- Timeline --- */
     .timeline { padding-right: 1.5rem; }
     .timeline-dot { right: -1.7rem; width: 14px; height: 14px; }
+    .timeline-title { font-size: 1.05rem; }
+
+    /* --- Registration --- */
+    .form-grid { grid-template-columns: 1fr; }
+    .register-box { padding: 2rem 1.5rem; }
+    .submit-btn { min-height: 48px; }
+
+    /* --- Location --- */
     .location-map { height: 200px; }
-    .about-photo-wrap { width: 200px; height: 240px; margin: 0 auto 1.5rem; }
+    .location-grid { flex-direction: column; gap: 1.5rem; }
+
+    /* --- Schedule --- */
     .schedule-img-slot { aspect-ratio: 4/3; }
+
+    /* --- Section titles --- */
+    .section-title { font-size: clamp(1.5rem, 5vw, 2.2rem); }
+    .section-sub { font-size: 0.95rem; }
+
+    /* --- Buttons touch targets --- */
+    .btn-primary, .btn-secondary { min-height: 48px; padding: 0.85rem 1.8rem; font-size: 1rem; }
+
+    /* --- Lightbox --- */
     .lightbox-nav { width: 40px; height: 40px; font-size: 2rem; }
     .lightbox-prev { left: 0.75rem; }
     .lightbox-next { right: 0.75rem; }
+
+    /* --- Prevent horizontal scroll --- */
+    body { overflow-x: hidden; }
+    .hero, section, footer, nav { max-width: 100vw; overflow-x: hidden; }
   }
 
   /* ===== SMALL MOBILE (max 480px) ===== */
@@ -779,28 +878,58 @@
     nav { padding: 0.6rem 0.75rem; }
     .nav-logo { font-size: 1.1rem; }
     section { padding: 2.5rem 1rem; }
-    .hero { padding: 5rem 1rem 3rem; }
+    .hero { padding: 5rem 1rem 2.5rem; min-height: auto; }
+    h1 { font-size: clamp(1.7rem, 6.5vw, 2.8rem); margin-bottom: 1rem; }
+    .hero-sub { font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .hero-badge { font-size: 0.8rem; padding: 0.35rem 0.9rem; margin-bottom: 1rem; }
+
+    /* --- Buttons stack vertically --- */
+    .hero-btns { flex-direction: column; align-items: stretch; }
+    .btn-primary, .btn-secondary { padding: 0.85rem 1.5rem; font-size: 0.95rem; width: 100%; justify-content: center; }
+
+    /* --- Activities 1 column --- */
     .activities-grid { grid-template-columns: 1fr; gap: 1rem; }
-    .activity-card { padding: 1.5rem; }
-    .gallery-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .activity-card { padding: 1.25rem; }
+    .activity-icon { font-size: 2rem; }
+    .activity-title { font-size: 1rem; }
+    .activity-desc { font-size: 0.85rem; }
+
+    /* --- Gallery carousel smaller cards --- */
+    .gallery-card { min-width: 240px; max-width: 260px; }
     .gallery-info { padding: 0.75rem; }
+    .gallery-info-title { font-size: 0.85rem; }
+    .gallery-info-desc { font-size: 0.82rem; min-height: auto; }
+
+    /* --- Hero images --- */
     .hero-images-strip { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+
+    /* --- Stats --- */
     .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .stat-item { padding: 1.25rem 0.75rem; }
-    .stat-num { font-size: 2rem; }
+    .stat-num { font-size: 1.8rem; }
+    .stat-label { font-size: 0.82rem; }
+
+    /* --- About --- */
+    .about-photo-wrap { width: 180px; height: 220px; }
+
+    /* --- Registration --- */
     .register-box { padding: 1.5rem 1rem; border-radius: 16px; }
     .submit-btn { font-size: 1rem; padding: 0.85rem; }
-    .btn-primary, .btn-secondary { padding: 0.75rem 1.5rem; font-size: 0.95rem; width: 100%; justify-content: center; }
-    .hero-btns { flex-direction: column; align-items: stretch; }
-    .section-title { font-size: clamp(1.5rem, 6vw, 2rem); }
-    .section-sub { font-size: 0.95rem; }
-    .about-photo-wrap { width: 180px; height: 220px; }
+
+    /* --- Timeline --- */
     .timeline-item { padding-right: 1.2rem; }
     .timeline-title { font-size: 1rem; }
     .timeline-desc { font-size: 0.85rem; }
+
+    /* --- Location --- */
     .location-map { height: 180px; font-size: 2.5rem; }
+    .location-info p { font-size: 0.92rem; }
+
+    /* --- Footer --- */
     footer { padding: 1.5rem 1rem; }
     .footer-logo { font-size: 1.2rem; }
+
+    /* --- Lightbox --- */
     .lightbox-close { top: 0.75rem; left: 0.75rem; width: 40px; height: 40px; font-size: 1.5rem; }
     .lightbox-counter { font-size: 0.8rem; bottom: 1rem; }
   }
@@ -809,12 +938,19 @@
   @media (max-width: 360px) {
     .nav-logo { font-size: 1rem; }
     .nav-logo svg { width: 40px; height: 20px; }
-    .hero { padding: 4.5rem 0.75rem 2.5rem; }
+    .hero { padding: 4.5rem 0.75rem 2rem; }
+    h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); }
     .hero-badge { font-size: 0.75rem; padding: 0.3rem 0.8rem; }
     .stats-grid { grid-template-columns: 1fr; }
     .hero-images-strip { gap: 0.4rem; }
     .gallery-info-title { font-size: 0.8rem; }
     .gallery-info-desc { font-size: 0.78rem; min-height: auto; }
+    .activity-card { padding: 1rem; }
+    .register-box { padding: 1.25rem 0.75rem; }
+    .about-photo-wrap { width: 160px; height: 200px; }
+    .section-title { font-size: clamp(1.3rem, 5.5vw, 1.8rem); }
+    .timeline { padding-right: 1.2rem; }
+    .timeline-dot { right: -1.5rem; width: 12px; height: 12px; }
   }
 
   /* Success message */
@@ -1072,10 +1208,6 @@
     transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
   }
 
-  @media (max-width: 640px) {
-    .hero-images-strip { grid-template-columns: repeat(2, 1fr); }
-  }
-
   /* ===== ABOUT PHOTO ===== */
   .about-photo-wrap {
     width: 280px;
@@ -1187,7 +1319,7 @@
 <!-- ABOUT -->
 <section id="about" style="background: linear-gradient(180deg, var(--dark) 0%, #0D1B2A 100%); padding: 5rem 0;">
 <div class="container">
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+<div class="about-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
 <!-- Text -->
 <div class="reveal">
 <span class="section-tag">אודות</span>
