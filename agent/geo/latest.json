@@ -1,10 +1,10 @@
 {
-  "month": "2026-11",
-  "report": "agent/geo/reports/דוח-GEO-2026-11.md",
-  "summary": "agent/geo/results/2026-11/summary.json",
-  "generatedAt": "2026-11-01T13:13:53.993Z",
+  "month": "2026-12",
+  "report": "agent/geo/reports/דוח-GEO-2026-12.md",
+  "summary": "agent/geo/results/2026-12/summary.json",
+  "generatedAt": "2026-12-02T02:01:44.118Z",
   "mentionRate": 0.375,
-  "totalCost": 1.86,
+  "totalCost": 2.197,
   "missingKeys": [
     "perplexity",
     "xai"
