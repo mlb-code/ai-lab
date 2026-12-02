@@ -1,0 +1,1532 @@
+{
+  "month": "2026-12",
+  "generatedAt": "2026-12-02T02:01:44.118Z",
+  "runsPerQuestion": 3,
+  "engines": {
+    "openai": {
+      "label": "ChatGPT (OpenAI)",
+      "model": "gpt-4.1-mini",
+      "runs": 0,
+      "errors": 36,
+      "fatal": null,
+      "mentionedRuns": 0,
+      "mentionRate": 0,
+      "questionsWith": 0,
+      "questionsTotal": 12,
+      "citedRuns": 0,
+      "seenInResultsRuns": 0,
+      "searchedRuns": 0,
+      "avgPosition": null,
+      "firstPlaceRuns": 0,
+      "cost": 0,
+      "byQuestion": {
+        "q01": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q02": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q03": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q04": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q05": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q06": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q07": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q08": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q09": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q10": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q11": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q12": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        }
+      }
+    },
+    "gemini": {
+      "label": "Gemini (Google)",
+      "model": "gemini-3.8-flash",
+      "runs": 36,
+      "errors": 0,
+      "fatal": null,
+      "mentionedRuns": 16,
+      "mentionRate": 0.4444444444444444,
+      "questionsWith": 7,
+      "questionsTotal": 12,
+      "citedRuns": 12,
+      "seenInResultsRuns": 12,
+      "searchedRuns": 28,
+      "avgPosition": 2.6,
+      "firstPlaceRuns": 2,
+      "cost": 0.1716,
+      "byQuestion": {
+        "q01": {
+          "runs": 3,
+          "mentioned": 2,
+          "bestPosition": 3
+        },
+        "q02": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q03": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q04": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q05": {
+          "runs": 3,
+          "mentioned": 1,
+          "bestPosition": 5
+        },
+        "q06": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q07": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 2
+        },
+        "q08": {
+          "runs": 3,
+          "mentioned": 1,
+          "bestPosition": 3
+        },
+        "q09": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 2
+        },
+        "q10": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 2
+        },
+        "q11": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 1
+        },
+        "q12": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        }
+      }
+    },
+    "anthropic": {
+      "label": "Claude (Anthropic)",
+      "model": "claude-sonnet-5",
+      "runs": 36,
+      "errors": 0,
+      "fatal": null,
+      "mentionedRuns": 11,
+      "mentionRate": 0.3055555555555556,
+      "questionsWith": 5,
+      "questionsTotal": 12,
+      "citedRuns": 11,
+      "seenInResultsRuns": 11,
+      "searchedRuns": 24,
+      "avgPosition": 1.7,
+      "firstPlaceRuns": 5,
+      "cost": 1.9789,
+      "byQuestion": {
+        "q01": {
+          "runs": 3,
+          "mentioned": 1,
+          "bestPosition": 2
+        },
+        "q02": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 1
+        },
+        "q03": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q04": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q05": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q06": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 1
+        },
+        "q07": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q08": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q09": {
+          "runs": 3,
+          "mentioned": 1,
+          "bestPosition": 4
+        },
+        "q10": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 2
+        },
+        "q11": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q12": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        }
+      }
+    }
+  },
+  "missingKeys": [
+    "perplexity",
+    "xai"
+  ],
+  "overall": {
+    "runs": 72,
+    "mentionedRuns": 27,
+    "mentionRate": 0.375,
+    "questionsWith": 9,
+    "questionsTotal": 12,
+    "citedRuns": 23
+  },
+  "competitors": [
+    {
+      "id": "mindplay",
+      "name": "MindPlay",
+      "answers": 31,
+      "questions": [
+        "q01",
+        "q02",
+        "q03",
+        "q05",
+        "q06",
+        "q08",
+        "q09",
+        "q10"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 14
+    },
+    {
+      "id": "shchakim",
+      "name": "מכללת שחקים",
+      "answers": 31,
+      "questions": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q06",
+        "q08",
+        "q09",
+        "q10",
+        "q11",
+        "q12"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 27
+    },
+    {
+      "id": "matic",
+      "name": "Matic (מטיק)",
+      "answers": 28,
+      "questions": [
+        "q01",
+        "q02",
+        "q04",
+        "q05",
+        "q06",
+        "q07",
+        "q08",
+        "q09",
+        "q10",
+        "q12"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 17
+    },
+    {
+      "id": "mit-scratch",
+      "name": "Scratch (MIT)",
+      "answers": 28,
+      "questions": [
+        "q01",
+        "q02",
+        "q04",
+        "q06",
+        "q08",
+        "q10",
+        "q12"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 23
+    },
+    {
+      "id": "zschool",
+      "name": "Z-School",
+      "answers": 19,
+      "questions": [
+        "q01",
+        "q02",
+        "q03",
+        "q06",
+        "q08"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 9
+    },
+    {
+      "id": "cyber-school",
+      "name": "סייבר סקול",
+      "answers": 18,
+      "questions": [
+        "q01",
+        "q02",
+        "q05",
+        "q06",
+        "q08"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 12
+    },
+    {
+      "id": "haitech",
+      "name": "hai.tech (דרך ההייטק)",
+      "answers": 17,
+      "questions": [
+        "q01",
+        "q02",
+        "q03",
+        "q06",
+        "q08"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 1
+    },
+    {
+      "id": "openu",
+      "name": "האוניברסיטה הפתוחה",
+      "answers": 16,
+      "questions": [
+        "q01",
+        "q03",
+        "q05",
+        "q06",
+        "q07",
+        "q09",
+        "q11"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 7
+    },
+    {
+      "id": "spark",
+      "name": "Spark Academy",
+      "answers": 15,
+      "questions": [
+        "q01",
+        "q02",
+        "q05",
+        "q06",
+        "q08",
+        "q11"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 3
+    },
+    {
+      "id": "tau-youth",
+      "name": "נוער שוחר מדע (אוניברסיטת ת\"א)",
+      "answers": 10,
+      "questions": [
+        "q01",
+        "q02",
+        "q05",
+        "q08",
+        "q09"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 10
+    },
+    {
+      "id": "code-org",
+      "name": "Code.org",
+      "answers": 7,
+      "questions": [
+        "q02",
+        "q03",
+        "q12"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 6
+    },
+    {
+      "id": "technion",
+      "name": "הטכניון",
+      "answers": 7,
+      "questions": [
+        "q02",
+        "q08",
+        "q09"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 7
+    },
+    {
+      "id": "starter-school",
+      "name": "Starter School (סטארטר)",
+      "answers": 6,
+      "questions": [
+        "q01",
+        "q08"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 4
+    },
+    {
+      "id": "beityatziv",
+      "name": "בית יציב",
+      "answers": 6,
+      "questions": [
+        "q01",
+        "q02",
+        "q03"
+      ],
+      "engines": [
+        "gemini"
+      ],
+      "aheadOfUs": 1
+    },
+    {
+      "id": "cyber-campus",
+      "name": "Israel Cyber Campus",
+      "answers": 5,
+      "questions": [
+        "q01",
+        "q02",
+        "q06"
+      ],
+      "engines": [
+        "gemini"
+      ],
+      "aheadOfUs": 4
+    },
+    {
+      "id": "brainroad",
+      "name": "BrainRoad",
+      "answers": 5,
+      "questions": [
+        "q01",
+        "q06",
+        "q09"
+      ],
+      "engines": [
+        "gemini"
+      ],
+      "aheadOfUs": 0
+    },
+    {
+      "id": "campus-il",
+      "name": "קמפוס IL",
+      "answers": 4,
+      "questions": [
+        "q07"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 4
+    },
+    {
+      "id": "khan",
+      "name": "Khan Academy",
+      "answers": 3,
+      "questions": [
+        "q02",
+        "q12"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 1
+    },
+    {
+      "id": "d-world",
+      "name": "D-World",
+      "answers": 2,
+      "questions": [
+        "q02",
+        "q06"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 0
+    },
+    {
+      "id": "tech4kids",
+      "name": "Tech4Kids",
+      "answers": 2,
+      "questions": [
+        "q02",
+        "q06"
+      ],
+      "engines": [
+        "gemini",
+        "anthropic"
+      ],
+      "aheadOfUs": 1
+    },
+    {
+      "id": "goethe",
+      "name": "מכון גתה (AI Magic)",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 1
+    }
+  ],
+  "discovered": [
+    {
+      "name": "kolsadna.co.il",
+      "kind": "domain",
+      "answers": 14,
+      "questions": [
+        "q03",
+        "q05",
+        "q06",
+        "q09",
+        "q10",
+        "q11"
+      ]
+    },
+    {
+      "name": "adir-ac.co.il",
+      "kind": "domain",
+      "answers": 7,
+      "questions": [
+        "q01",
+        "q02",
+        "q08"
+      ]
+    },
+    {
+      "name": "leaplearner.co.il",
+      "kind": "domain",
+      "answers": 7,
+      "questions": [
+        "q03",
+        "q06",
+        "q09",
+        "q12"
+      ]
+    },
+    {
+      "name": "sportschool.co.il",
+      "kind": "domain",
+      "answers": 4,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "DALL-E",
+      "kind": "org",
+      "answers": 4,
+      "questions": [
+        "q05",
+        "q12"
+      ]
+    },
+    {
+      "name": "aiyouth.co.il",
+      "kind": "domain",
+      "answers": 4,
+      "questions": [
+        "q01",
+        "q02",
+        "q06"
+      ]
+    },
+    {
+      "name": "letsai.co.il",
+      "kind": "domain",
+      "answers": 4,
+      "questions": [
+        "q06",
+        "q07"
+      ]
+    },
+    {
+      "name": "animaya.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "iclass.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "talmakers.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "megilot.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "Midjourney",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Leonardo AI",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "ElevenLabs",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "CapCut",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "ipc.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "web-development-course.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "mbe-rg.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Google",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Runway",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Pika Labs",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Suno AI",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Premiere Rush",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "maly.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q06",
+        "q12"
+      ]
+    },
+    {
+      "name": "kayt.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "mendele.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "בנק הפועלים",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "PayBox Kids",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "superprof.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "aiwomen.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "mentor.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "cyberforyou.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "techbuddy.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "yaelikogan.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "rishonlezion.muni.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "vatikim-maof.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "litchiblog.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q10"
+      ]
+    },
+    {
+      "name": "akidemy.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Canva",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "ChatGPT",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Microsoft Copilot",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "smartlearning.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "sport4all.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "hugim.kivunim7.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "headstart.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "LittleAIMaster",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "Create & Learn",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "iD Tech",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "Luma AI",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Claude",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Runway ML",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Kling AI",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Luma Dream Machine",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Udio",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Bing Image Creator",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Pika",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Sora",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Luma",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "Kling",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "yossilevi.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "קייטנת קיף הירוק",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "WIN CAMP",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "8200 אקדמי",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "הייטקידס",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "onlinecourses.ravpage.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "fundel.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "FUNDEL",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "קל-כלילי",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "פיננקידס",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "קאשקיד",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "ביזקיד",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Invstr Junior",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "esh.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "newsgeek.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Khanmigo",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Greenlight",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "BusyKid",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "CashKid",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "BizKid",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "GoHenry",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Goalsetter",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Zogo",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Interactive Brokers",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Acorns Early",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "techstation.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Teachable Machine",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Machine Learning for Kids",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "משרד החינוך",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "אתר מתחרה",
+      "count": 234,
+      "hosts": [
+        [
+          "mindplay.co.il",
+          45
+        ],
+        [
+          "z-school.co.il",
+          30
+        ],
+        [
+          "sparkacademy.co.il",
+          19
+        ],
+        [
+          "matic.co.il",
+          18
+        ],
+        [
+          "openu.ac.il",
+          17
+        ],
+        [
+          "noar.tau.ac.il",
+          17
+        ]
+      ]
+    },
+    {
+      "kind": "אתר זר אחר",
+      "count": 122,
+      "hosts": [
+        [
+          "mindplay.com",
+          10
+        ],
+        [
+          "madakids.com",
+          9
+        ],
+        [
+          "zebrapps.ai",
+          7
+        ],
+        [
+          "mifne4us.com",
+          7
+        ],
+        [
+          "littleaimaster.com",
+          5
+        ],
+        [
+          "outschool.com",
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "אתר ישראלי אחר",
+      "count": 74,
+      "hosts": [
+        [
+          "kolsadna.co.il",
+          10
+        ],
+        [
+          "aiyouth.co.il",
+          9
+        ],
+        [
+          "adir-ac.co.il",
+          8
+        ],
+        [
+          "animaya.co.il",
+          6
+        ],
+        [
+          "leaplearner.co.il",
+          6
+        ],
+        [
+          "kayt.co.il",
+          6
+        ]
+      ]
+    },
+    {
+      "kind": "אינדקס/מדריך חוגים",
+      "count": 28,
+      "hosts": [
+        [
+          "study.co.il",
+          28
+        ]
+      ]
+    },
+    {
+      "kind": "מוסד ישראלי (אקדמיה/ממשל/עמותה)",
+      "count": 27,
+      "hosts": [
+        [
+          "shenkar.ac.il",
+          6
+        ],
+        [
+          "makelab.org.il",
+          5
+        ],
+        [
+          "milav.org.il",
+          4
+        ],
+        [
+          "win-tech.org.il",
+          4
+        ],
+        [
+          "biu.ac.il",
+          3
+        ],
+        [
+          "education.gov.il",
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "האתר שלנו (דף הבית)",
+      "count": 24,
+      "hosts": [
+        [
+          "ai-lab.co.il",
+          24
+        ]
+      ]
+    },
+    {
+      "kind": "רשת חברתית / כללי",
+      "count": 19,
+      "hosts": [
+        [
+          "youtube.com",
+          7
+        ],
+        [
+          "il.linkedin.com",
+          7
+        ],
+        [
+          "apps.apple.com",
+          2
+        ],
+        [
+          "openai.com",
+          1
+        ],
+        [
+          "google.com",
+          1
+        ],
+        [
+          "apple.com",
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "הבלוג שלנו",
+      "count": 9,
+      "hosts": [
+        [
+          "ai-lab.co.il",
+          9
+        ]
+      ]
+    },
+    {
+      "kind": "אתר חדשות",
+      "count": 7,
+      "hosts": [
+        [
+          "ynet.co.il",
+          5
+        ],
+        [
+          "mako.co.il",
+          1
+        ],
+        [
+          "study.calcalist.co.il",
+          1
+        ]
+      ]
+    }
+  ],
+  "ourPages": {
+    "/": 24,
+    "/blog/ai-course-price-kids.html": 1,
+    "/blog/ai-course-for-adults.html": 2,
+    "/blog/learn-ai-older-age.html": 1,
+    "/blog/ai-course-adults-no-tech-background.html": 1,
+    "/blog/summer-ai-camp.html": 2,
+    "/blog/coding-club-teens-tel-aviv.html": 1,
+    "/blog/kids-coding-class-2026-guide.html": 1
+  },
+  "totalCost": 2.197,
+  "stoppedForBudget": false,
+  "budget": 5
+}

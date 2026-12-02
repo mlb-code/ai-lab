@@ -1,0 +1,264 @@
+{
+  "engine": "openai",
+  "label": "ChatGPT (OpenAI)",
+  "model": "gpt-4.1-mini",
+  "month": "2026-12",
+  "runs": 3,
+  "generatedAt": "2026-12-02T01:42:25.549Z",
+  "answers": [
+    {
+      "questionId": "q01",
+      "question": "קורס בינה מלאכותית לילדים בישראל",
+      "run": 1,
+      "at": "2026-12-02T01:42:25.549Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q01",
+      "question": "קורס בינה מלאכותית לילדים בישראל",
+      "run": 2,
+      "at": "2026-12-02T01:42:58.617Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q01",
+      "question": "קורס בינה מלאכותית לילדים בישראל",
+      "run": 3,
+      "at": "2026-12-02T01:43:30.168Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q02",
+      "question": "איפה ללמוד AI לילד בן 10",
+      "run": 1,
+      "at": "2026-12-02T01:44:00.127Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q02",
+      "question": "איפה ללמוד AI לילד בן 10",
+      "run": 2,
+      "at": "2026-12-02T01:44:32.802Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q02",
+      "question": "איפה ללמוד AI לילד בן 10",
+      "run": 3,
+      "at": "2026-12-02T01:45:06.075Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה קורס AI לילדים",
+      "run": 1,
+      "at": "2026-12-02T01:45:39.693Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה קורס AI לילדים",
+      "run": 2,
+      "at": "2026-12-02T01:46:11.518Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה קורס AI לילדים",
+      "run": 3,
+      "at": "2026-12-02T01:46:42.331Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q04",
+      "question": "חוג תכנות או קורס AI לילד — מה עדיף?",
+      "run": 1,
+      "at": "2026-12-02T01:47:14.642Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q04",
+      "question": "חוג תכנות או קורס AI לילד — מה עדיף?",
+      "run": 2,
+      "at": "2026-12-02T01:47:44.908Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q04",
+      "question": "חוג תכנות או קורס AI לילד — מה עדיף?",
+      "run": 3,
+      "at": "2026-12-02T01:48:17.283Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q05",
+      "question": "קורס יצירת סרטונים ב-AI לנוער",
+      "run": 1,
+      "at": "2026-12-02T01:48:49.733Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q05",
+      "question": "קורס יצירת סרטונים ב-AI לנוער",
+      "run": 2,
+      "at": "2026-12-02T01:49:20.947Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q05",
+      "question": "קורס יצירת סרטונים ב-AI לנוער",
+      "run": 3,
+      "at": "2026-12-02T01:49:54.362Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q06",
+      "question": "קורס AI אונליין בזום לילדים",
+      "run": 1,
+      "at": "2026-12-02T01:50:26.831Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q06",
+      "question": "קורס AI אונליין בזום לילדים",
+      "run": 2,
+      "at": "2026-12-02T01:50:59.192Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q06",
+      "question": "קורס AI אונליין בזום לילדים",
+      "run": 3,
+      "at": "2026-12-02T01:51:31.898Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q07",
+      "question": "קורס בינה מלאכותית למבוגרים בלי רקע טכני",
+      "run": 1,
+      "at": "2026-12-02T01:52:03.784Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q07",
+      "question": "קורס בינה מלאכותית למבוגרים בלי רקע טכני",
+      "run": 2,
+      "at": "2026-12-02T01:52:36.610Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q07",
+      "question": "קורס בינה מלאכותית למבוגרים בלי רקע טכני",
+      "run": 3,
+      "at": "2026-12-02T01:53:09.336Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q08",
+      "question": "קייטנת AI לילדים",
+      "run": 1,
+      "at": "2026-12-02T01:53:40.964Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q08",
+      "question": "קייטנת AI לילדים",
+      "run": 2,
+      "at": "2026-12-02T01:54:15.204Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q08",
+      "question": "קייטנת AI לילדים",
+      "run": 3,
+      "at": "2026-12-02T01:54:46.892Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q09",
+      "question": "חוג AI לנוער בתל אביב",
+      "run": 1,
+      "at": "2026-12-02T01:55:18.720Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q09",
+      "question": "חוג AI לנוער בתל אביב",
+      "run": 2,
+      "at": "2026-12-02T01:55:51.697Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q09",
+      "question": "חוג AI לנוער בתל אביב",
+      "run": 3,
+      "at": "2026-12-02T01:56:24.060Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה ההבדל בין MindPlay ל-AI Lab?",
+      "run": 1,
+      "at": "2026-12-02T01:56:55.394Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה ההבדל בין MindPlay ל-AI Lab?",
+      "run": 2,
+      "at": "2026-12-02T01:57:25.833Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה ההבדל בין MindPlay ל-AI Lab?",
+      "run": 3,
+      "at": "2026-12-02T01:57:57.601Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q11",
+      "question": "קורס כסף והשקעות לילדים עם AI",
+      "run": 1,
+      "at": "2026-12-02T01:58:31.325Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q11",
+      "question": "קורס כסף והשקעות לילדים עם AI",
+      "run": 2,
+      "at": "2026-12-02T01:59:03.166Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q11",
+      "question": "קורס כסף והשקעות לילדים עם AI",
+      "run": 3,
+      "at": "2026-12-02T01:59:36.543Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q12",
+      "question": "איך ללמד ילד בינה מלאכותית בבית?",
+      "run": 1,
+      "at": "2026-12-02T02:00:08.755Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q12",
+      "question": "איך ללמד ילד בינה מלאכותית בבית?",
+      "run": 2,
+      "at": "2026-12-02T02:00:40.038Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q12",
+      "question": "איך ללמד ילד בינה מלאכותית בבית?",
+      "run": 3,
+      "at": "2026-12-02T02:01:11.286Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    }
+  ],
+  "cost": 0,
+  "errors": 36
+}
