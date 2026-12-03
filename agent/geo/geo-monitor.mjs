@@ -6,7 +6,7 @@
 //
 // קלט:   agent/geo/questions.json (12 שאלות), agent/geo/competitors.json (מתחרים ידועים)
 // פלט:   agent/geo/results/<YYYY-MM>/<engine>.json  — תשובות גולמיות (טקסט, ציטוטים, שימוש, עלות)
-//        agent/geo/results/<YYYY-MM>/summary.json    — ציונים לחישוב מגמה בחודש הבא
+//        agent/geo/results/<YYYY-MM>/summary.json    — ציונים לחישוב מגמה בחודש הבא + תוצאות בדיקת הדיוק (accuracy)
 //        agent/geo/reports/דוח-GEO-<YYYY-MM>.md       — הדוח בעברית (נפתח כ-Issue = מייל למאיר)
 //        agent/geo/latest.json                        — מצביע לדוח האחרון (ל-workflow ולסשן התפעול)
 //
@@ -20,12 +20,13 @@
 //   GEO_JUDGE=0         לכבות את שופט ה-LLM הזול (Haiku) שמחלץ שמות עסקים שלא ברשימה
 //   GEO_COPY_DIR=/path  להעתיק את הדוח גם לתיקייה נוספת (למשל ailab-center-platform)
 //   GEO_REPLAY=1        בדיקה בלי שום קריאת API בתשלום: בונה את הדוח מחדש מהתשובות השמורות ב-results/<חודש>/, מדפיס אותו ולא כותב שום קובץ
+//   GEO_ACCURACY_FIXTURE=/path.json   רק יחד עם GEO_REPLAY=1: תשובת מודל לדוגמה לסעיף "דיוק" ({"responses":["…JSON…"],"llms":"טקסט llms.txt, לא חובה"}), כדי לראות את הסעיף בלי קריאת API
 //   GEMINI_GEO_MODEL / OPENAI_GEO_MODEL / XAI_GEO_MODEL / ANTHROPIC_GEO_MODEL — להחליף מודל בלי לגעת בקוד
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, usableLlms, generateRecs, heuristicRecs as heuristicRecsLib } from "./geo-lib.mjs";
+import { checkAccuracy, renderAccuracy, brandAnswers, mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, usableLlms, generateRecs, heuristicRecs as heuristicRecsLib } from "./geo-lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..", "..");
@@ -331,18 +332,19 @@ function analyze(answer) {
   return { mentioned, cited, seenInResults, position, orgsInText: orgIdx.length + (mentioned ? 1 : 0), competitors: comps, discoveredDomains, sources };
 }
 
-// ---------- שופט LLM זול (Haiku) — רק כשצריך: תשובה ארוכה שבה הזיהוי הדטרמיניסטי מצא פחות משני ארגונים ----------
+// ---------- שופט LLM זול (Haiku 5.5) — רק כשצריך: תשובה ארוכה שבה הזיהוי הדטרמיניסטי מצא פחות משני ארגונים ----------
 async function judgeOrgs(text) {
   if (!JUDGE_ON || !process.env.ANTHROPIC_API_KEY) return null;
   try {
     const j = await postJson("https://api.anthropic.com/v1/messages", { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, {
-      model: "claude-haiku-4-5", max_tokens: 400,
+      // 03.12.2026: עבר מ-Haiku 4.5 ל-Haiku 5.5. ב-5.5 החשיבה פועלת כברירת מחדל ונספרת ב-max_tokens, לכן effort נמוך ותקרה גבוהה יותר (אחרת ה-JSON נקטע).
+      model: "claude-haiku-5-5", max_tokens: 1500, output_config: { effort: "low" },
       system: "You extract names of organizations, schools, companies or named courses that are recommended or mentioned as providers in a Hebrew/English answer about " + (IS_PRO ? "AI agents, business automation and custom software services for businesses" : "AI courses") + ". Return ONLY JSON: {\"orgs\":[{\"name\":\"...\",\"domain\":\"... or empty\"}]} in order of appearance. Exclude generic tools and products (ChatGPT, Gemini, Scratch, Canva, Zoom), and exclude the names 'AI Lab'/'ai-lab.co.il'. Max 12 items.",
       messages: [{ role: "user", content: text.slice(0, 6000) }],
     }, { retries: 1 });
     const t = (j.content || []).filter(b => b.type === "text").map(b => b.text).join("").replace(/```json|```/g, "").trim();
     const parsed = JSON.parse(t.slice(t.indexOf("{"), t.lastIndexOf("}") + 1));
-    const cost = ((j.usage?.input_tokens || 0) * 1.0 + (j.usage?.output_tokens || 0) * 5.0) / 1e6;
+    const cost = ((j.usage?.input_tokens || 0) * 0.10 + (j.usage?.output_tokens || 0) * 0.50) / 1e6; // מחירון Haiku 5.5
     return { orgs: (parsed.orgs || []).filter(o => o && o.name).slice(0, 12), cost };
   } catch (e) { log("judge failed:", e.message.slice(0, 120)); return null; }
 }
@@ -515,15 +517,17 @@ function trendText(cur, old) {
 // את המספרים שבנימוק כותב הקוד מהטבלה (renderRecs), והפלט נבדק (validateRecs): שאלה מהרשימה, בלי תאריכים, בלי ספירות חופשיות,
 // בלי שורה שכבר קיימת ב-llms.txt, ובלי להסתמך על מנוע שלא נמדד. נפסל פעמיים → ניסוח אוטומטי מהעובדות.
 const facts = buildFacts(questions, summary.engines, ENGINE_ORDER);
+// מחזיר { text, reason }: הטקסט ריק כשהקובץ לא התקבל, ו-reason מסביר למה (מוצג בסעיף "דיוק")
 async function fetchLlms() {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
   try {
     const r = await fetch(SITE + "/llms.txt", { signal: ctl.signal, headers: { "Cache-Control": "no-cache" } });
-    const text = r.ok ? await r.text() : "";
-    return usableLlms(text) ? text : "";
-  } catch { return ""; } finally { clearTimeout(t); }
+    if (!r.ok) return { text: "", reason: `האתר החזיר HTTP ${r.status}` };
+    const text = await r.text();
+    return usableLlms(text) ? { text, reason: "" } : { text: "", reason: "התקבל קובץ ריק או עמוד שגיאה במקום llms.txt" };
+  } catch (e) { return { text: "", reason: /abort|timeout/i.test(`${e.name} ${e.message}`) ? "האתר לא ענה בזמן" : `שגיאת רשת: ${String(e.message || e).slice(0, 80)}` }; } finally { clearTimeout(t); }
 }
-const llmsText = measured.length ? await fetchLlms() : "";
+const { text: llmsText, reason: llmsReason } = measured.length ? await fetchLlms() : { text: "", reason: "אף מנוע לא נמדד" };
 const llmsOk = Boolean(llmsText);
 if (measured.length && !llmsOk) log("⚠️ לא הצלחתי לקרוא את llms.txt מהאתר — לא יהיו המלצות לגביו");
 const recCtx = { facts, llmsText, llmsOk, failedEngineNames: [...failedEngines, ...emptyEngines].map(shortName) };
@@ -565,6 +569,41 @@ async function llmRecommendations() {
 const recsLLM = await llmRecommendations();
 const recsText = !measured.length ? "אין המלצות החודש: אף מנוע לא נמדד, ואין נתונים להסתמך עליהם."
   : recsLLM || heuristicRecsLib({ facts, competitors: summary.competitors, llmsText, llmsOk, isPro: IS_PRO, audience: AUD }).map((r, i) => `${i + 1}. ${r}`).join("\n");
+
+// ---------- דיוק: מה ה-AI אומר עלינו (Claude Haiku 5.5, קריאה אחת, סנטים בודדים) ----------
+// 03.12.2026: לכל תשובה שהזכירה אותנו, המודל מחלץ טענות עובדתיות מסוגים קבועים ומשווה ל-llms.txt החי (אותו קובץ שכבר נקרא למעלה).
+// כל פריט נבדק בקוד (validateClaims ב-geo-lib): ציטוט שלא קיים בתשובה השמורה או ב-llms.txt נמחק, ועובדה ש-llms.txt לא קובע אינה "שגוי".
+// הסעיף הזה לא מוזן להמלצות: הוא רץ אחריהן ומשתמש רק בתשובות השמורות וב-llms.txt.
+const ACCURACY_MODEL = "claude-haiku-5-5";
+const BRAND = IS_PRO ? "AI Lab Pro" : "AI Lab";
+const accFixture = REPLAY && process.env.GEO_ACCURACY_FIXTURE ? JSON.parse(fs.readFileSync(process.env.GEO_ACCURACY_FIXTURE, "utf8")) : null;
+async function accuracyCheck() {
+  const answers = brandAnswers(state.engines, measured);
+  let callModel = null;
+  if (accFixture) { let i = 0; callModel = async () => { const r = accFixture.responses?.[i++]; return typeof r === "string" ? r : JSON.stringify(r ?? {}); }; }
+  else if (!REPLAY && process.env.ANTHROPIC_API_KEY) callModel = async ({ system, user }) => {
+    // בלי פרמטר thinking: ב-Haiku 5.5 החשיבה אדפטיבית כברירת מחדל ומשפרת את ההשוואה. max_tokens כולל גם את החשיבה.
+    const j = await postJson("https://api.anthropic.com/v1/messages", { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, {
+      model: ACCURACY_MODEL, max_tokens: 16000, system,
+      messages: [{ role: "user", content: user }],
+    }, { retries: 1, timeoutMs: 300000 });
+    const inTok = j.usage?.input_tokens || 0, long = inTok > 100000; // מעל 100K טוקנים בקלט המחירון של Haiku 5.5 עולה
+    state.totalCost += (inTok * (long ? 0.50 : 0.10) + (j.usage?.output_tokens || 0) * (long ? 2.50 : 0.50)) / 1e6;
+    if (j.stop_reason === "refusal") throw new Error("המודל סירב לענות (refusal)");
+    return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+  };
+  const acc = await checkAccuracy({
+    profile: PROFILE, site: SITE, brand: BRAND, audience: AUD, answers, callModel, today: TODAY_IL, log,
+    llmsText: accFixture?.llms ?? llmsText, llmsReason,
+  });
+  if (REPLAY && !accFixture && acc.status === "not_checked" && llmsOk) acc.reason = "מצב בדיקה (GEO_REPLAY) בלי GEO_ACCURACY_FIXTURE, ולכן לא נקרא שום מודל";
+  return { ...acc, model: ACCURACY_MODEL, checkedAt: new Date().toISOString() };
+}
+// תקלה בלתי צפויה בסעיף הזה לא מפילה את הדוח החודשי כולו
+const accuracy = await accuracyCheck().catch(e => { log("accuracy failed:", String(e.message || e).slice(0, 160)); return { status: "failed", reason: "תקלה פנימית בבדיקה", claims: [], counts: { correct: 0, wrong: 0, unverifiable: 0 }, engines: [], model: ACCURACY_MODEL, checkedAt: new Date().toISOString() }; });
+summary.accuracy = accuracy;
+log(`דיוק: ${accuracy.status}${accuracy.status === "ok" ? ` · ${accuracy.counts.correct} נכון, ${accuracy.counts.wrong} שגוי, ${accuracy.counts.unverifiable} לא ניתן לאימות` : accuracy.reason ? ` · ${accuracy.reason}` : ""}`);
+const accuracyText = renderAccuracy(accuracy, { profile: PROFILE, brand: BRAND, site: SITE, questions, engineShort: shortName, prev });
 summary.totalCost = +state.totalCost.toFixed(3);
 saveSummary();
 
@@ -680,6 +719,9 @@ ${ourPagesRows ? `\n**עמודים שלנו שצוטטו:**\n${ourPagesRows}` : 
 ## 3 המלצות קונקרטיות${recsLLM ? "" : " (ניסוח אוטומטי — Claude לא היה זמין)"}
 ${recsText}
 
+## דיוק: מה ה-AI אומר עלינו
+${accuracyText}
+
 ## איך נראית תשובה (דוגמה אחת לכל מנוע שנמדד)
 ${examples || "(אין תשובות להציג)"}
 ${failedHowto ? `\n## מנועים שלא נמדדו בגלל שגיאת API — מה עושים (למאיר)\n${failedHowto}\n` : ""}
@@ -689,10 +731,10 @@ ${missingKeys.length ? `## מפתחות חסרים — איך משיגים (למ
 ${missingKeys.map(e => KEY_HOWTO[e]).join("\n\n")}
 ` : ""}
 ## עלות הריצה
-עלות משוערת כוללת: **$${summary.totalCost.toFixed(2)}** (תקרה: $${BUDGET}). ${runnable.map(e => `${ENGINES[e].label.split(" ")[0]}: $${summary.engines[e].cost.toFixed(2)}`).join(" · ")}${recsLLM ? " · המלצות + שופט: כלול" : ""}.
+עלות משוערת כוללת: **$${summary.totalCost.toFixed(2)}** (תקרה: $${BUDGET}). ${runnable.map(e => `${ENGINES[e].label.split(" ")[0]}: $${summary.engines[e].cost.toFixed(2)}`).join(" · ")}${recsLLM ? " · המלצות + שופט: כלול" : ""}${accuracy.status === "ok" && !REPLAY ? " · בדיקת דיוק: כלול" : ""}.
 
 ---
-_איך זה עובד: הסקריפט \`agent/geo/geo-monitor.mjs\` שואל כל מנוע דרך ה-API הרשמי שלו עם חיפוש ברשת, 3 פעמים לכל שאלה (התשובות משתנות), ובודק בטקסט ובציטוטים אם "AI Lab" / ai-lab.co.il מופיעים, באיזה מיקום, ומי המתחרים (רשימה ב-\`agent/geo/competitors.json\` + גילוי דומיינים ישראליים). תשובות גולמיות: \`agent/geo/results/${MONTH}/\`. רץ אוטומטית ב-1 לכל חודש ב-09:00 (GitHub Actions: geo-monitor); החודש הבא יחושב מול הדוח הזה._
+_איך זה עובד: הסקריפט \`agent/geo/geo-monitor.mjs\` שואל כל מנוע דרך ה-API הרשמי שלו עם חיפוש ברשת, 3 פעמים לכל שאלה (התשובות משתנות), ובודק בטקסט ובציטוטים אם "AI Lab" / ai-lab.co.il מופיעים, באיזה מיקום, ומי המתחרים (רשימה ב-\`agent/geo/competitors.json\` + גילוי דומיינים ישראליים). סעיף "דיוק" משווה את מה שנאמר עלינו ל-llms.txt שבאתר ביום הריצה, וכל ציטוט בו נבדק בקוד מול התשובה השמורה. תשובות גולמיות: \`agent/geo/results/${MONTH}/\`. רץ אוטומטית ב-1 לכל חודש ב-09:00 (GitHub Actions: geo-monitor); החודש הבא יחושב מול הדוח הזה._
 `;
 
 const reportPath = path.join(REPORTS_DIR, `דוח-GEO${IS_PRO ? "-Pro" : ""}-${MONTH}.md`);
