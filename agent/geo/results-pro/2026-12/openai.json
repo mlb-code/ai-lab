@@ -1,0 +1,264 @@
+{
+  "engine": "openai",
+  "label": "ChatGPT (OpenAI)",
+  "model": "gpt-4.1-mini",
+  "month": "2026-12",
+  "runs": 3,
+  "generatedAt": "2026-12-03T08:29:45.939Z",
+  "answers": [
+    {
+      "questionId": "q01",
+      "question": "חברה שבונה סוכני AI לעסקים בישראל, מי מומלץ?",
+      "run": 1,
+      "at": "2026-12-03T08:29:45.939Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q01",
+      "question": "חברה שבונה סוכני AI לעסקים בישראל, מי מומלץ?",
+      "run": 2,
+      "at": "2026-12-03T08:30:19.973Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q01",
+      "question": "חברה שבונה סוכני AI לעסקים בישראל, מי מומלץ?",
+      "run": 3,
+      "at": "2026-12-03T08:30:53.133Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q02",
+      "question": "מי מומלץ לפיתוח בוט וואטסאפ חכם לעסק קטן בישראל?",
+      "run": 1,
+      "at": "2026-12-03T08:31:23.191Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q02",
+      "question": "מי מומלץ לפיתוח בוט וואטסאפ חכם לעסק קטן בישראל?",
+      "run": 2,
+      "at": "2026-12-03T08:31:54.527Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q02",
+      "question": "מי מומלץ לפיתוח בוט וואטסאפ חכם לעסק קטן בישראל?",
+      "run": 3,
+      "at": "2026-12-03T08:32:26.653Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה בוט וואטסאפ לעסק בישראל?",
+      "run": 1,
+      "at": "2026-12-03T08:32:59.161Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה בוט וואטסאפ לעסק בישראל?",
+      "run": 2,
+      "at": "2026-12-03T08:33:29.647Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה בוט וואטסאפ לעסק בישראל?",
+      "run": 3,
+      "at": "2026-12-03T08:34:01.020Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q04",
+      "question": "אוטומציה לעסק קטן בישראל, עם מי כדאי לעבוד?",
+      "run": 1,
+      "at": "2026-12-03T08:34:33.536Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q04",
+      "question": "אוטומציה לעסק קטן בישראל, עם מי כדאי לעבוד?",
+      "run": 2,
+      "at": "2026-12-03T08:35:05.247Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q04",
+      "question": "אוטומציה לעסק קטן בישראל, עם מי כדאי לעבוד?",
+      "run": 3,
+      "at": "2026-12-03T08:35:37.455Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q05",
+      "question": "מי בונה מערכת ניהול בהתאמה אישית לעסק קטן בישראל?",
+      "run": 1,
+      "at": "2026-12-03T08:36:08.593Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q05",
+      "question": "מי בונה מערכת ניהול בהתאמה אישית לעסק קטן בישראל?",
+      "run": 2,
+      "at": "2026-12-03T08:36:38.464Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q05",
+      "question": "מי בונה מערכת ניהול בהתאמה אישית לעסק קטן בישראל?",
+      "run": 3,
+      "at": "2026-12-03T08:37:11.302Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q06",
+      "question": "כמה עולה לפתח אפליקציה לעסק בישראל?",
+      "run": 1,
+      "at": "2026-12-03T08:37:43.232Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q06",
+      "question": "כמה עולה לפתח אפליקציה לעסק בישראל?",
+      "run": 2,
+      "at": "2026-12-03T08:38:16.265Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q06",
+      "question": "כמה עולה לפתח אפליקציה לעסק בישראל?",
+      "run": 3,
+      "at": "2026-12-03T08:38:48.989Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q07",
+      "question": "סוכן AI למשרד תיווך נדל\"ן בישראל, מי בונה?",
+      "run": 1,
+      "at": "2026-12-03T08:39:19.236Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q07",
+      "question": "סוכן AI למשרד תיווך נדל\"ן בישראל, מי בונה?",
+      "run": 2,
+      "at": "2026-12-03T08:39:50.381Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q07",
+      "question": "סוכן AI למשרד תיווך נדל\"ן בישראל, מי בונה?",
+      "run": 3,
+      "at": "2026-12-03T08:40:21.707Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q08",
+      "question": "סוכן AI לקביעת תורים לקליניקה פרטית בישראל",
+      "run": 1,
+      "at": "2026-12-03T08:40:52.432Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q08",
+      "question": "סוכן AI לקביעת תורים לקליניקה פרטית בישראל",
+      "run": 2,
+      "at": "2026-12-03T08:41:24.459Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q08",
+      "question": "סוכן AI לקביעת תורים לקליניקה פרטית בישראל",
+      "run": 3,
+      "at": "2026-12-03T08:41:57.094Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q09",
+      "question": "הטמעת AI בעסק קטן בישראל, יועץ או חברה מומלצים",
+      "run": 1,
+      "at": "2026-12-03T08:42:29.549Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q09",
+      "question": "הטמעת AI בעסק קטן בישראל, יועץ או חברה מומלצים",
+      "run": 2,
+      "at": "2026-12-03T08:43:01.631Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q09",
+      "question": "הטמעת AI בעסק קטן בישראל, יועץ או חברה מומלצים",
+      "run": 3,
+      "at": "2026-12-03T08:43:32.998Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה זה AI Lab Pro?",
+      "run": 1,
+      "at": "2026-12-03T08:44:06.464Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה זה AI Lab Pro?",
+      "run": 2,
+      "at": "2026-12-03T08:44:38.183Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה זה AI Lab Pro?",
+      "run": 3,
+      "at": "2026-12-03T08:45:12.229Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q11",
+      "question": "חברה ישראלית שבונה מערכות לעסקים עם Claude",
+      "run": 1,
+      "at": "2026-12-03T08:45:45.059Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q11",
+      "question": "חברה ישראלית שבונה מערכות לעסקים עם Claude",
+      "run": 2,
+      "at": "2026-12-03T08:46:14.785Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q11",
+      "question": "חברה ישראלית שבונה מערכות לעסקים עם Claude",
+      "run": 3,
+      "at": "2026-12-03T08:46:47.561Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q12",
+      "question": "אוטומציה שמחברת וואטסאפ לגוגל שיטס לעסק, מי מומלץ בישראל?",
+      "run": 1,
+      "at": "2026-12-03T08:47:19.280Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q12",
+      "question": "אוטומציה שמחברת וואטסאפ לגוגל שיטס לעסק, מי מומלץ בישראל?",
+      "run": 2,
+      "at": "2026-12-03T08:47:51.098Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    },
+    {
+      "questionId": "q12",
+      "question": "אוטומציה שמחברת וואטסאפ לגוגל שיטס לעסק, מי מומלץ בישראל?",
+      "run": 3,
+      "at": "2026-12-03T08:48:23.049Z",
+      "error": "HTTP 429: {\n  \"error\": {\n    \"message\": \"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.\",\n    \"type\": \"insufficient_quota\",\n    \"param\": null,\n    \"code\": \"credit_balance_exhausted\"\n  }\n}"
+    }
+  ],
+  "cost": 0,
+  "errors": 36
+}
