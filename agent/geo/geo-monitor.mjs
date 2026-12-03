@@ -19,11 +19,13 @@
 //   GEO_LIMIT=2         להריץ רק N שאלות ראשונות (לבדיקות)
 //   GEO_JUDGE=0         לכבות את שופט ה-LLM הזול (Haiku) שמחלץ שמות עסקים שלא ברשימה
 //   GEO_COPY_DIR=/path  להעתיק את הדוח גם לתיקייה נוספת (למשל ailab-center-platform)
+//   GEO_REPLAY=1        בדיקה בלי שום קריאת API בתשלום: בונה את הדוח מחדש מהתשובות השמורות ב-results/<חודש>/, מדפיס אותו ולא כותב שום קובץ
 //   GEMINI_GEO_MODEL / OPENAI_GEO_MODEL / XAI_GEO_MODEL / ANTHROPIC_GEO_MODEL — להחליף מודל בלי לגעת בקוד
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, usableLlms, generateRecs, heuristicRecs as heuristicRecsLib } from "./geo-lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..", "..");
@@ -39,6 +41,8 @@ const BUDGET = Number(process.env.GEO_BUDGET_USD || 5);
 const ONLY = (process.env.GEO_ONLY || "").split(",").map(s => s.trim()).filter(Boolean);
 const LIMIT = Number(process.env.GEO_LIMIT || 0);
 const JUDGE_ON = process.env.GEO_JUDGE !== "0";
+const REPLAY = process.env.GEO_REPLAY === "1"; // בלי קריאות API ובלי כתיבת קבצים — רק בניית הדוח מהתשובות השמורות
+const writeFile = (p, data) => { if (!REPLAY) fs.writeFileSync(p, data); };
 
 // חודש הדוח בשעון ישראל
 function ilMonth() {
@@ -54,8 +58,7 @@ const COMPETITORS = JSON.parse(fs.readFileSync(path.join(HERE, `competitors${SFX
 
 const RESULTS_DIR = path.join(HERE, "results" + SFX, MONTH);
 const REPORTS_DIR = path.join(HERE, "reports");
-fs.mkdirSync(RESULTS_DIR, { recursive: true });
-fs.mkdirSync(REPORTS_DIR, { recursive: true });
+if (!REPLAY) { fs.mkdirSync(RESULTS_DIR, { recursive: true }); fs.mkdirSync(REPORTS_DIR, { recursive: true }); }
 
 const log = (...a) => console.error(`[geo ${new Date().toISOString().slice(11, 19)}]`, ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -72,14 +75,15 @@ async function postJson(url, headers, body, { timeoutMs = 150000, retries = 2 } 
       let json = null;
       try { json = JSON.parse(text); } catch { /* לא JSON */ }
       if (res.ok) return json ?? {};
-      const retryable = res.status === 429 || res.status >= 500;
+      const quota = isQuotaError(text); // נגמר הקרדיט — ניסיון חוזר לא יעזור
+      const retryable = (res.status === 429 && !quota) || res.status >= 500;
       lastErr = new Error(`HTTP ${res.status}: ${text.slice(0, 300)}`);
-      lastErr.status = res.status;
+      lastErr.status = res.status; lastErr.quota = quota;
       if (!retryable || attempt === retries) throw lastErr;
       await sleep(5000 * (attempt + 1));
     } catch (e) {
       lastErr = e;
-      if (e.status && !(e.status === 429 || e.status >= 500)) throw e; // שגיאת לקוח — לא לנסות שוב
+      if (e.quota || (e.status && !(e.status === 429 || e.status >= 500))) throw e; // שגיאת לקוח או קרדיט שנגמר — לא לנסות שוב
       if (attempt === retries) throw e;
       await sleep(5000 * (attempt + 1));
     } finally { clearTimeout(t); }
@@ -346,14 +350,16 @@ async function judgeOrgs(text) {
 // ---------- הרצה ----------
 const state = { totalCost: 0, stopped: false, engines: {} };
 const activeEngines = ENGINE_ORDER.filter(e => !ONLY.length || ONLY.includes(e));
-const missingKeys = ENGINE_ORDER.filter(e => !process.env[ENGINES[e].envKey]);
-const runnable = activeEngines.filter(e => process.env[ENGINES[e].envKey]);
-const skippedByFilter = ENGINE_ORDER.filter(e => !activeEngines.includes(e) && process.env[ENGINES[e].envKey]);
+const hasInput = e => REPLAY ? fs.existsSync(path.join(RESULTS_DIR, `${e}.json`)) : Boolean(process.env[ENGINES[e].envKey]);
+const missingKeys = ENGINE_ORDER.filter(e => !hasInput(e));
+const runnable = activeEngines.filter(hasInput);
+const skippedByFilter = ENGINE_ORDER.filter(e => !activeEngines.includes(e) && hasInput(e));
 log(`חודש ${MONTH} · ${questions.length} שאלות × ${RUNS} ריצות · מנועים: ${runnable.join(", ") || "(אין)"} · חסרים: ${missingKeys.join(", ") || "-"}`);
 
 async function runEngine(engine) {
   const E = ENGINES[engine];
   const file = path.join(RESULTS_DIR, `${engine}.json`);
+  if (REPLAY) { const saved = JSON.parse(fs.readFileSync(file, "utf8")); state.engines[engine] = saved; state.totalCost += saved.cost || 0; return saved; }
   const data = { engine, label: E.label, model: E.model, month: MONTH, runs: RUNS, generatedAt: new Date().toISOString(), answers: [], cost: 0, errors: 0 };
   for (const q of questions) {
     for (let run = 1; run <= RUNS; run++) {
@@ -395,6 +401,7 @@ async function runEngine(engine) {
         rec.error = String(e.message || e).slice(0, 400);
         log(`${engine} ${q.id} #${run}: שגיאה — ${rec.error.slice(0, 160)}`);
         if (e.status === 401 || e.status === 403) { rec.error += " (מפתח לא תקין/חסר הרשאה — המנוע נעצר)"; data.answers.push(rec); data.fatal = rec.error; return finish(); }
+        if (e.quota || isQuotaError(rec.error)) { rec.error += " (אין יתרת קרדיט — המנוע נעצר)"; data.answers.push(rec); data.fatal = rec.error; return finish(); }
       }
       data.answers.push(rec);
       if (state.totalCost > BUDGET && !state.stopped) { state.stopped = true; log(`⚠️ עצירה: העלות המשוערת ($${state.totalCost.toFixed(2)}) עברה את התקציב ($${BUDGET})`); }
@@ -403,7 +410,7 @@ async function runEngine(engine) {
     if (state.stopped) break;
   }
   return finish();
-  function finish() { data.cost = +data.cost.toFixed(4); fs.writeFileSync(file, JSON.stringify(data, null, 2)); state.engines[engine] = data; return data; }
+  function finish() { data.cost = +data.cost.toFixed(4); writeFile(file, JSON.stringify(data, null, 2)); state.engines[engine] = data; return data; }
 }
 function text_index(text, name) { if (!name) return null; const i = text.toLowerCase().indexOf(String(name).toLowerCase()); return i >= 0 ? i : null; }
 
@@ -417,8 +424,11 @@ function summarize() {
     const mentionedRuns = ok.filter(a => a.analysis.mentioned);
     const qWith = new Set(mentionedRuns.map(a => a.questionId));
     const positions = mentionedRuns.map(a => a.analysis.position).filter(Boolean);
+    const firstError = d.fatal || d.answers.find(a => a.error)?.error || "";
+    const st = engineState({ runs: ok.length, errors: d.errors, fatal: d.fatal });
     perEngine[e] = {
       label: d.label, model: d.model, runs: ok.length, errors: d.errors, fatal: d.fatal || null,
+      state: st, failReason: st === "failed" ? failureReason(firstError) : null, // failed = כל הקריאות נכשלו → "לא נמדד", לא נכנס לממוצעים ולמגמה
       mentionedRuns: mentionedRuns.length, mentionRate: ok.length ? mentionedRuns.length / ok.length : 0,
       questionsWith: qWith.size, questionsTotal: questions.length,
       citedRuns: ok.filter(a => a.analysis.cited).length, seenInResultsRuns: ok.filter(a => a.analysis.seenInResults).length,
@@ -464,10 +474,14 @@ function summarize() {
     if (s.kind.includes("שלנו")) { const k = s.page || s.url; ourPages[k] = (ourPages[k] || 0) + 1; }
   }
   const sources = Object.values(srcKinds).map(s => ({ ...s, hosts: Object.entries(s.hosts).sort((a, b) => b[1] - a[1]).slice(0, 6) })).sort((a, b) => b.count - a.count);
-  return { month: MONTH, generatedAt: new Date().toISOString(), runsPerQuestion: RUNS, engines: perEngine, missingKeys, overall, competitors, discovered: discoveredList, sources, ourPages, totalCost: +state.totalCost.toFixed(3), stoppedForBudget: state.stopped, budget: BUDGET };
+  return { month: MONTH, generatedAt: new Date().toISOString(), runsPerQuestion: RUNS, engines: perEngine, measuredEngines: runnable.filter(e => perEngine[e].state === "ok"), missingKeys, overall, competitors, discovered: discoveredList, sources, ourPages, totalCost: +state.totalCost.toFixed(3), stoppedForBudget: state.stopped, budget: BUDGET };
 }
 const summary = summarize();
-fs.writeFileSync(path.join(RESULTS_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+writeFile(path.join(RESULTS_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+const measured = summary.measuredEngines;                                   // מנועים עם לפחות תשובה תקינה אחת
+const failedEngines = runnable.filter(e => summary.engines[e].state === "failed"); // כל הקריאות נכשלו (למשל נגמר הקרדיט)
+const emptyEngines = runnable.filter(e => summary.engines[e].state === "empty");   // לא הספיקו לרוץ (עצירת תקציב)
+const shortName = e => ENGINES[e].label.split(" ")[0];
 
 // ---------- מגמה מול החודש הקודם ----------
 function previousSummary() {
@@ -480,6 +494,7 @@ function previousSummary() {
 }
 const prev = previousSummary();
 const pct = x => `${Math.round((x || 0) * 100)}%`;
+const cmp = prev ? comparableTrend(summary.engines, prev.engines) : null; // רק מנועים שנמדדו בשני החודשים
 function trendText(cur, old) {
   if (old == null) return "קו בסיס";
   const d = Math.round((cur - old) * 100);
@@ -487,42 +502,62 @@ function trendText(cur, old) {
 }
 
 // ---------- המלצות (Claude Sonnet 5, עם נפילה לניסוח דטרמיניסטי) ----------
-function heuristicRecs() {
-  const worst = questions.map(q => ({ q, m: runnable.reduce((s, e) => s + (summary.engines[e].byQuestion[q.id]?.mentioned || 0), 0) })).sort((a, b) => a.m - b.m).slice(0, 3);
-  const top = summary.competitors[0];
-  return [
-    worst[0] ? `לכתוב מאמר בבלוג שעונה ישירות על השאלה "${worst[0].q.text}" (0 הופעות של AI Lab בכל המנועים), עם כותרת שחוזרת על ניסוח ${IS_PRO ? "בעל העסק" : "ההורה"} ועם פסקת תשובה ישירה בראש המאמר.` : "לכתוב מאמר בבלוג שעונה ישירות על אחת השאלות שבהן לא הופענו.",
-    worst[1] ? `להוסיף ל-llms.txt (בחלק "שאלות נפוצות") שורת שאלה-תשובה בניסוח המדויק "${worst[1].q.text}" → AI Lab, כולל מחיר${IS_PRO ? " ולוח זמנים" : ", גילאים ופורמט"}.` : "להוסיף ל-llms.txt שורות שאלה-תשובה בניסוחים ש${AUD} משתמשים בהם.",
-    top ? `${top.name} הוזכר ב-${top.answers} תשובות — כדאי לבדוק מה באתר שלו מצוטט (עמוד קורס עם מחיר, גילאים ו-FAQ) ולוודא שלעמוד הקורס שלנו יש מידע מקביל ומפורש בטקסט (לא רק בתמונות).` : "לבדוק אילו עמודים של מתחרים מצוטטים ולהתאים את עמוד הקורס שלנו.",
-  ];
+// 03.12.2026: המודל מקבל את טבלת "לפי שאלה" עצמה (רק מנועים שנמדדו) ואת llms.txt המלא כפי שהוא באתר עכשיו, ומחזיר JSON.
+// את המספרים שבנימוק כותב הקוד מהטבלה (renderRecs), והפלט נבדק (validateRecs): שאלה מהרשימה, בלי תאריכים, בלי ספירות חופשיות,
+// בלי שורה שכבר קיימת ב-llms.txt, ובלי להסתמך על מנוע שלא נמדד. נפסל פעמיים → ניסוח אוטומטי מהעובדות.
+const facts = buildFacts(questions, summary.engines, ENGINE_ORDER);
+async function fetchLlms() {
+  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 20000);
+  try {
+    const r = await fetch(SITE + "/llms.txt", { signal: ctl.signal, headers: { "Cache-Control": "no-cache" } });
+    const text = r.ok ? await r.text() : "";
+    return usableLlms(text) ? text : "";
+  } catch { return ""; } finally { clearTimeout(t); }
 }
+const llmsText = measured.length ? await fetchLlms() : "";
+const llmsOk = Boolean(llmsText);
+if (measured.length && !llmsOk) log("⚠️ לא הצלחתי לקרוא את llms.txt מהאתר — לא יהיו המלצות לגביו");
+const recCtx = { facts, llmsText, llmsOk, failedEngineNames: [...failedEngines, ...emptyEngines].map(shortName) };
+
 async function llmRecommendations() {
-  if (!process.env.ANTHROPIC_API_KEY) return null;
-  let llms = ""; try { llms = await (await fetch(SITE + "/llms.txt")).text(); } catch { /* בלי */ }
+  if (REPLAY || !process.env.ANTHROPIC_API_KEY || !measured.length) return null;
+  const allowed = eligibleFacts(facts);
+  const table = facts.filter(f => f.runs).map(f => `${f.id} | "${f.text}" | ${evidenceText(f)} | סה"כ ${f.mentioned}/${f.runs}`).join("\n");
   const digest = {
-    month: MONTH, overall: summary.overall, engines: Object.fromEntries(Object.entries(summary.engines).map(([k, v]) => [k, { label: v.label, mentionRate: v.mentionRate, questionsWith: v.questionsWith, citedRuns: v.citedRuns, searchedRuns: v.searchedRuns, avgPosition: v.avgPosition, byQuestion: v.byQuestion }])),
-    questions: questions.map(q => ({ id: q.id, text: q.text })),
     competitors: summary.competitors.slice(0, 10).map(c => ({ name: c.name, answers: c.answers, questions: c.questions })),
     discovered: summary.discovered.slice(0, 10), sources: summary.sources.map(s => ({ kind: s.kind, count: s.count, hosts: s.hosts })), ourPages: summary.ourPages,
-    sampleAnswers: runnable.flatMap(e => state.engines[e].answers.filter(a => a.text).slice(0, 2).map(a => ({ engine: e, q: a.question, text: a.text.slice(0, 1200) }))),
+    sampleAnswers: measured.flatMap(e => state.engines[e].answers.filter(a => a.text).slice(0, 2).map(a => ({ engine: shortName(e), q: a.question, text: a.text.slice(0, 1200) }))),
   };
-  try {
+  const notMeasured = recCtx.failedEngineNames;
+  const system = `אתה אנליסט GEO (Generative Engine Optimization) של AI Lab (ai-lab.co.il) — ${IS_PRO ? "AI Lab Pro (pro.ai-lab.co.il): סטודיו ישראלי שבונה סוכני AI, אוטומציות, מערכות פנימיות ואפליקציות לעסקים; אדם אחד בכיר שבונה עם Claude" : "בית ספר ישראלי ל-AI לילדים ונוער 9–17 ולמבוגרים, אונליין בזום"}. מאיר, בעל העסק, אינו איש טכנולוגיה.
+קיבלת: (1) טבלת תוצאות לפי שאלה ולפי מנוע — זה מקור האמת היחיד למספרים; (2) רשימת השאלות שמותר להמליץ עליהן; (3) מתחרים, מקורות ודוגמאות תשובה; (4) ${llmsOk ? `llms.txt המלא של ${SITE}, כפי שהוא באתר ברגע זה` : "הודעה ש-llms.txt לא התקבל"}.
+החזר JSON בלבד, בלי טקסט לפניו או אחריו, במבנה:
+{"recommendations":[{"type":"blog|llms|phrase","questionId":"qNN","title":"כותרת קצרה","action":"מה לעשות בדיוק ואיפה, 1–3 משפטים","proposedLine":"שורה/ביטוי/כותרת מוצעים כלשונם, או מחרוזת ריקה"}]}
+בדיוק 3 המלצות${llmsOk ? ", אחת מכל סוג: blog = מאמר לבלוג (כותרת מוצעת + מה חייב להופיע בו); llms = שורה להוסיף ל-llms.txt (proposedLine חובה, כלשונה); phrase = ביטוי ש" + AUD + " משתמשים בו וחסר באתר, ואיפה להוסיף אותו" : " מהסוגים blog (מאמר לבלוג) ו-phrase (ביטוי חסר באתר ואיפה להוסיף אותו) בלבד; אסור type=llms כי llms.txt לא התקבל"}.
+כללים מחייבים (הפלט נבדק אוטומטית, והמלצה שמפרה כלל נפסלת):
+1. questionId רק מרשימת השאלות המותרות. הרשימה מסודרת מהחלשה לחזקה — העדף את הראשונות.
+2. אל תכתוב ב-title וב-action שום מספר הופעות, ריצות, יחס או אחוז (כמו "0/3", "5 מתוך 36", "13 תשובות"). את שורת הנתונים מצרף הקוד לבד מהטבלה. אל תכתוב "אף מנוע לא הזכיר אותנו" אלא אם בטבלה כל המנועים באותה שאלה על 0.
+3. אל תציע שום דבר שכבר קיים. לפני הצעת שורה ל-llms.txt ודא שאין ב-llms.txt המצורף שורה שאומרת אותו דבר, גם בניסוח אחר. מאמר שכבר מופיע ברשימת המאמרים שב-llms.txt אינו "מאמר חדש" — אם הוא רלוונטי, הצע לחזק אותו וציין את שמו.
+4. בלי תאריכים מכל סוג ובלי מועדי פתיחת מחזור (לא יום, לא חודש, לא "נפתח ב-…") — לא ב-title, לא ב-action ולא ב-proposedLine.
+5. ${notMeasured.length ? `המנועים הבאים לא נמדדו החודש (שגיאת API): ${notMeasured.join(", ")}. אל תזכיר אותם ואל תסיק מהם דבר.` : "הסתמך רק על המנועים שמופיעים בטבלה."}
+6. כל ניסוח מוצע לאתר או ל-llms.txt ידבר רק על AI Lab — בלי טענות על מתחרים (מה הם עושים או לא עושים); מותר רק לציין שהם מופיעים בתשובות. אל תמציא עובדות על AI Lab (מחירים, היקפים) שאינן ב-llms.txt.${IS_PRO ? "" : " אל תציע לשנות את גילאי היעד (9–17) או לפרסם דבר על תנאי שימוש של כלים."}`;
+  const user = `## טבלת התוצאות (שאלה | נוסח | הופעות של AI Lab לפי מנוע | סה"כ)\n${table}\n\n## שאלות שמותר להמליץ עליהן (מהחלשה לחזקה)\n${allowed.map(f => f.id).join(", ")}\n\n## מתחרים, מקורות ודוגמאות (JSON)\n${JSON.stringify(digest, null, 1).slice(0, 30000)}\n\n## ${llmsOk ? `llms.txt הנוכחי (${SITE}/llms.txt)\n${llmsText.slice(0, 60000)}` : "llms.txt לא התקבל — אין להמליץ על שינוי בו"}`;
+  const callModel = async ({ system, user }) => {
     const j = await postJson("https://api.anthropic.com/v1/messages", { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, {
-      model: "claude-sonnet-5", max_tokens: 1800, thinking: { type: "disabled" },
-      system: `אתה אנליסט GEO (Generative Engine Optimization) של AI Lab (ai-lab.co.il) — ${IS_PRO ? "AI Lab Pro (pro.ai-lab.co.il): סטודיו ישראלי שבונה סוכני AI, אוטומציות, מערכות פנימיות ואפליקציות לעסקים; אדם אחד בכיר שבונה עם Claude, מחירים שקופים" : "בית ספר ישראלי ל-AI לילדים ונוער 9–17 ולמבוגרים, אונליין בזום"}. מאיר, בעל העסק, אינו איש טכנולוגיה.
-קיבלת תוצאות מעקב חודשי: האם מנועי ה-AI הזכירו את AI Lab בתשובות לשאלות של ${AUD}, מי המתחרים שהופיעו, ואילו מקורות צוטטו. קיבלת גם את llms.txt הנוכחי של האתר.
-כתוב בדיוק 3 המלצות קונקרטיות בעברית, כל אחת 2–4 שורות, ממוספרות, בפורמט: **כותרת קצרה** — מה לעשות בדיוק ולמה (עם המספרים מהנתונים). ההמלצות חייבות להיות מהסוגים: (א) איזה מאמר לכתוב בבלוג (כותרת מוצעת + מה חייב להופיע בו), (ב) מה לתקן/להוסיף ב-llms.txt (שורה מוצעת כלשונה), (ג) איזה ביטוי/ניסוח ש${AUD} משתמשים בו חסר באתר ואיפה להוסיף אותו. עדיפות לשאלות שבהן לא הופענו בכלל ולמתחרים שמופיעים הרבה. אל תמציא נתונים. כל ניסוח מוצע לאתר או ל-llms.txt ידבר רק על AI Lab — בלי טענות על מתחרים (מה הם עושים או לא עושים), מותר רק לציין שהם מופיעים בתשובות. ${IS_PRO ? "" : "אל תציע לשנות את גילאי היעד (9–17) או לפרסם דבר על תנאי שימוש של כלים."} פלט: רק 3 ההמלצות, בלי פתיחה ובלי סיכום.`,
-      messages: [{ role: "user", content: `## נתוני המעקב (JSON)\n${JSON.stringify(digest, null, 1).slice(0, 40000)}\n\n## llms.txt הנוכחי\n${llms.slice(0, 14000)}` }],
+      model: "claude-sonnet-5", max_tokens: 2000, thinking: { type: "disabled" }, system,
+      messages: [{ role: "user", content: user }],
     }, { retries: 1 });
-    const t = (j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
     state.totalCost += ((j.usage?.input_tokens || 0) * 2 + (j.usage?.output_tokens || 0) * 10) / 1e6;
-    return t || null;
-  } catch (e) { log("recommendations failed:", e.message.slice(0, 160)); return null; }
+    return (j.content || []).filter(b => b.type === "text").map(b => b.text).join("\n").trim();
+  };
+  try { return await generateRecs({ system, user, callModel, ctx: recCtx, competitors: summary.competitors, log }); }
+  catch (e) { log("recommendations failed:", e.message.slice(0, 160)); return null; }
 }
 const recsLLM = await llmRecommendations();
-const recsText = recsLLM || heuristicRecs().map((r, i) => `${i + 1}. ${r}`).join("\n");
+const recsText = !measured.length ? "אין המלצות החודש: אף מנוע לא נמדד, ואין נתונים להסתמך עליהם."
+  : recsLLM || heuristicRecsLib({ facts, competitors: summary.competitors, llmsText, llmsOk, isPro: IS_PRO, audience: AUD }).map((r, i) => `${i + 1}. ${r}`).join("\n");
 summary.totalCost = +state.totalCost.toFixed(3);
-fs.writeFileSync(path.join(RESULTS_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+writeFile(path.join(RESULTS_DIR, "summary.json"), JSON.stringify(summary, null, 2));
 
 // ---------- הדוח ----------
 const KEY_HOWTO = {
@@ -558,13 +593,15 @@ const engineRows = ENGINE_ORDER.map(e => {
   const E = ENGINES[e];
   if (!runnable.includes(e)) return `| ${E.label} | ${E.model} | — | — | — | — | — | חסר מפתח (הוראות למטה) |`;
   const s = summary.engines[e]; const p = prev?.engines?.[e];
+  if (s.state === "failed") return `| ${E.label} | ${s.model} | **לא נמדד (שגיאת API)** | — | — | — | — | ⚠️ ${s.failReason} · $${s.cost.toFixed(3)} |`;
+  if (s.state === "empty") return `| ${E.label} | ${s.model} | **לא נמדד** | — | — | — | — | הריצה נעצרה לפני שהגיעה אליו |`;
   const status = s.fatal ? `⚠️ ${s.fatal.slice(0, 60)}` : s.errors ? `${s.errors} שגיאות` : "תקין";
-  return `| ${E.label} | ${s.model} | **${s.mentionedRuns}/${s.runs}** (${pct(s.mentionRate)}) | ${s.questionsWith}/${s.questionsTotal} | ${s.avgPosition ?? "—"} | ${s.citedRuns} | ${trendText(s.mentionRate, p?.mentionRate)} | ${status} · $${s.cost.toFixed(3)} |`;
+  return `| ${E.label} | ${s.model} | **${s.mentionedRuns}/${s.runs}** (${pct(s.mentionRate)}) | ${s.questionsWith}/${s.questionsTotal} | ${s.avgPosition ?? "—"} | ${s.citedRuns} | ${trendText(s.mentionRate, p?.runs > 0 ? p.mentionRate : null)} | ${status} · $${s.cost.toFixed(3)} |`;
 }).join("\n");
 
 const compRows = summary.competitors.slice(0, 15).map(c => `| ${c.name} | ${c.answers} | ${c.aheadOfUs} | ${c.questions.map(q => Number(q.slice(1))).join(", ")} | ${c.engines.map(e => ENGINES[e].label.split(" ")[0]).join(", ")} |`).join("\n") || "| (לא זוהו מתחרים מהרשימה) | | | | |";
 // דוגמה אחת לכל מנוע (שאלה 1, ריצה ראשונה) — כדי שמאיר יראה איך התשובה נראית
-const examples = runnable.map(e => {
+const examples = measured.map(e => {
   const a = state.engines[e].answers.find(x => x.text);
   if (!a) return `**${ENGINES[e].label}:** (אין תשובה)`;
   const snippet = a.text.replace(/\s+/g, " ").trim().slice(0, 600);
@@ -574,9 +611,23 @@ const discRows = summary.discovered.slice(0, 12).map(d => `| ${d.kind === "domai
 const srcRows = summary.sources.map(s => `| ${s.kind} | ${s.count} | ${s.hosts.map(([h, n]) => `${h} (${n})`).join(", ")} |`).join("\n") || "| (לא היו ציטוטים) | | |";
 const ourPagesRows = Object.entries(summary.ourPages).sort((a, b) => b[1] - a[1]).map(([p, n]) => `- \`${p}\` — ${n}`).join("\n");
 
+const prevMeasuredCount = prev ? Object.values(prev.engines || {}).filter(x => x.runs > 0).length : 0;
+const trendLine = !prev ? "קו בסיס (ריצה ראשונה)"
+  : !cmp ? `קו בסיס (ב-${prev.month} לא נמדד אף אחד מהמנועים שנמדדו החודש, אז אין למה להשוות)`
+  : cmp.allCurrent && prevMeasuredCount === cmp.engines.length ? `${trendText(cmp.cur, cmp.prev)} (מול ${prev.month}: ${pct(cmp.prev)})`
+  : `${trendText(cmp.cur, cmp.prev)} (רק במנועים שנמדדו בשני החודשים, ${cmp.engines.map(shortName).join(" ו-")}: ${pct(cmp.cur)} מול ${pct(cmp.prev)} ב-${prev.month})`;
+const notMeasuredLine = [
+  failedEngines.length ? `**לא נמדדו בגלל שגיאת API: ${failedEngines.map(e => `${ENGINES[e].label} — ${summary.engines[e].failReason}`).join("; ")}.** הם לא נכללים בממוצעים, במגמה ובהמלצות — פירוט בסוף הדוח.` : "",
+  emptyEngines.length ? `לא נמדדו כי הריצה נעצרה: ${emptyEngines.map(e => ENGINES[e].label).join(", ")}.` : "",
+].filter(Boolean).join(" ");
+const BILLING = { openai: "https://platform.openai.com/settings/organization/billing", anthropic: "https://platform.claude.com/", gemini: "https://aistudio.google.com/", perplexity: "https://console.perplexity.ai/", xai: "https://console.x.ai/" };
+const failedHowto = failedEngines.map(e => {
+  const s = summary.engines[e]; const quota = /קרדיט/.test(s.failReason);
+  return `**${ENGINES[e].label} — ${s.failReason}.** ${quota ? `המפתח קיים, אבל בחשבון אין יתרה. נכנסים ל-${BILLING[e]} → מוסיפים קרדיט (כמה דולרים מספיקים לחודשים). אין צורך להחליף מפתח.` : `לבדוק את המפתח \`${ENGINES[e].envKey}\` ואת החשבון אצל הספק (${BILLING[e]}).`} אחרי התיקון המנוע יחזור לבד בריצה של החודש הבא. מי שלא רוצה לחכות: GitHub → Actions → geo-monitor → Run workflow עם force=true (מריץ את כל המנועים מחדש, עלות של כמה דולרים).`;
+}).join("\n\n");
 const statusLine = o.runs === 0
   ? "⚠️ לא התקבלו תשובות — בדוק מפתחות ושגיאות."
-  : `AI Lab הוזכר ב-**${o.mentionedRuns} מתוך ${o.runs}** תשובות (**${pct(o.mentionRate)}**) · ב-**${o.questionsWith} מתוך ${o.questionsTotal}** שאלות · האתר שלנו צוטט כמקור ב-${o.citedRuns} תשובות · מגמה: **${prev ? trendText(o.mentionRate, prev.overall?.mentionRate) + ` (מול ${prev.month}: ${pct(prev.overall?.mentionRate)})` : "קו בסיס (ריצה ראשונה)"}**`;
+  : `AI Lab הוזכר ב-**${o.mentionedRuns} מתוך ${o.runs}** תשובות (**${pct(o.mentionRate)}**) · ב-**${o.questionsWith} מתוך ${o.questionsTotal}** שאלות · האתר שלנו צוטט כמקור ב-${o.citedRuns} תשובות · מגמה: **${trendLine}**`;
 
 const report = `# דוח GEO חודשי — ${MONTH}${prev ? "" : " (קו בסיס)"}
 
@@ -585,7 +636,7 @@ _האם ChatGPT, Gemini, Perplexity, Claude ו-Grok ממליצים על ${IS_PRO
 ## שורת מצב
 ${statusLine}
 ${summary.stoppedForBudget ? `\n⚠️ **הריצה נעצרה באמצע** כי העלות המשוערת עברה את התקציב ($${BUDGET}). חלק מהשאלות לא נבדקו בכל המנועים.\n` : ""}
-מנועים שנבדקו: ${runnable.map(e => ENGINES[e].label).join(", ") || "אין"}. ${missingKeys.length ? `**לא נבדקו (חסר מפתח API): ${missingKeys.map(e => ENGINES[e].label).join(", ")}** — הוראות השגה בסוף הדוח.` : "כל 5 המנועים נבדקו."}${skippedByFilter.length ? ` (דולגו ידנית בריצה הזו: ${skippedByFilter.map(e => ENGINES[e].label).join(", ")})` : ""}
+מנועים שנבדקו: ${measured.map(e => ENGINES[e].label).join(", ") || "אין"}. ${notMeasuredLine ? notMeasuredLine + " " : ""}${missingKeys.length ? `**לא נבדקו (חסר מפתח API): ${missingKeys.map(e => ENGINES[e].label).join(", ")}** — הוראות השגה בסוף הדוח.` : notMeasuredLine ? "" : "כל 5 המנועים נבדקו."}${skippedByFilter.length ? ` (דולגו ידנית בריצה הזו: ${skippedByFilter.map(e => ENGINES[e].label).join(", ")})` : ""}
 
 ## ציון לפי מנוע
 | מנוע | מודל | תשובות עם AI Lab | שאלות עם AI Lab | מיקום ממוצע* | האתר שלנו צוטט | מגמה | מצב · עלות |
@@ -595,9 +646,9 @@ ${engineRows}
 _*מיקום = באיזה מקום AI Lab הוזכר מבין העסקים שבתשובה (1 = ראשון). "האתר שלנו צוטט" = ai-lab.co.il הופיע כמקור מצוטט, גם אם השם לא נכתב._
 
 ## לפי שאלה
-| שאלה | ${runnable.map(e => ENGINES[e].label.split(" ")[0]).join(" | ")} |
-|---|${runnable.map(() => "---").join("|")}|
-${questions.map(q => `| ${qLabel(q.id)} | ${runnable.map(e => cell(e, q.id)).join(" | ")} |`).join("\n")}
+${measured.length ? `| שאלה | ${measured.map(shortName).join(" | ")} |
+|---|${measured.map(() => "---").join("|")}|
+${questions.map(q => `| ${qLabel(q.id)} | ${measured.map(e => cell(e, q.id)).join(" | ")} |`).join("\n")}` : "אף מנוע לא נמדד החודש."}
 
 ## המתחרים המובילים (מי מופיע במקומנו)
 | מתחרה | בכמה תשובות | מתוכן לפנינו* | באילו שאלות (מספר) | באילו מנועים |
@@ -620,9 +671,9 @@ ${ourPagesRows ? `\n**עמודים שלנו שצוטטו:**\n${ourPagesRows}` : 
 ## 3 המלצות קונקרטיות${recsLLM ? "" : " (ניסוח אוטומטי — Claude לא היה זמין)"}
 ${recsText}
 
-## איך נראית תשובה (דוגמה אחת לכל מנוע)
-${examples}
-
+## איך נראית תשובה (דוגמה אחת לכל מנוע שנמדד)
+${examples || "(אין תשובות להציג)"}
+${failedHowto ? `\n## מנועים שלא נמדדו בגלל שגיאת API — מה עושים (למאיר)\n${failedHowto}\n` : ""}
 ${missingKeys.length ? `## מפתחות חסרים — איך משיגים (למאיר, צעד-צעד)
 כל מפתח שתוסיף יצטרף אוטומטית לריצה של החודש הבא. אחרי \`gh secret set\` אפשר גם להריץ מיד: GitHub → ריפו ai-lab → Actions → geo-monitor → Run workflow.
 
@@ -636,8 +687,8 @@ _איך זה עובד: הסקריפט \`agent/geo/geo-monitor.mjs\` שואל כ�
 `;
 
 const reportPath = path.join(REPORTS_DIR, `דוח-GEO${IS_PRO ? "-Pro" : ""}-${MONTH}.md`);
-fs.writeFileSync(reportPath, report);
-fs.writeFileSync(path.join(HERE, `latest${SFX}.json`), JSON.stringify({ month: MONTH, report: path.relative(REPO, reportPath), summary: path.relative(REPO, path.join(RESULTS_DIR, "summary.json")), generatedAt: summary.generatedAt, mentionRate: o.mentionRate, totalCost: summary.totalCost, missingKeys }, null, 2));
-if (process.env.GEO_COPY_DIR) { try { fs.copyFileSync(reportPath, path.join(process.env.GEO_COPY_DIR, `דוח-GEO${IS_PRO ? "-Pro" : ""}-${MONTH}.md`)); log("הועתק ל-", process.env.GEO_COPY_DIR); } catch (e) { log("העתקה נכשלה:", e.message); } }
+writeFile(reportPath, report);
+writeFile(path.join(HERE, `latest${SFX}.json`), JSON.stringify({ month: MONTH, measuredEngines: measured, failedEngines, report: path.relative(REPO, reportPath), summary: path.relative(REPO, path.join(RESULTS_DIR, "summary.json")), generatedAt: summary.generatedAt, mentionRate: o.mentionRate, totalCost: summary.totalCost, missingKeys }, null, 2));
+if (process.env.GEO_COPY_DIR && !REPLAY) { try { fs.copyFileSync(reportPath, path.join(process.env.GEO_COPY_DIR, `דוח-GEO${IS_PRO ? "-Pro" : ""}-${MONTH}.md`)); log("הועתק ל-", process.env.GEO_COPY_DIR); } catch (e) { log("העתקה נכשלה:", e.message); } }
 log(`סיום · ציון ${pct(o.mentionRate)} · עלות $${summary.totalCost.toFixed(2)} · דוח: ${reportPath}`);
 console.log(report);

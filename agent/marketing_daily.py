@@ -195,6 +195,37 @@ def google_block(summary):
 
 
 # ---------- אינסטגרם / פייסבוק ----------
+IG_MEDIA_FIELDS = "caption,timestamp,permalink,media_product_type,like_count,comments_count"
+
+
+def ig_local_date(ts):
+    """תאריך הפרסום בשעון ישראל. ה-API מחזיר UTC ("2026-12-02T22:30:00+0000"), ופוסט של אחרי חצות בישראל שייך ליום הבא."""
+    return dt.datetime.fromisoformat(ts.replace("Z", "+00:00").replace("+0000", "+00:00")).astimezone(TZ).date()
+
+
+def ig_media_for(day):
+    """הפוסטים באינסטגרם שעלו ביום נתון, עם לייקים, תגובות והגעה. אם ה-API מסרב לבקשה עם insights (יש סוגי מדיה בלי) — חוזרים לבקשה בלי הגעה."""
+    r = get(f"{IG}/media", fields=IG_MEDIA_FIELDS + ",insights.metric(reach)", limit=15)
+    if "data" not in r:
+        r = get(f"{IG}/media", fields=IG_MEDIA_FIELDS, limit=15)
+    return [m for m in r.get("data", []) if ig_local_date(m["timestamp"]) == day]
+
+
+def ig_reach(m):
+    for d in (m.get("insights") or {}).get("data") or []:
+        if d.get("name") == "reach" and d.get("values"):
+            return d["values"][0].get("value")
+    return None
+
+
+def ig_line(m):
+    # 03.12.2026: נבדק מול ה-API — ❤️ 0 · 💬 0 בדוחות היה מדידה אמיתית (הפוסטים הגיעו ל-3–8 חשבונות), לא תקלה.
+    # לכן מציגים גם הגעה, ושדה שלא חזר מה-API מוצג כ-"?" ולא כ-0.
+    reach = ig_reach(m)
+    return (f"אינסטגרם ({m.get('media_product_type','').lower()}): \"{(m.get('caption') or '')[:38].replace(chr(10),' ')}…\" · ❤️ {m.get('like_count', '?')} · 💬 {m.get('comments_count', '?')}"
+            + (f" · הגעה {reach}" if reach is not None else "") + " · " + h("a", "לפוסט", href=m["permalink"]))
+
+
 def social_block(state, summary):
     ig = get(IG, fields="followers_count,media_count"); fb = get(PAGE, fields="followers_count,fan_count")
     f_now = ig.get("followers_count", 0); f_prev = state.get("ig_followers")
@@ -206,15 +237,16 @@ def social_block(state, summary):
         parts.append(h("p", "🏆 " + h("b", "חצינו 350 עוקבים — פוסט התחרות להורים יוצא היום ב-18:00 אוטומטית."))); state["contest_notified"] = True
     since = int(dt.datetime.combine(yday, dt.time.min, TZ).timestamp()); until = int(dt.datetime.combine(today, dt.time.min, TZ).timestamp())
     posts = get(f"{PAGE}/posts", fields="message,created_time,permalink_url,insights.metric(post_impressions_unique)", since=since, until=until, limit=20).get("data", [])
-    media = get(f"{IG}/media", fields="caption,timestamp,permalink,media_product_type,like_count,comments_count", limit=15).get("data", [])
-    media = [m for m in media if m["timestamp"][:10] == yday.isoformat()]
+    media = ig_media_for(yday)
     items = []
     for m in media:
-        items.append(h("li", f"אינסטגרם ({m.get('media_product_type','').lower()}): \"{(m.get('caption') or '')[:38].replace(chr(10),' ')}…\" · ❤️ {m.get('like_count',0)} · 💬 {m.get('comments_count',0)} · " + h("a", "לפוסט", href=m["permalink"])))
+        items.append(h("li", ig_line(m)))
     for p in posts:
         reach = (p.get("insights", {}).get("data") or [{}])[0].get("values", [{}])[0].get("value", "?")
         items.append(h("li", f"פייסבוק: \"{(p.get('message') or '')[:38].replace(chr(10),' ')}…\" · הגעה {reach} · " + h("a", "לפוסט", href=p.get("permalink_url", ""))))
     parts.append(h("h3", f"פוסטים שעלו אתמול ({yday.strftime('%d.%m')})") + (h("ul", "".join(items)) if items else h("p", "לא עלו פוסטים.")))
+    if any(m.get("like_count") == 0 and ig_reach(m) is not None for m in media):
+        parts.append(h("p", h("i", "הלייקים והתגובות נמדדים בבוקר שאחרי הפרסום. \"הגעה\" = כמה חשבונות ראו את הפוסט; 0 לייקים עם הגעה נמוכה הוא מדידה אמיתית, לא תקלה בדוח.")))
     return "".join(parts)
 
 
