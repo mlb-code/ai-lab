@@ -2,7 +2,7 @@
 // הנתונים כאן הם מהדוחות האמיתיים של 2026-12 (Issues #123, #125).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, findDate, findCount, existingLlmsLine, phraseInLlms, existingBlogUrl, usableLlms, parseRecs, validateRecs, renderRecs, generateRecs, heuristicRecs } from "./geo-lib.mjs";
+import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, findDate, findCount, existingLlmsLine, phraseInLlms, existingBlogUrl, usableLlms, parseRecs, validateRecs, renderRecs, generateRecs, heuristicRecs, brandAnswers, buildAccuracyPrompt, parseClaims, validateClaims, checkAccuracy, renderAccuracy, mergeAccuracy, quoteIn, hasPriceAmount } from "./geo-lib.mjs";
 
 const OPENAI_429 = 'HTTP 429: {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","code":"credit_balance_exhausted"}}';
 const ORDER = ["openai", "gemini", "perplexity", "anthropic", "xai"];
@@ -185,4 +185,137 @@ test("ריצה חלקית (only=openai) מתמזגת ל-summary.json הקיים 
   const f2 = mergeSummary(onlyFailed, { ...fresh, competitors: [{ id: "new" }] });
   assert.equal(f2.competitors[0].id, "new");
   assert.equal(f2.partialMerge.listsFrom, "fresh");
+});
+
+// ---------- בדיקת דיוק ("דיוק: מה ה-AI אומר עלינו") ----------
+const ACC_LLMS = `# AI Lab\n${"שורת מילוי כללית על בית הספר. ".repeat(10)}\n## פרטים מעשיים\n- **גילאים:** ילדים ונוער 9–17.\n- **מספר מפגשים:** 8 מפגשים בכל קורס לילדים ונוער.\n- **גודל קבוצה:** עד 5 תלמידים בכיתה, בקבוצות גיל נפרדות.\n- **פורמט:** מפגשים חיים בזום, בעברית.\n- **מחיר:** בינה מלאכותית ויזמות — 990 ₪. תכנות באמצעות AI — 1,290 ₪.\n- **המחזור הקרוב:** המחזור הבא ייפתח בקרוב; פרטים בוואטסאפ 054-650-0794.`;
+const ACC_PRO_LLMS = `# AI Lab Pro\n> סוכני AI, אוטומציות, מערכות פנימיות ואפליקציות לעסקים בישראל.\n${"שורת מילוי כללית על הסטודיו. ".repeat(10)}\n- טלפון/וואטסאפ: 054-6500795 · מייל: meir@ai-lab.co.il\n## מוצרים\nאין מחירון באתר. המחיר נקבע אחרי שיחה קצרה או מיפוי, נכתב במסמך ולא זז.\n- אוטומציה ב-14 יום (תהליך אחד).\n- תשלום באבני דרך 40/40/20.`;
+const ans = (questionId, run, text, mentioned = true) => ({ questionId, question: questions.find(q => q.id === questionId)?.text || questionId, run, text, analysis: { mentioned } });
+const G_PRICE = "**AI Lab** מציע קורס של 8 מפגשים בזום לגילאי 9–17, במחיר 1,490 ₪ לקורס.";
+const C_OK = "AI Lab – קורס לגילאי 9-17, 8 מפגשים חיים בזום, בעלות 990₪, עד 5 תלמידים בכיתה. יש גם מורה פרטי ב-250 ₪ לשיעור.";
+const engineData = {
+  openai: { answers: [{ questionId: "q03", run: 1, error: "HTTP 429" }] },
+  gemini: { answers: [ans("q03", 1, G_PRICE), ans("q02", 1, "MindPlay מציעה חוגים. לא הוזכר אף אחד אחר.", false)] },
+  anthropic: { answers: [ans("q02", 1, C_OK), ans("q02", 2, C_OK)] },
+};
+const accAnswers = brandAnswers(engineData, ["gemini", "anthropic"]);
+const vctx = (over = {}) => ({ profile: "kids", answers: accAnswers, llmsText: ACC_LLMS, ...over });
+const claim = (over = {}) => ({ engine: "anthropic", questionId: "q02", factType: "price", quote: "בעלות 990₪, עד 5 תלמידים בכיתה", claimed: "990 ₪", truth: "בינה מלאכותית ויזמות — 990 ₪", verdict: "נכון", ...over });
+const WRONG_PRICE = claim({ engine: "gemini", questionId: "q03", quote: "במחיר 1,490 ₪ לקורס", claimed: "1,490 ₪", verdict: "שגוי" });
+const accArgs = (over = {}) => ({ profile: "kids", site: "https://ai-lab.co.il", brand: "AI Lab", audience: "הורים", answers: accAnswers, llmsText: ACC_LLMS, ...over });
+const rOpts = { profile: "kids", brand: "AI Lab", site: "https://ai-lab.co.il", questions, engineShort: e => ({ gemini: "Gemini", anthropic: "Claude" })[e] || e };
+const wrapClaims = claims => "```json\n" + JSON.stringify({ claims }) + "\n```";
+
+test("דיוק: נבדקות רק תשובות שהזכירו אותנו, ורק ממנועים שנמדדו", () => {
+  assert.deepEqual(accAnswers.map(a => `${a.engine}/${a.questionId}#${a.run}`), ["gemini/q03#1", "anthropic/q02#1", "anthropic/q02#2"]);
+  assert.equal(brandAnswers(engineData, ["openai"]).length, 0);
+  const { system, user, included } = buildAccuracyPrompt(accArgs());
+  assert.equal(included.length, 3);
+  assert.match(user, /engine: gemini \| questionId: q03/); assert.doesNotMatch(user, /openai/); assert.doesNotMatch(user, /MindPlay מציעה/);
+  assert.ok(user.includes(ACC_LLMS)); assert.match(system, /cohort_date/); assert.doesNotMatch(system, /990|9–17|עד 5|054/); // האמת לא כתובה בפרומפט הקבוע, רק ב-llms.txt המצורף
+  assert.equal(quoteIn("**בעלות 990₪**,  עד 5 תלמידים", C_OK), true);  // Markdown ורווחים לא משנים
+  assert.equal(quoteIn("לגילאי 9–17", C_OK), true);                    // סוג המקף לא משנה
+  assert.equal(quoteIn("בעלות 890₪", C_OK), false);
+  assert.equal(hasPriceAmount(ACC_LLMS), true); assert.equal(hasPriceAmount(ACC_PRO_LLMS), false); assert.equal(hasPriceAmount("כ-20$ לחודש"), true);
+});
+
+test("דיוק: טענה נכונה עוברת, ומחיר שגוי מסומן שגוי עם ציטוט מהתשובה ומ-llms.txt", () => {
+  const v = validateClaims([claim(), WRONG_PRICE, claim({ factType: "age", quote: "קורס לגילאי 9-17", claimed: "גילאי 9-17", truth: "ילדים ונוער 9–17" })], vctx());
+  assert.deepEqual(v.dropped, []);
+  assert.deepEqual(v.claims.map(c => c.verdict), ["נכון", "שגוי", "נכון"]);
+  const out = renderAccuracy({ status: "ok", answersChecked: 3, answersTotal: 3, engines: ["gemini", "anthropic"], counts: { correct: 2, wrong: 1, unverifiable: 0 }, claims: v.claims }, rOpts);
+  assert.match(out.split("\n")[0], /נבדקו 3 תשובות .*\(Gemini, Claude\).*\*\*2 נכון · 1 שגוי · 0 לא ניתן לאימות\*\*/);
+  assert.match(out, /\*\*Gemini\*\*, שאלה 3 \("כמה עולה קורס AI לילדים"\) · מחיר/);
+  assert.match(out, /נאמר: "במחיר 1,490 ₪ לקורס"/); assert.match(out, /הנכון \(llms\.txt\): "בינה מלאכותית ויזמות — 990 ₪"/);
+  assert.doesNotMatch(out, /בעלות 990₪/); // טענות נכונות לא מודפסות, רק נספרות
+  // אותה טענה שגויה גם בחודש הקודם → מסומנת כחוזרת
+  const prev = { month: "2026-12", accuracy: { status: "ok", claims: [{ ...WRONG_PRICE, engine: "anthropic", questionId: "q01" }] } };
+  assert.match(renderAccuracy({ status: "ok", answersChecked: 3, answersTotal: 3, engines: ["gemini"], counts: { correct: 0, wrong: 1, unverifiable: 0 }, claims: [v.claims[1]] }, { ...rOpts, prev }), /חוזר גם מ-2026-12/);
+  // אין טענות שגויות → שורה אחת
+  assert.match(renderAccuracy({ status: "ok", answersChecked: 3, answersTotal: 3, engines: ["anthropic"], counts: { correct: 1, wrong: 0, unverifiable: 0 }, claims: [v.claims[0]] }, rOpts), /\nלא נמצאה אף טענה שגויה\.$/);
+});
+
+test("דיוק: ציטוט מומצא נמחק (מהתשובה או מ-llms.txt), ומנוע שלא נמדד נמחק", () => {
+  const v = validateClaims([
+    claim({ quote: "AI Lab גובה 2,400 ₪ לקורס", claimed: "2,400 ₪", verdict: "שגוי" }),              // המשפט לא קיים בתשובה
+    claim({ engine: "gemini", questionId: "q03", quote: "בעלות 990₪, עד 5 תלמידים בכיתה" }),          // קיים, אבל בתשובה של מנוע אחר
+    claim({ questionId: "q03" }),                                                                     // קיים, אבל בשאלה אחרת
+    claim({ truth: "המחיר הוא 890 ₪ בלבד" }),                                                         // "אמת" שלא כתובה ב-llms.txt
+    claim({ engine: "openai", questionId: "q03" }),                                                   // ChatGPT לא נמדד
+    claim({ factType: "founder" }), claim({ verdict: "כנראה נכון" }),
+    claim({ factType: "group_size", claimed: "עד 5 תלמידים", truth: "עד 5 תלמידים בכיתה", verdict: "שגוי" }), // "שגוי" שסותר את עצמו
+    claim({ factType: "contact", quote: "בעלות 990₪, עד 5 תלמידים בכיתה", claimed: "054-6500794", truth: "054-650-0794", verdict: "שגוי" }),
+  ], vctx());
+  assert.equal(v.claims.length, 0); assert.equal(v.dropped.length, 9);
+  assert.match(v.dropped[0].reason, /quote לא מופיע/); assert.match(v.dropped[3].reason, /truth .* לא מופיע כלשונו ב-llms\.txt/); assert.match(v.dropped[4].reason, /openai.*לא נמדד/);
+});
+
+test("דיוק: עובדה ש-llms.txt לא קובע היא 'לא ניתן לאימות', אף פעם לא 'שגוי'", () => {
+  const priv = { quote: "יש גם מורה פרטי ב-250 ₪ לשיעור", claimed: "250 ₪ לשיעור פרטי", truth: "" };
+  const v = validateClaims([claim({ ...priv, verdict: "שגוי" }), claim({ ...priv, questionId: "q02", factType: "sessions", claimed: "שיעור פרטי", verdict: "נכון" }), claim({ ...priv, verdict: "נכון", truth: "בינה מלאכותית ויזמות — 990 ₪", claimed: "250 ₪" })], vctx());
+  assert.deepEqual(v.claims.map(c => c.verdict), ["לא ניתן לאימות", "לא ניתן לאימות", "לא ניתן לאימות"]); // השלישי: מחיר "נכון" שהמספר שלו לא כתוב ב-llms.txt
+  assert.equal(v.downgraded, 3);
+});
+
+test("דיוק ב-Pro: llms.txt בלי מחירון → מחיר שהמנוע המציא הוא 'שגוי'", () => {
+  const proAnswers = brandAnswers({ gemini: { answers: [{ ...ans("q10", 1, "AI Lab Pro של מאיר לביא בונה סוכני AI לעסקים, והקמת סוכן וואטסאפ עולה שם 2,900 ₪. המחיר נקבע אחרי שיחה."), question: "מה זה AI Lab Pro?" }] } }, ["gemini"]);
+  const pctx = { profile: "pro", answers: proAnswers, llmsText: ACC_PRO_LLMS };
+  const p = over => ({ engine: "gemini", questionId: "q10", factType: "price", quote: "הקמת סוכן וואטסאפ עולה שם 2,900 ₪", claimed: "2,900 ₪", truth: "אין מחירון באתר.", verdict: "שגוי", ...over });
+  const v = validateClaims([p(), p({ truth: "", verdict: "לא ניתן לאימות", claimed: "2,900 ₪ לסוכן" }), p({ quote: "המחיר נקבע אחרי שיחה", claimed: "המחיר נקבע אחרי שיחה", truth: "המחיר נקבע אחרי שיחה קצרה או מיפוי", verdict: "נכון" }),
+    p({ factType: "services", quote: "בונה סוכני AI לעסקים", claimed: "סוכני AI לעסקים", truth: "סוכני AI, אוטומציות, מערכות פנימיות", verdict: "נכון" })], pctx);
+  assert.deepEqual(v.claims.map(c => c.verdict), ["שגוי", "שגוי", "נכון", "נכון"]);
+  assert.equal(v.claims[1].noPriceInLlms, true);
+  const out = renderAccuracy({ status: "ok", answersChecked: 1, answersTotal: 1, engines: ["gemini"], counts: { correct: 2, wrong: 2, unverifiable: 0 }, claims: v.claims }, { ...rOpts, profile: "pro", brand: "AI Lab Pro", site: "https://pro.ai-lab.co.il", questions: [{ id: "q10", text: "מה זה AI Lab Pro?" }] });
+  assert.match(out, /נאמר: "הקמת סוכן וואטסאפ עולה שם 2,900 ₪"\n  - הנכון \(llms\.txt\): "אין מחירון באתר\."/);
+  assert.match(out, /לא מפורסם שום מחיר/);
+  // באתר הילדים יש מחירים ב-llms.txt, ולכן מחיר שלא כתוב שם הוא "לא ניתן לאימות" ולא "שגוי"
+  assert.equal(validateClaims([claim({ quote: "יש גם מורה פרטי ב-250 ₪ לשיעור", claimed: "250 ₪", truth: "", verdict: "שגוי" })], vctx()).claims[0].verdict, "לא ניתן לאימות");
+});
+
+test("דיוק: llms.txt לא התקבל → 'לא נבדק' עם הסיבה, בלי לקרוא למודל", async () => {
+  let called = 0; const callModel = async () => { called++; return wrapClaims([claim()]); };
+  for (const llmsText of ["", "<!DOCTYPE html><html>404</html>".padEnd(400, " ")]) {
+    const acc = await checkAccuracy(accArgs({ llmsText, llmsReason: "האתר החזיר HTTP 503", callModel }));
+    assert.equal(acc.status, "not_checked"); assert.deepEqual(acc.claims, []);
+    assert.equal(renderAccuracy(acc, rOpts), "לא נבדק: לא הצלחתי לקרוא את https://ai-lab.co.il/llms.txt (האתר החזיר HTTP 503).");
+  }
+  assert.equal(called, 0);
+  assert.equal((await checkAccuracy(accArgs({ answers: [], callModel }))).status, "no_mentions");
+  assert.match(renderAccuracy(await checkAccuracy(accArgs({ callModel: null })), rOpts), /^לא נבדק: אין מפתח/);
+});
+
+test("checkAccuracy: פלט תקין → תוצאות; פסול → ניסיון שני; פסול פעמיים → לא מודפסות טענות", async () => {
+  const good = [claim(), WRONG_PRICE];
+  const bad = [claim({ quote: "משפט שלא נאמר מעולם על AI Lab" }), claim({ engine: "openai" }), WRONG_PRICE];
+  const ok = await checkAccuracy(accArgs({ callModel: async () => wrapClaims([...good, claim({ quote: "ציטוט מומצא אחד בלבד" , claimed: "1,000 ₪" })]) }));
+  assert.equal(ok.status, "ok"); assert.deepEqual(ok.counts, { correct: 1, wrong: 1, unverifiable: 0 }); assert.equal(ok.dropped, 1); assert.equal(ok.answersChecked, 3);
+  assert.deepEqual(ok.engines, ["gemini", "anthropic"]);
+  const calls = [];
+  const second = await checkAccuracy(accArgs({ callModel: async ({ user }) => { calls.push(user); return calls.length === 1 ? wrapClaims(bad) : wrapClaims(good); } }));
+  assert.equal(calls.length, 2); assert.match(calls[1], /נפסל בבדיקה אוטומטית/); assert.match(calls[1], /quote לא מופיע/);
+  assert.equal(second.status, "ok"); assert.equal(second.claims.length, 2);
+  for (const reply of [wrapClaims(bad), "סליחה, אין לי JSON", '{"claims":[{"engine":"gemini"']) {
+    const failed = await checkAccuracy(accArgs({ callModel: async () => reply }));
+    assert.equal(failed.status, "failed"); assert.deepEqual(failed.claims, []);
+    const out = renderAccuracy(failed, rOpts);
+    assert.match(out, /^הבדיקה לא הושלמה החודש/); assert.doesNotMatch(out, /1,490|נאמר/);
+  }
+  const apiDown = await checkAccuracy(accArgs({ callModel: async () => { throw new Error("HTTP 529: overloaded"); } }));
+  assert.equal(apiDown.status, "failed"); assert.match(apiDown.reason, /תקלה בצד הספק/);
+  assert.deepEqual((await checkAccuracy(accArgs({ callModel: async () => '{"claims":[]}' }))).counts, { correct: 0, wrong: 0, unverifiable: 0 });
+  assert.equal(parseClaims('{"recommendations":[]}'), null);
+});
+
+test("דיוק בריצה חלקית: הטענות של מנוע שלא רץ עכשיו נשמרות ב-summary.json", () => {
+  const acc = (engines, claims) => ({ status: "ok", engines, claims, counts: { correct: 0, wrong: claims.length, unverifiable: 0 }, checkedAt: "t" });
+  const existing = acc(["gemini", "anthropic"], [WRONG_PRICE, claim({ verdict: "שגוי", claimed: "1,100 ₪" })]);
+  const fresh = acc(["gemini"], [claim({ engine: "gemini", questionId: "q03" })]);
+  const m = mergeAccuracy(existing, fresh, ["gemini"]);
+  assert.deepEqual(m.claims.map(c => `${c.engine}:${c.claimed}`), ["anthropic:1,100 ₪", "gemini:990 ₪"]);
+  assert.deepEqual(m.counts, { correct: 1, wrong: 1, unverifiable: 0 });
+  assert.equal(mergeAccuracy(existing, { status: "failed", claims: [] }, ["gemini"]), existing); // בדיקה שנכשלה לא מוחקת תוצאה קיימת
+  assert.equal(mergeAccuracy(null, fresh, []), fresh);
+  const eng = runs => ({ label: "x", runs, mentionedRuns: 0, byQuestion: {} });
+  const ms = mergeSummary({ month: "2026-12", engines: { gemini: eng(3), anthropic: eng(3) }, accuracy: existing }, { month: "2026-12", engines: { gemini: eng(3) }, accuracy: fresh });
+  assert.deepEqual(ms.accuracy.engines.sort(), ["anthropic", "gemini"]);
 });
