@@ -6,7 +6,15 @@ on:
     - cron: '50 5 * * *'
     - cron: '10,30,50 6 * * *'
     - cron: '0 7 * * *'
-  workflow_dispatch: {}
+  # הפעלה ידנית / מהמק של מאיר (~/.claude/tools/ailab_report_trigger.sh, כל בוקר 07:35 ו-09:35).
+  # גם כאן: אם כבר יש דוח של היום, הריצה יוצאת מיד. force=true מריץ בכל זאת (דוח נוסף לאותו יום).
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "להריץ גם אם כבר יש דוח של היום"
+        type: boolean
+        required: false
+        default: false
 permissions:
   issues: write
   contents: write
@@ -19,10 +27,18 @@ jobs:
       - uses: actions/checkout@v4
       - name: כבר יש דוח היום?
         id: dup
-        env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        env:
+          GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
+          FORCE: "${{ inputs.force }}"
         run: |
+          # "היום" = התאריך בישראל, נקבע פעם אחת כאן ומשמש גם לכותרת ה-Issue בהמשך.
           TODAY=$(TZ=Asia/Jerusalem date +%d.%m.%Y)
-          if [ "${{ github.event_name }}" = "schedule" ] && gh issue list --label marketing-daily --search "$TODAY in:title" --json number -q '.[0].number' | grep -q .; then echo "skip=true" >> $GITHUB_OUTPUT; fi
+          echo "today=$TODAY" >> $GITHUB_OUTPUT
+          if [ "$FORCE" = "true" ]; then echo "force=true — מריץ גם אם יש דוח של היום"; exit 0; fi
+          # בודק כותרת מדויקת, בכל מצב (פתוח או סגור), בלי תלות באינדקס החיפוש
+          if gh issue list --label marketing-daily --state all --limit 30 --json title -q '.[].title' | grep -Fxq "דוח שיווק יומי · $TODAY"; then
+            echo "skip=true" >> $GITHUB_OUTPUT; echo "כבר יש דוח של $TODAY — מדלג (להרצה חוזרת: force=true)"
+          fi
       - uses: actions/setup-node@v4
         if: steps.dup.outputs.skip != 'true'
         with: { node-version: 20 }
@@ -53,7 +69,7 @@ jobs:
         if: steps.dup.outputs.skip != 'true'
         env: { GH_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
         run: |
-          TODAY=$(TZ=Asia/Jerusalem date +%d.%m.%Y)
+          TODAY="${{ steps.dup.outputs.today }}"
           gh label create marketing-daily --color 1d76db --description "דוח שיווק יומי" 2>/dev/null || true
           gh issue create --title "דוח שיווק יומי · $TODAY" --label marketing-daily --body-file report.md
       - name: שמירת מצב

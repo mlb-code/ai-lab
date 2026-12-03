@@ -2,7 +2,7 @@
 // הנתונים כאן הם מהדוחות האמיתיים של 2026-12 (Issues #123, #125).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, findDate, findCount, existingLlmsLine, phraseInLlms, existingBlogUrl, usableLlms, parseRecs, validateRecs, renderRecs, generateRecs, heuristicRecs } from "./geo-lib.mjs";
+import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, findDate, findCount, existingLlmsLine, phraseInLlms, existingBlogUrl, usableLlms, parseRecs, validateRecs, renderRecs, generateRecs, heuristicRecs } from "./geo-lib.mjs";
 
 const OPENAI_429 = 'HTTP 429: {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","code":"credit_balance_exhausted"}}';
 const ORDER = ["openai", "gemini", "perplexity", "anthropic", "xai"];
@@ -129,4 +129,60 @@ test("ניסוח אוטומטי (בלי מודל): מספרים מהטבלה, ב
   for (const r of recs) { assert.equal(findDate(r), null); assert.doesNotMatch(r, /ChatGPT/); }
   const noLlms = heuristicRecs({ facts, llmsText: "", llmsOk: false });
   assert.doesNotMatch(noLlms.join("\n"), /להוסיף ל-llms\.txt/);
+});
+
+test("ריצה חלקית (only=openai) מתמזגת ל-summary.json הקיים ולא דורסת את שאר המנועים", () => {
+  const eng = (label, runs, mentionedRuns, citedRuns, by) => ({ label, runs, errors: runs ? 0 : 36, mentionedRuns, mentionRate: runs ? mentionedRuns / runs : 0, citedRuns, cost: 0.5, byQuestion: by });
+  const existing = {
+    month: "2026-11", generatedAt: "2026-11-02T07:10:00.000Z",
+    engines: {
+      openai: eng("ChatGPT (OpenAI)", 0, 0, 0, bq([0], [0], [0], 0)),
+      gemini: eng("Gemini (Google)", 9, 3, 1, bq([0], [0], [3, 2])),
+      anthropic: eng("Claude (Anthropic)", 9, 6, 2, bq([3, 1], [0], [3, 2])),
+    },
+    overall: { runs: 18, mentionedRuns: 9, mentionRate: 0.5, questionsWith: 2, questionsTotal: 3, citedRuns: 3 },
+    competitors: [{ id: "automaziot", name: "אוטומציות AI", answers: 13, engines: ["gemini", "anthropic"] }],
+    discovered: [{ name: "x.co.il", kind: "domain", answers: 2 }], sources: [{ kind: "אתר ישראלי אחר", count: 195 }], ourPages: { "/": 4 },
+    totalCost: 1.2,
+  };
+  const fresh = {
+    month: "2026-11", generatedAt: "2026-11-10T09:21:36.422Z", missingKeys: ["perplexity", "xai"],
+    engines: { openai: eng("ChatGPT (OpenAI)", 9, 3, 1, bq([0], [3, 1], [0])) },
+    measuredEngines: ["openai"],
+    overall: { runs: 9, mentionedRuns: 3, mentionRate: 1 / 3, questionsWith: 1, questionsTotal: 3, citedRuns: 1 },
+    competitors: [], discovered: [], sources: [], ourPages: {}, totalCost: 0.018,
+  };
+  const before = JSON.stringify(existing);
+  const m = mergeSummary(existing, fresh);
+  assert.deepEqual(Object.keys(m.engines).sort(), ["anthropic", "gemini", "openai"]); // שום מנוע לא אבד
+  assert.equal(m.engines.openai.runs, 9);                 // המנוע שרץ עכשיו התעדכן
+  assert.deepEqual(m.engines.gemini, existing.engines.gemini); // והאחרים נשארו כמו שהיו
+  assert.deepEqual(m.measuredEngines.sort(), ["anthropic", "gemini", "openai"]);
+  assert.deepEqual(m.overall, { runs: 27, mentionedRuns: 12, mentionRate: 12 / 27, questionsWith: 3, questionsTotal: 3, citedRuns: 4 });
+  assert.equal(m.competitors[0].id, "automaziot");        // רשימות חוצות-מנועים נשארות מהסיכום המלא
+  assert.equal(m.ourPages["/"], 4);
+  assert.equal(m.totalCost, 1.218);
+  assert.equal(m.generatedAt, fresh.generatedAt);
+  assert.deepEqual(m.partialMerge.rerunEngines, ["openai"]);
+  assert.deepEqual(m.partialMerge.keptEngines.sort(), ["anthropic", "gemini"]);
+  assert.equal(JSON.stringify(existing), before);         // הקלט לא שונה
+  assert.equal(comparableTrend({ gemini: { runs: 9, mentionedRuns: 3 } }, m.engines).engines[0], "gemini"); // החודש הבא יכול שוב להשוות
+
+  // ריצה חלקית שנכשלה כולה (נגמר הקרדיט) לא מוחקת מדידה תקינה קיימת
+  const failed = { ...fresh, engines: { gemini: eng("Gemini (Google)", 0, 0, 0, bq([0], [0], [0], 0)) }, overall: { runs: 0, mentionedRuns: 0, mentionRate: 0, questionsWith: 0, questionsTotal: 3, citedRuns: 0 } };
+  const k = mergeSummary(existing, failed);
+  assert.equal(k.engines.gemini.runs, 9);
+  assert.deepEqual(k.overall.runs, 18);
+  assert.deepEqual(k.partialMerge.rerunEngines, []);
+
+  // אין סיכום קיים / חודש אחר / הריצה החדשה מכסה את כל המנועים הקיימים → הסיכום החדש כמו שהוא
+  assert.equal(mergeSummary(null, fresh), fresh);
+  assert.equal(mergeSummary({ ...existing, month: "2026-10" }, fresh), fresh);
+  assert.equal(mergeSummary({ month: "2026-11", engines: { openai: existing.engines.openai } }, fresh), fresh);
+
+  // סיכום קיים שיש בו רק מנוע שלא נמדד: הרשימות נלקחות מהריצה החדשה
+  const onlyFailed = { month: "2026-11", engines: { xai: eng("Grok (xAI)", 0, 0, 0, {}) }, competitors: [{ id: "old" }], totalCost: 0 };
+  const f2 = mergeSummary(onlyFailed, { ...fresh, competitors: [{ id: "new" }] });
+  assert.equal(f2.competitors[0].id, "new");
+  assert.equal(f2.partialMerge.listsFrom, "fresh");
 });
