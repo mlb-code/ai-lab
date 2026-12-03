@@ -25,7 +25,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, usableLlms, generateRecs, heuristicRecs as heuristicRecsLib } from "./geo-lib.mjs";
+import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, usableLlms, generateRecs, heuristicRecs as heuristicRecsLib } from "./geo-lib.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(HERE, "..", "..");
@@ -477,7 +477,16 @@ function summarize() {
   return { month: MONTH, generatedAt: new Date().toISOString(), runsPerQuestion: RUNS, engines: perEngine, measuredEngines: runnable.filter(e => perEngine[e].state === "ok"), missingKeys, overall, competitors, discovered: discoveredList, sources, ourPages, totalCost: +state.totalCost.toFixed(3), stoppedForBudget: state.stopped, budget: BUDGET };
 }
 const summary = summarize();
-writeFile(path.join(RESULTS_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+// ריצה חלקית (GEO_ONLY) לא דורסת את summary.json של החודש: היא מתמזגת לתוכו, כדי שהמנועים האחרים לא יאבדו (ראו mergeSummary).
+const SUMMARY_PATH = path.join(RESULTS_DIR, "summary.json");
+let existingSummary = null;
+if (ONLY.length && !REPLAY && fs.existsSync(SUMMARY_PATH)) { try { existingSummary = JSON.parse(fs.readFileSync(SUMMARY_PATH, "utf8")); } catch { /* קובץ פגום — נכתוב מחדש */ } }
+const saveSummary = () => {
+  const out = existingSummary ? mergeSummary(existingSummary, summary) : summary;
+  if (out !== summary) log(`ריצה חלקית (${ONLY.join(",")}) — summary.json מוזג עם הקיים; נשמרו: ${out.partialMerge.keptEngines.join(", ")}`);
+  writeFile(SUMMARY_PATH, JSON.stringify(out, null, 2));
+};
+saveSummary();
 const measured = summary.measuredEngines;                                   // מנועים עם לפחות תשובה תקינה אחת
 const failedEngines = runnable.filter(e => summary.engines[e].state === "failed"); // כל הקריאות נכשלו (למשל נגמר הקרדיט)
 const emptyEngines = runnable.filter(e => summary.engines[e].state === "empty");   // לא הספיקו לרוץ (עצירת תקציב)
@@ -557,7 +566,7 @@ const recsLLM = await llmRecommendations();
 const recsText = !measured.length ? "אין המלצות החודש: אף מנוע לא נמדד, ואין נתונים להסתמך עליהם."
   : recsLLM || heuristicRecsLib({ facts, competitors: summary.competitors, llmsText, llmsOk, isPro: IS_PRO, audience: AUD }).map((r, i) => `${i + 1}. ${r}`).join("\n");
 summary.totalCost = +state.totalCost.toFixed(3);
-writeFile(path.join(RESULTS_DIR, "summary.json"), JSON.stringify(summary, null, 2));
+saveSummary();
 
 // ---------- הדוח ----------
 const KEY_HOWTO = {

@@ -42,6 +42,47 @@ export function comparableTrend(curEngines, prevEngines) {
   };
 }
 
+// ---------- מיזוג סיכום של ריצה חלקית (GEO_ONLY) לתוך summary.json הקיים של אותו חודש ----------
+// נוסף 03.12.2026: ריצה ידנית עם only=openai דרסה את summary.json של Pro 2026-11 והשאירה בו רק את openai,
+// כך שהסיכום של Gemini ו-Claude אבד ולא היה למה להשוות בחודש הבא.
+// הכלל: מנוע שרץ עכשיו מחליף את הרשומה שלו; מנוע שלא רץ עכשיו נשאר כמו שהיה; מנוע שרץ עכשיו ונכשל כולו
+// לא מוחק מדידה תקינה קיימת. הסיכום הכולל (overall) מחושב מחדש מכל המנועים.
+// הרשימות החוצות-מנועים (מתחרים, גילויים, מקורות, העמודים שלנו) אי אפשר לפצל לפי מנוע, ולכן הן נשארות
+// מהסיכום הקיים כל עוד יש בו מנוע מדוד אחר; אחרת נלקחות מהריצה החדשה.
+export function mergeSummary(existing, fresh) {
+  if (!existing || typeof existing !== "object" || !existing.engines || typeof existing.engines !== "object") return fresh;
+  if (existing.month && fresh.month && existing.month !== fresh.month) return fresh;
+  const freshEngines = fresh.engines || {};
+  const engines = { ...existing.engines };
+  const rerun = [], keptMeasured = [];
+  for (const [e, s] of Object.entries(freshEngines)) {
+    if (existing.engines[e]?.runs > 0 && !(s?.runs > 0)) { keptMeasured.push(e); continue; }
+    engines[e] = s; rerun.push(e);
+  }
+  const carried = Object.keys(existing.engines).filter(e => !(e in freshEngines));
+  if (!carried.length && !keptMeasured.length) return fresh; // אין מה לשמר — הריצה החדשה מכסה הכול
+  const list = Object.values(engines);
+  const sum = k => list.reduce((t, s) => t + (s?.[k] || 0), 0);
+  const runs = sum("runs"), mentionedRuns = sum("mentionedRuns");
+  const qWith = new Set();
+  for (const s of list) for (const [q, b] of Object.entries(s?.byQuestion || {})) if (b?.mentioned > 0) qWith.add(q);
+  const othersMeasured = [...carried, ...keptMeasured].some(e => existing.engines[e]?.runs > 0);
+  const lists = othersMeasured ? existing : fresh;
+  return {
+    ...fresh,
+    engines,
+    measuredEngines: Object.keys(engines).filter(e => engines[e]?.runs > 0),
+    overall: {
+      runs, mentionedRuns, mentionRate: runs ? mentionedRuns / runs : 0,
+      questionsWith: qWith.size, questionsTotal: Math.max(existing.overall?.questionsTotal || 0, fresh.overall?.questionsTotal || 0),
+      citedRuns: sum("citedRuns"),
+    },
+    competitors: lists.competitors || [], discovered: lists.discovered || [], sources: lists.sources || [], ourPages: lists.ourPages || {},
+    totalCost: +((existing.totalCost || 0) + (fresh.totalCost || 0)).toFixed(3),
+    partialMerge: { at: fresh.generatedAt || null, rerunEngines: rerun, keptEngines: [...carried, ...keptMeasured], listsFrom: othersMeasured ? "existing" : "fresh" },
+  };
+}
+
 // ---------- עובדות לפי שאלה (אותם מספרים בדיוק שמופיעים בטבלת "לפי שאלה") ----------
 const shortLabel = label => String(label || "").split(" ")[0];
 export function buildFacts(questions, engines, order) {
