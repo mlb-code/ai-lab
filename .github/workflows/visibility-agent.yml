@@ -3,7 +3,12 @@ name: visibility-agent
 on:
   schedule:
     - cron: '0 5 * * 5'   # כל יום שישי 08:00 שעון ישראל
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "1 = להפיק דוח גם אם כבר יש Issue של היום (ריק = בלם הכפילות פעיל)"
+        required: false
+        default: ""
 
 permissions:
   issues: write
@@ -26,4 +31,5 @@ jobs:
           GA4_PRO_PROPERTY_ID: ${{ vars.GA4_PRO_PROPERTY_ID }}
           CLARITY_PRO_TOKEN: ${{ secrets.CLARITY_PRO_TOKEN }}
           CLARITY_API_TOKEN: ${{ secrets.CLARITY_API_TOKEN }}
+          FORCE: ${{ github.event.inputs.force }}
         run: node agent/visibility-agent.mjs
