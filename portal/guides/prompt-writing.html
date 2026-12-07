@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>איך כותבים פרומפט מנצח · AI Lab</title>
+<meta name="description" content="מדריך קצר לכתיבת פרומפט: מה זה פרומפט, חמישה כללי זהב ודוגמאות לפרומפט חלש מול חזק, כדי לקבל מ-Claude ומ-ChatGPT תשובה שימושית.">
+<link rel="canonical" href="https://ai-lab.co.il/portal/guides/prompt-writing.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "איך כותבים פרומפט מנצח", "description": "מדריך קצר לכתיבת פרומפט: מה זה פרומפט, חמישה כללי זהב ודוגמאות לפרומפט חלש מול חזק, כדי לקבל מ-Claude ומ-ChatGPT תשובה שימושית.", "inLanguage": "he", "author": {"@type": "Person", "name": "מאיר לביא", "url": "https://ai-lab.co.il"}, "publisher": {"@type": "Organization", "name": "AI Lab", "logo": {"@type": "ImageObject", "url": "https://ai-lab.co.il/favicon.png"}}, "datePublished": "2026-04-18", "dateModified": "2026-12-07", "mainEntityOfPage": "https://ai-lab.co.il/portal/guides/prompt-writing.html"}</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800;900&display=swap');
 * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -30,7 +33,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: #fff;
 }
 .slide.active { opacity: 1; pointer-events: auto; transform: translateX(0); }
 .slide-inner { max-width: 900px; width: 100%; text-align: center; }
-.slide h1 {
+.slide h1, .slide h2.as-h1 {
   font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 900;
   background: linear-gradient(135deg, var(--primary), var(--accent));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
@@ -334,7 +337,7 @@ html, body { height: 100%; overflow: hidden; background: var(--bg); color: #fff;
   <div class="slide">
     <div class="slide-inner">
       <span class="emoji-hero">&#x1F680;</span>
-      <h1>עכשיו אתה מוכן!</h1>
+      <h2 class="as-h1">עכשיו אתה מוכן!</h2>
       <p style="font-size: 1.2rem;">פרומפט טוב = תוצאה טובה. פשוט ככה.</p>
       <p style="color: var(--gold); font-weight: 700; font-size: 1.1rem;">תתחיל בקטן, תשפר בכל פעם, ותראה איך אתה הופך למקצוען &#x1F389;</p>
       <div class="tip" style="margin-top: 30px;">&#x1F4A1; רוצה לתרגל? שאל את <strong>עוזר AI Lab</strong> (הכפתור הכחול בפורטל) "תן לי אתגר פרומפט" — הוא ייתן לך משימה!</div>
