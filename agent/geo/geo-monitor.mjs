@@ -16,6 +16,7 @@
 //   GEO_MONTH=YYYY-MM   חודש הדוח (ברירת מחדל: החודש הנוכחי בשעון ישראל)
 //   GEO_BUDGET_USD=5    תקרת עלות משוערת לריצה — מעבר לה הריצה נעצרת והדוח מציין זאת
 //   GEO_ONLY=gemini,anthropic   להריץ רק מנועים מסוימים (לבדיקות)
+//   GEO_DISABLE_OPENAI=0   להחזיר את ChatGPT (OpenAI) לריצה. ברירת המחדל: כבוי (ראו DISABLED למטה)
 //   GEO_LIMIT=2         להריץ רק N שאלות ראשונות (לבדיקות)
 //   GEO_JUDGE=0         לכבות את שופט ה-LLM הזול (Haiku) שמחלץ שמות עסקים שלא ברשימה
 //   GEO_COPY_DIR=/path  להעתיק את הדוח גם לתיקייה נוספת (למשל ailab-center-platform)
@@ -249,6 +250,14 @@ const ENGINES = {
   },
 };
 const ENGINE_ORDER = ["openai", "gemini", "perplexity", "anthropic", "xai"];
+// מנועים כבויים (09.12.2026, החלטת מאיר): ChatGPT כבוי בשני הפרופילים כי בחשבון OpenAI אין קרדיט, וכל דוח הציג "36 שגיאות".
+// מנוע כבוי לא נקרא בכלל (אין קריאת API ואין שגיאות), לא נכנס לממוצעים, למגמה ולהמלצות, ולא מופיע כ"חסר מפתח" — רק שורת "כבוי" בדוח.
+// להחזיר אותו: GEO_DISABLE_OPENAI=0 בסביבת הריצה (ב-workflow: שורה ב-env של geo-monitor.yml), או למחוק את השורה שלו כאן. הקוד והמפתח נשארים.
+const DISABLED = {
+  openai: process.env.GEO_DISABLE_OPENAI === "0" ? null : "כבוי (החלטת מאיר 09.12.2026, אין קרדיט בחשבון OpenAI)",
+};
+const isDisabled = e => Boolean(DISABLED[e]);
+const disabledEngines = ENGINE_ORDER.filter(isDisabled);
 
 function estimateCost(engine, usage) {
   if (typeof usage.reportedCost === "number") return usage.reportedCost;
@@ -351,12 +360,12 @@ async function judgeOrgs(text) {
 
 // ---------- הרצה ----------
 const state = { totalCost: 0, stopped: false, engines: {} };
-const activeEngines = ENGINE_ORDER.filter(e => !ONLY.length || ONLY.includes(e));
+const activeEngines = ENGINE_ORDER.filter(e => !isDisabled(e) && (!ONLY.length || ONLY.includes(e)));
 const hasInput = e => REPLAY ? fs.existsSync(path.join(RESULTS_DIR, `${e}.json`)) : Boolean(process.env[ENGINES[e].envKey]);
-const missingKeys = ENGINE_ORDER.filter(e => !hasInput(e));
+const missingKeys = ENGINE_ORDER.filter(e => !isDisabled(e) && !hasInput(e));
 const runnable = activeEngines.filter(hasInput);
-const skippedByFilter = ENGINE_ORDER.filter(e => !activeEngines.includes(e) && hasInput(e));
-log(`חודש ${MONTH} · ${questions.length} שאלות × ${RUNS} ריצות · מנועים: ${runnable.join(", ") || "(אין)"} · חסרים: ${missingKeys.join(", ") || "-"}`);
+const skippedByFilter = ENGINE_ORDER.filter(e => !isDisabled(e) && !activeEngines.includes(e) && hasInput(e));
+log(`חודש ${MONTH} · ${questions.length} שאלות × ${RUNS} ריצות · מנועים: ${runnable.join(", ") || "(אין)"} · חסרים: ${missingKeys.join(", ") || "-"}${disabledEngines.length ? ` · כבויים: ${disabledEngines.join(", ")}` : ""}`);
 
 async function runEngine(engine) {
   const E = ENGINES[engine];
@@ -640,6 +649,7 @@ function cell(e, qid) {
 const o = summary.overall;
 const engineRows = ENGINE_ORDER.map(e => {
   const E = ENGINES[e];
+  if (isDisabled(e)) return `| ${E.label} | — | — | — | — | — | — | ${DISABLED[e]} |`;
   if (!runnable.includes(e)) return `| ${E.label} | ${E.model} | — | — | — | — | — | חסר מפתח (הוראות למטה) |`;
   const s = summary.engines[e]; const p = prev?.engines?.[e];
   if (s.state === "failed") return `| ${E.label} | ${s.model} | **לא נמדד (שגיאת API)** | — | — | — | — | ⚠️ ${s.failReason} · $${s.cost.toFixed(3)} |`;
@@ -680,12 +690,12 @@ const statusLine = o.runs === 0
 
 const report = `# דוח GEO חודשי — ${MONTH}${prev ? "" : " (קו בסיס)"}
 
-_האם ChatGPT, Gemini, Perplexity, Claude ו-Grok ממליצים על ${IS_PRO ? "AI Lab Pro" : "AI Lab"} כש${AUD} שואלים בעברית? נוצר אוטומטית ב-${TODAY_IL}. ${questions.length} שאלות × ${RUNS} ריצות בכל מנוע, עם חיפוש ברשת מופעל._
+_האם ${ENGINE_ORDER.filter(e => !isDisabled(e)).map(shortName).join(", ").replace(/, ([^,]+)$/, " ו-$1")} ממליצים על ${IS_PRO ? "AI Lab Pro" : "AI Lab"} כש${AUD} שואלים בעברית? נוצר אוטומטית ב-${TODAY_IL}. ${questions.length} שאלות × ${RUNS} ריצות בכל מנוע, עם חיפוש ברשת מופעל._
 
 ## שורת מצב
 ${statusLine}
 ${summary.stoppedForBudget ? `\n⚠️ **הריצה נעצרה באמצע** כי העלות המשוערת עברה את התקציב ($${BUDGET}). חלק מהשאלות לא נבדקו בכל המנועים.\n` : ""}
-מנועים שנבדקו: ${measured.map(e => ENGINES[e].label).join(", ") || "אין"}. ${notMeasuredLine ? notMeasuredLine + " " : ""}${missingKeys.length ? `**לא נבדקו (חסר מפתח API): ${missingKeys.map(e => ENGINES[e].label).join(", ")}** — הוראות השגה בסוף הדוח.` : notMeasuredLine ? "" : "כל 5 המנועים נבדקו."}${skippedByFilter.length ? ` (דולגו ידנית בריצה הזו: ${skippedByFilter.map(e => ENGINES[e].label).join(", ")})` : ""}
+מנועים שנבדקו: ${measured.map(e => ENGINES[e].label).join(", ") || "אין"}. ${notMeasuredLine ? notMeasuredLine + " " : ""}${missingKeys.length ? `**לא נבדקו (חסר מפתח API): ${missingKeys.map(e => ENGINES[e].label).join(", ")}** — הוראות השגה בסוף הדוח.` : notMeasuredLine ? "" : disabledEngines.length ? "כל המנועים הפעילים נבדקו." : "כל 5 המנועים נבדקו."}${disabledEngines.map(e => ` ${shortName(e)}: ${DISABLED[e]}.`).join("")}${skippedByFilter.length ? ` (דולגו ידנית בריצה הזו: ${skippedByFilter.map(e => ENGINES[e].label).join(", ")})` : ""}
 
 ## ציון לפי מנוע
 | מנוע | מודל | תשובות עם AI Lab | שאלות עם AI Lab | מיקום ממוצע* | האתר שלנו צוטט | מגמה | מצב · עלות |
