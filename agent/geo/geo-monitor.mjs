@@ -515,7 +515,7 @@ function trendText(cur, old) {
 // ---------- המלצות (Claude Sonnet 5, עם נפילה לניסוח דטרמיניסטי) ----------
 // 03.12.2026: המודל מקבל את טבלת "לפי שאלה" עצמה (רק מנועים שנמדדו) ואת llms.txt המלא כפי שהוא באתר עכשיו, ומחזיר JSON.
 // את המספרים שבנימוק כותב הקוד מהטבלה (renderRecs), והפלט נבדק (validateRecs): שאלה מהרשימה, בלי תאריכים, בלי ספירות חופשיות,
-// בלי שורה שכבר קיימת ב-llms.txt, ובלי להסתמך על מנוע שלא נמדד. נפסל פעמיים → ניסוח אוטומטי מהעובדות.
+// בלי שורה שכבר קיימת ב-llms.txt, ובלי להסתמך על מנוע שלא נמדד. 09.12.2026: גם בלי ימים/שעות של מחזור, ובפרופיל Pro בלי מחירים ו"החל מ". נפסל פעמיים → ניסוח אוטומטי מהעובדות.
 const facts = buildFacts(questions, summary.engines, ENGINE_ORDER);
 // מחזיר { text, reason }: הטקסט ריק כשהקובץ לא התקבל, ו-reason מסביר למה (מוצג בסעיף "דיוק")
 async function fetchLlms() {
@@ -530,7 +530,7 @@ async function fetchLlms() {
 const { text: llmsText, reason: llmsReason } = measured.length ? await fetchLlms() : { text: "", reason: "אף מנוע לא נמדד" };
 const llmsOk = Boolean(llmsText);
 if (measured.length && !llmsOk) log("⚠️ לא הצלחתי לקרוא את llms.txt מהאתר — לא יהיו המלצות לגביו");
-const recCtx = { facts, llmsText, llmsOk, failedEngineNames: [...failedEngines, ...emptyEngines].map(shortName) };
+const recCtx = { facts, llmsText, llmsOk, isPro: IS_PRO, failedEngineNames: [...failedEngines, ...emptyEngines].map(shortName) };
 
 async function llmRecommendations() {
   if (REPLAY || !process.env.ANTHROPIC_API_KEY || !measured.length) return null;
@@ -551,9 +551,10 @@ async function llmRecommendations() {
 1. questionId רק מרשימת השאלות המותרות. הרשימה מסודרת מהחלשה לחזקה — העדף את הראשונות.
 2. אל תכתוב ב-title וב-action שום מספר הופעות, ריצות, יחס או אחוז (כמו "0/3", "5 מתוך 36", "13 תשובות"). את שורת הנתונים מצרף הקוד לבד מהטבלה. אל תכתוב "אף מנוע לא הזכיר אותנו" אלא אם בטבלה כל המנועים באותה שאלה על 0.
 3. אל תציע שום דבר שכבר קיים. לפני הצעת שורה ל-llms.txt ודא שאין ב-llms.txt המצורף שורה שאומרת אותו דבר, גם בניסוח אחר. מאמר שכבר מופיע ברשימת המאמרים שב-llms.txt אינו "מאמר חדש" — אם הוא רלוונטי, הצע לחזק אותו וציין את שמו.
-4. בלי תאריכים מכל סוג ובלי מועדי פתיחת מחזור (לא יום, לא חודש, לא "נפתח ב-…") — לא ב-title, לא ב-action ולא ב-proposedLine.
+4. בלי תאריכים מכל סוג ובלי מועדי פתיחת מחזור (לא יום, לא חודש, לא "נפתח ב-…"), וגם בלי ימים בשבוע ובלי שעות של מחזור או מפגש — לא ב-title, לא ב-action ולא ב-proposedLine. אם ב-llms.txt כתוב שהמחזור הבא ייפתח "בקרוב", זו החלטה מכוונת של מאיר עד שייקבע מועד: אל תציע להחליף אותה בתאריך ואל תעיר עליה.
 5. ${notMeasured.length ? `המנועים הבאים לא נמדדו החודש (שגיאת API): ${notMeasured.join(", ")}. אל תזכיר אותם ואל תסיק מהם דבר.` : "הסתמך רק על המנועים שמופיעים בטבלה."}
-6. כל ניסוח מוצע לאתר או ל-llms.txt ידבר רק על AI Lab — בלי טענות על מתחרים (מה הם עושים או לא עושים); מותר רק לציין שהם מופיעים בתשובות. אל תמציא עובדות על AI Lab (מחירים, היקפים) שאינן ב-llms.txt.${IS_PRO ? "" : " אל תציע לשנות את גילאי היעד (9–17) או לפרסם דבר על תנאי שימוש של כלים."}`;
+6. כל ניסוח מוצע לאתר או ל-llms.txt ידבר רק על AI Lab — בלי טענות על מתחרים (מה הם עושים או לא עושים); מותר רק לציין שהם מופיעים בתשובות. אל תמציא עובדות על AI Lab (מחירים, היקפים) שאינן ב-llms.txt.${IS_PRO ? "" : " אל תציע לשנות את גילאי היעד (9–17) או לפרסם דבר על תנאי שימוש של כלים."}${IS_PRO ? `
+7. באתר AI Lab Pro אין מחירים בשום מקום, וזו החלטה של מאיר: אל תכתוב מחיר, טווח מחירים או "החל מ-…" — לא ב-title, לא ב-action ולא ב-proposedLine — ואל תציע להוסיף מחירים או מחירון. אל תזכיר שמות של לקוחות (עסקים או אנשים) של AI Lab Pro.` : ""}`;
   const user = `## טבלת התוצאות (שאלה | נוסח | הופעות של AI Lab לפי מנוע | סה"כ)\n${table}\n\n## שאלות שמותר להמליץ עליהן (מהחלשה לחזקה)\n${allowed.map(f => f.id).join(", ")}\n\n## מתחרים, מקורות ודוגמאות (JSON)\n${JSON.stringify(digest, null, 1).slice(0, 30000)}\n\n## ${llmsOk ? `llms.txt הנוכחי (${SITE}/llms.txt)\n${llmsText.slice(0, 60000)}` : "llms.txt לא התקבל — אין להמליץ על שינוי בו"}`;
   const callModel = async ({ system, user }) => {
     const j = await postJson("https://api.anthropic.com/v1/messages", { "x-api-key": process.env.ANTHROPIC_API_KEY, "anthropic-version": "2023-06-01" }, {

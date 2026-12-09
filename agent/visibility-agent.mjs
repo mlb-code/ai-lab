@@ -5,6 +5,7 @@
 // (2) אחריותיות: הדוח נפתח ב"מה קרה עם ההמלצה מהשבוע שעבר" (מהדוח הקודם, התגובות עליו והקומיטים מאז), וההמלצה החדשה = משימה אחת עם אחראי (מאיר / קלוד).
 // (3) "סטטוס סריקה בגוגל": URL Inspection למאמרים של 02–03.10 ולדף הבית — gsc-inspect.mjs (אותה רשימה כמו ה-workflow הידני gsc-inspect).
 import crypto from "node:crypto";
+import fs from "node:fs";
 import { withoutQA, QA_NOTE } from "./ga4-qa-filter.mjs";
 import { inspectUrls, inspectionLines, inspectionMarkdown, proSitemapLine } from "./gsc-inspect.mjs";
 
@@ -218,14 +219,14 @@ async function techChecks() {
         out.push(blocked.length ? `⚠️ robots.txt חוסם זחלני AI: ${blocked.join(", ")}` : "זחלני AI (GPTBot/ClaudeBot/Gemini/Perplexity/Grok): לא חסומים");
       }
       if (path === "/llms.txt" && r.ok) {
-        // טריות (28.09.2026): הבינות עונות לפי הקובץ הזה — מועדים ישנים או "בקרוב" = תשובות שגויות להורים
+        // טריות (28.09.2026): הבינות עונות לפי הקובץ הזה — קובץ ישן = תשובות שגויות להורים.
+        // 09.12.2026: "המחזור הבא ייפתח בקרוב" בלי תאריך הוא החלטה של מאיר (03.12.2026) עד שייקבע מועד — המילה "בקרוב" כבר לא מפעילה אזהרה.
         const txt = await r.text();
         const m = txt.match(/עודכן לאחרונה:\s*(\d{4}-\d{2}-\d{2})/);
         const ageDays = m ? Math.round((Date.now() - new Date(m[1]).getTime()) / 86400000) : null;
         if (ageDays == null) out.push("⚠️ llms.txt: אין שורת 'עודכן לאחרונה'");
-        else if (ageDays > 45) out.push(`⚠️ llms.txt לא עודכן ${ageDays} ימים (מאז ${m[1]}) — לעדכן מועדי מחזורים ומחירים`);
+        else if (ageDays > 45) out.push(`⚠️ llms.txt לא עודכן ${ageDays} ימים (מאז ${m[1]}) — לוודא שהמחירים והפרטים בו עדכניים`);
         else out.push(`llms.txt עודכן לפני ${ageDays} ימים`);
-        if (/בקרוב/.test(txt)) out.push("⚠️ llms.txt מכיל 'בקרוב' — להחליף בתאריך אמיתי");
       }
       if (path === "/sitemap.xml" && r.ok) {
         const n = ((await r.text()).match(/<loc>/g) || []).length;
@@ -316,6 +317,21 @@ async function indexingBlock(token) {
   } catch (e) { return { text: `הבדיקה נכשלה: ${e.message.slice(0, 160)}`, table: "" }; }
 }
 
+// ---- מאמרים שכבר קיימים בבלוג (09.12.2026) ----
+// ב-04.12 הסוכן המליץ לכתוב מאמר חדש על "חוג תכנות לילדים" אף שכבר יש כמה כאלה. הרשימה נקראת מתיקיית blog/ שב-checkout
+// (שם קובץ + <title>), בלי רשת, ונמסרת ל-Claude כדי שלא ימליץ על מאמר בנושא שכבר מכוסה. כישלון בקריאה לא עוצר את הדוח.
+function blogArticlesBlock() {
+  try {
+    const dir = new URL("../blog/", import.meta.url);
+    const lines = fs.readdirSync(dir).filter(f => f.endsWith(".html") && f !== "index.html").sort().map(f => {
+      let title = "";
+      try { title = (fs.readFileSync(new URL(f, dir), "utf8").slice(0, 20000).match(/<title>([^<]*)<\/title>/i)?.[1] || "").replace(/\s*\|\s*AI Lab\s*$/, "").trim(); } catch { /* נשאר שם הקובץ בלבד */ }
+      return `- blog/${f}${title ? ` — ${title}` : ""}`;
+    });
+    return lines.length ? `(${lines.length} מאמרים)\n${lines.join("\n")}` : "(לא נמצאו מאמרים בתיקיית blog/)";
+  } catch (e) { return `(רשימת המאמרים לא נקראה: ${String(e.message).slice(0, 100)})`; }
+}
+
 // ---- הרצה ----
 const sa = JSON.parse(gscJson);
 const token = await googleToken(sa);
@@ -352,6 +368,7 @@ const pro = await proBlock(token);
 const proClarity = CLARITY_PRO_TOKEN ? await clarityBlock(CLARITY_PRO_TOKEN, "AI Lab Pro בלבד") : "### Clarity\nחסר CLARITY_PRO_TOKEN.";
 const indexing = await indexingBlock(token);
 const previous = await previousReportBlock();
+const blogArticles = blogArticlesBlock();
 
 const fmtRows = rows => rows.map(r => `${(r.keys || ["(סה\"כ)"]).join(" | ")} — קליקים ${r.clicks}, חשיפות ${r.impressions}, מיקום ${r.position?.toFixed(1)}`).join("\n") || "(אין נתונים)";
 
@@ -371,6 +388,8 @@ ${fmtRows(prevQueries)}
 ${fmtRows(topPages)}
 ### ביטויי היעד — 28 יום אחרונים מול 28 הקודמים (המיצוב "חוג תכנות לילדים" מ-02.10)
 ${watch}
+### מאמרים שכבר קיימים בבלוג — לבדוק כאן לפני שממליצים על מאמר
+${blogArticles}
 ### בדיקות טכניות
 ${tech}
 ### סטטוס סריקה בגוגל (URL Inspection: דף הבית, הבלוג, המאמרים שפורסמו 02–03.10.2026, דף הבית של Pro)
@@ -410,6 +429,10 @@ const res = await fetch("https://api.anthropic.com/v1/messages", {
 **המשימה:** צעד אחד ברור — מה בדיוק ואיפה. אם המשימה היא מאמר: האחראי קלוד, והשורה מתחילה ב"מאמר:" ואחריה הנושא.
 **למה:** המספר מנתוני השבוע שמצדיק אותה.
 **איך נדע שזה עבד:** מה נבדוק בדוח של השבוע הבא.
+כללים מחייבים להמלצה:
+- לפני שאתה ממליץ על מאמר, בדוק ברשימה "מאמרים שכבר קיימים בבלוג" שבנתונים. אל תמליץ על מאמר חדש בנושא שמאמר קיים כבר מכסה, גם אם הכותרת שלו מנוסחת אחרת. במקרה כזה העדף: לחזק מאמר קיים (ציין את שם הקובץ שלו ומה בדיוק להוסיף או לשנות), קישורים פנימיים אליו מדפים אחרים באתר, או פעולה מחוץ לאתר (רישום באינדקסים, קישורים נכנסים מאתרים אחרים). המשימה מתחילה ב"מאמר:" רק כשמדובר במאמר חדש בנושא שאין עליו אף מאמר ברשימה. אם הרשימה לא נקראה, אל תמליץ על מאמר חדש.
+- ביטויי היעד ("חוג תכנות לילדים" והדומים לו): לפי האבחנה מ-25.10.2026 החסם שם הוא סמכות (קישורים נכנסים מאתרים אחרים), לא תוכן חסר — כבר יש באתר כמה מאמרים על הנושא והם באינדקס. לכן אל תמליץ על עוד מאמר בנושא הזה.
+- לעולם אל תציע תאריך, יום בשבוע או שעה של מחזור, ואל תמליץ להוסיף או "לעדכן" מועד מחזור באתר או ב-llms.txt. הנוסח "המחזור הבא ייפתח בקרוב" בלי תאריך הוא החלטה מכוונת של מאיר (03.12.2026), עד שהוא קובע מועד — זו לא תקלה ואין להעיר עליה, גם לא בחלקים האחרים של הדוח.
 אם ההמלצה מהשבוע שעבר לא בוצעה ועדיין היא הכי חשובה — מותר לחזור עליה, אבל כתוב "חוזרת מהשבוע שעבר" ופרק אותה לצעד קטן יותר; אחרת בחר משימה אחרת.
 את הצירוף "ההמלצה השבועית" כתוב רק בכותרת של החלק האחרון — לא בשום מקום אחר בדוח (מערכת אוטומטית מחפשת אותו). בחלק הפתיחה כתוב "ההמלצה מהשבוע שעבר".
 אל תמציא נתונים; אם משהו חסר, כתוב שחסר.`,

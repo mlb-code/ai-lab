@@ -2,7 +2,7 @@
 // הנתונים כאן הם מהדוחות האמיתיים של 2026-12 (Issues #123, #125).
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, findDate, findCount, existingLlmsLine, phraseInLlms, existingBlogUrl, usableLlms, parseRecs, validateRecs, renderRecs, generateRecs, heuristicRecs, brandAnswers, buildAccuracyPrompt, parseClaims, validateClaims, checkAccuracy, renderAccuracy, mergeAccuracy, quoteIn, hasPriceAmount } from "./geo-lib.mjs";
+import { mergeSummary, engineState, isQuotaError, failureReason, comparableTrend, buildFacts, eligibleFacts, evidenceText, findDate, findCount, existingLlmsLine, phraseInLlms, existingBlogUrl, usableLlms, parseRecs, validateRecs, renderRecs, generateRecs, heuristicRecs, brandAnswers, buildAccuracyPrompt, parseClaims, validateClaims, checkAccuracy, renderAccuracy, mergeAccuracy, quoteIn, hasPriceAmount, findSchedule } from "./geo-lib.mjs";
 
 const OPENAI_429 = 'HTTP 429: {"error":{"message":"You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.","type":"insufficient_quota","code":"credit_balance_exhausted"}}';
 const ORDER = ["openai", "gemini", "perplexity", "anthropic", "xai"];
@@ -318,4 +318,17 @@ test("דיוק בריצה חלקית: הטענות של מנוע שלא רץ ע�
   const eng = runs => ({ label: "x", runs, mentionedRuns: 0, byQuestion: {} });
   const ms = mergeSummary({ month: "2026-12", engines: { gemini: eng(3), anthropic: eng(3) }, accuracy: existing }, { month: "2026-12", engines: { gemini: eng(3) }, accuracy: fresh });
   assert.deepEqual(ms.accuracy.engines.sort(), ["anthropic", "gemini"]);
+});
+
+test("09.12: יום בשבוע או שעה של מחזור נפסלים; בפרופיל Pro גם מחיר ו'החל מ'", () => {
+  assert.equal(findSchedule("המפגשים בימי שלישי"), "בימי שלישי"); assert.equal(findSchedule("ביום ראשון ב-17:00"), "ביום ראשון"); assert.equal(findSchedule("מתחילים ב-17:30"), "17:30");
+  for (const okText of ["ביום הראשון של הקורס", "14 יום עבודה", "גילאי 9–17, 8 מפגשים", "דוח בוקר למנהל", "יחס 1:5"]) assert.equal(findSchedule(okText), null, okText);
+  assert.deepEqual(validateRecs(good(), ctx()), []);
+  const day = good(); day[1].proposedLine += " המפגשים בימי שלישי.";
+  assert.match(validateRecs(day, ctx()).join("\n"), /יום בשבוע או שעה/);
+  const price = good(); price[0].action = "להוסיף למאמר שורה: אוטומציה לעסק החל מ-2,900 ₪.";
+  assert.deepEqual(validateRecs(price, ctx()), []); // בפרופיל הילדים מחיר מותר
+  assert.match(validateRecs(price, ctx({ isPro: true })).join("\n"), /אין מחירים/);
+  const from = good(); from[2].action = "להוסיף בעמוד הבית: החל מסכום נמוך.";
+  assert.match(validateRecs(from, ctx({ isPro: true })).join("\n"), /החל מ/);
 });
