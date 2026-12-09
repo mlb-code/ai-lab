@@ -119,6 +119,12 @@ export function findDate(text) {
   for (const re of DATE_RES) { const m = re.exec(String(text || "")); if (m) return m[0]; }
   return null;
 }
+// יום בשבוע או שעה של מחזור/מפגש ("בימי שלישי", "ביום ראשון", "17:00") — אסור כמו תאריך (09.12.2026)
+const SCHEDULE_RES = [/(?<![א-ת])ב?(?:יום|ימי)\s+(?:ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?![א-ת])/, /(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])/];
+export function findSchedule(text) {
+  for (const re of SCHEDULE_RES) { const m = re.exec(String(text || "")); if (m) return m[0]; }
+  return null;
+}
 // ספירות הופעה בטקסט חופשי ("0/3", "5 מתוך 36", "13 תשובות", "40%") — אסור: את המספרים מוסיף הקוד מהטבלה
 const COUNT_RES = [/(?<![\d,.])\d{1,2}\s*\/\s*\d{1,3}(?![\d,])/, /\d+\s*מתוך\s*\d+/, /\d+\s*(?:תשובות|ריצות|הרצות|הופעות|אזכורים|פעמים)/, /\d+\s*%|%\s*\d+/];
 export function findCount(text) {
@@ -180,7 +186,7 @@ export function parseRecs(raw) {
   try { const j = JSON.parse(t.slice(a, b + 1)); return Array.isArray(j.recommendations) ? j.recommendations : null; } catch { return null; }
 }
 
-// מחזיר רשימת בעיות (ריקה = תקין). ctx: { facts, llmsText, llmsOk, failedEngineNames }
+// מחזיר רשימת בעיות (ריקה = תקין). ctx: { facts, llmsText, llmsOk, failedEngineNames, isPro }
 export function validateRecs(recs, ctx) {
   const problems = [];
   if (!Array.isArray(recs) || recs.length !== 3) return ["צריך בדיוק 3 המלצות במערך recommendations"];
@@ -195,6 +201,12 @@ export function validateRecs(recs, ctx) {
     const free = `${r.title || ""} ${r.action || ""}`;
     const d = findDate(`${free} ${line}`);
     if (d) problems.push(`המלצה ${n}: מופיע תאריך ("${d}") — אסור להציע תאריכים או מועדי פתיחת מחזור`);
+    const sch = findSchedule(`${free} ${line}`);
+    if (sch) problems.push(`המלצה ${n}: מופיע יום בשבוע או שעה ("${sch}") — אסור להציע ימים או שעות של מחזור`);
+    if (ctx.isPro) {
+      const price = hasPriceAmount(`${free} ${line}`) ? "סכום כסף" : /החל\s+מ/.test(`${free} ${line}`) ? "החל מ" : null;
+      if (price) problems.push(`המלצה ${n}: מופיע מחיר ("${price}") — באתר AI Lab Pro אין מחירים, אסור לכתוב מחיר, טווח מחירים או "החל מ"`);
+    }
     const c = findCount(free);
     if (c) problems.push(`המלצה ${n}: מופיעה ספירה ("${c}") — אסור לכתוב מספרי הופעות; הקוד מוסיף אותם מהטבלה`);
     for (const name of ctx.failedEngineNames || []) if (name && String(r.action || "").includes(name)) problems.push(`המלצה ${n}: מוזכר ${name}, מנוע שלא נמדד החודש — אסור להשתמש בו כנימוק`);
