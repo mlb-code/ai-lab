@@ -171,13 +171,13 @@ gtag('config', 'AW-18061574299');
         color: var(--on-night-soft); font-family: inherit; font-weight: 600; font-size: .95rem; transition: color .2s;
     }
     .nav-more-btn::after { content: ""; width: 6px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(-45deg); transition: transform .2s; }
-    .nav-more:hover .nav-more-btn, .nav-more:focus-within .nav-more-btn, .nav-more.open .nav-more-btn { color: var(--on-night); }
-    .nav-more.open .nav-more-btn::after, .nav-more:hover .nav-more-btn::after { transform: translateY(1px) rotate(135deg); }
+    .nav-more-btn:hover, .nav-more.open .nav-more-btn { color: var(--on-night); }
+    .nav-more.open .nav-more-btn::after { transform: translateY(1px) rotate(135deg); }
     .nav-more-pop {
         position: absolute; top: 100%; inset-inline-end: -14px; padding-top: 16px; width: 268px;
         opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility .18s;
     }
-    .nav-more:hover .nav-more-pop, .nav-more:focus-within .nav-more-pop, .nav-more.open .nav-more-pop { opacity: 1; visibility: visible; transform: none; }
+    .nav-more.open .nav-more-pop { opacity: 1; visibility: visible; transform: none; }
     .nav-more-card {
         display: grid; gap: 4px; padding: 8px; border-radius: 20px;
         background: linear-gradient(163deg, rgba(214,220,248,.12), rgba(140,148,198,.07)), rgba(14,18,48,.94);
@@ -5111,13 +5111,25 @@ gtag('config', 'AW-18061574299');
 
     // ===== תפריט מובייל =====
     (function navMore(){
-        // "למבוגרים" בבר העליון: נפתח בריחוף ובמקלדת (CSS), ובלחיצה/מגע דרך המחלקה open
+        // "למבוגרים" בבר העליון. הפתיחה והסגירה מנוהלות כאן בלבד (מחלקה open), כדי שלחיצה על הכפתור תסגור באמת:
+        // ריחוף פותח, יציאה סוגרת, לחיצה מחליפה מצב, Escape ולחיצה בחוץ סוגרים.
         const box = document.getElementById('navMore'); if (!box) return;
         const btn = box.querySelector('.nav-more-btn');
-        const set = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
-        btn.addEventListener('click', e => { e.stopPropagation(); set(!box.classList.contains('open')); });
+        let openedAt = 0;
+        const set = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) openedAt = Date.now(); };
+        const isOpen = () => box.classList.contains('open');
+        box.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') set(true); });
+        box.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') set(false); });
+        btn.addEventListener('click', e => {
+            e.stopPropagation();
+            // לחיצה מיד אחרי שהריחוף פתח (פחות מ-350ms) היא "לפתוח", לא "לסגור"
+            if (isOpen() && Date.now() - openedAt < 350) return;
+            set(!isOpen());
+        });
+        box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) set(false); });
+        box.querySelectorAll('.nav-more-card a').forEach(a => a.addEventListener('click', () => set(false)));
         document.addEventListener('click', e => { if (!box.contains(e.target)) set(false); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); btn.blur(); } });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); } });
     })();
     (function mobileMenu(){
         const burger = document.getElementById('burger');
