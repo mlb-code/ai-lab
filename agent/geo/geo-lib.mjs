@@ -119,11 +119,55 @@ export function findDate(text) {
   for (const re of DATE_RES) { const m = re.exec(String(text || "")); if (m) return m[0]; }
   return null;
 }
-// יום בשבוע או שעה של מחזור/מפגש ("בימי שלישי", "ביום ראשון", "17:00") — אסור כמו תאריך (09.12.2026)
-const SCHEDULE_RES = [/(?<![א-ת])ב?(?:יום|ימי)\s+(?:ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?![א-ת])/, /(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])/];
+// יום בשבוע או שעה של מחזור/מפגש ("בימי שלישי", "ביום ראשון", "17:00") — כמו תאריך (09.12.2026). 10.12.2026: גם עם אות שימוש לפניו ("וביום ראשון", "מיום שני")
+const SCHEDULE_RES = [/(?<![א-ת])[ולמש]?ב?(?:יום|ימי)\s+(?:ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת)(?![א-ת])/, /(?<![\d:])(?:[01]?\d|2[0-3]):[0-5]\d(?![\d:])/];
 export function findSchedule(text) {
   for (const re of SCHEDULE_RES) { const m = re.exec(String(text || "")); if (m) return m[0]; }
   return null;
+}
+// 10.12.2026: מאיר קבע מועדים למחזור, והם מפורסמים באתר וב-llms.txt. מעכשיו תאריך, יום בשבוע או שעה נפסלים רק כשהם
+// לא מפורסמים ב-llms.txt שהתקבל בריצה. שום מועד לא כתוב בקוד: כשה-llms.txt יחזור ל"בקרוב", כל מועד ייפסל שוב מעצמו.
+// שורת "עודכן לאחרונה" אינה מועד של מחזור, ולכן התאריך שבה לא נחשב מפורסם.
+const WEEKDAYS = "ראשון|שני|שלישי|רביעי|חמישי|שישי|שבת";
+const HE_MONTH_NUM = { ינואר: 1, פברואר: 2, מרץ: 3, מרס: 3, אפריל: 4, מאי: 5, יוני: 6, יולי: 7, אוגוסט: 8, ספטמבר: 9, אוקטובר: 10, נובמבר: 11, דצמבר: 12 };
+const allMatches = (res, text) => res.flatMap(re => [...String(text || "").matchAll(new RegExp(re.source, "g"))].map(m => m[0]));
+const scheduleSource = llmsText => String(llmsText || "").split("\n").filter(l => !/עודכן לאחרונה/.test(l)).join("\n");
+// תאריך בכל כתיב → { d, m, y } (חלק שלא נכתב = null), כדי ש-"04.01.2027", "4.1" ו-"4 בינואר" יושוו ל-"4.1.2027"
+function dateParts(tok) {
+  let m;
+  if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(tok))) return { d: +m[3], m: +m[2], y: +m[1] };
+  if ((m = /^(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?$/.exec(tok))) return { d: +m[1], m: +m[2], y: m[3] ? (m[3].length === 2 ? 2000 + +m[3] : +m[3]) : null };
+  const mon = new RegExp(HE_MONTHS).exec(tok), y = /\d{4}/.exec(tok), d = /^\d{1,2}(?!\d)/.exec(tok);
+  return { d: d ? +d[0] : null, m: mon ? HE_MONTH_NUM[mon[0]] : null, y: y ? +y[0] : null };
+}
+// התאריך הראשון בטקסט שאינו מפורסם ב-llms.txt (או null). llms.txt ריק → כל תאריך נחשב לא מפורסם.
+export function findUnpublishedDate(text, llmsText) {
+  const pub = allMatches(DATE_RES, scheduleSource(llmsText)).map(dateParts);
+  for (const tok of allMatches(DATE_RES, text)) {
+    const a = dateParts(tok);
+    if (!pub.some(p => a.m === p.m && (a.d == null || a.d === p.d) && (a.y == null || p.y == null || a.y === p.y))) return tok;
+  }
+  return null;
+}
+// היום בשבוע או השעה הראשונים בטקסט שאינם מפורסמים ב-llms.txt (או null). "בימי שלישי" מפורסם גם כשב-llms.txt כתוב "יום שלישי" או "בימי שני או שלישי".
+export function findUnpublishedSchedule(text, llmsText) {
+  const src = scheduleSource(llmsText);
+  const hours = new Set(allMatches([SCHEDULE_RES[1]], src).map(h => h.replace(/^0/, "")));
+  for (const tok of allMatches(SCHEDULE_RES, text)) {
+    const day = new RegExp(`(?:${WEEKDAYS})$`).exec(tok);
+    const published = day
+      ? new RegExp(`(?<![א-ת])[ולמש]?ב?(?:יום|ימי)\\s+(?:(?:${WEEKDAYS})(?:\\s*,\\s*|\\s+או\\s+|\\s+ו[-־]?))*${day[0]}(?![א-ת])`).test(src)
+      : hours.has(tok.replace(/^0/, ""));
+    if (!published) return tok;
+  }
+  return null;
+}
+// השורות ב-llms.txt שיש בהן תאריך, יום בשבוע או שעה (בלי רשימת המאמרים ובלי "עודכן לאחרונה") — סוכן הנראות מצרף אותן לנתונים
+export function publishedScheduleLines(llmsText, max = 12) {
+  const has = l => Boolean(l) && !/\]\(https?:/.test(l) && Boolean(findDate(l) || findSchedule(l));
+  // שורת כותרת (מסתיימת בנקודתיים) שמעל שורת מועד נכנסת גם היא, כדי שיהיה ברור לאיזה קורס המועד שייך
+  return scheduleSource(llmsText).split("\n").map(l => l.trim())
+    .filter((l, i, all) => has(l) || (/:$/.test(l) && has(all[i + 1]))).slice(0, max).map(l => l.slice(0, 300));
 }
 // ספירות הופעה בטקסט חופשי ("0/3", "5 מתוך 36", "13 תשובות", "40%") — אסור: את המספרים מוסיף הקוד מהטבלה
 const COUNT_RES = [/(?<![\d,.])\d{1,2}\s*\/\s*\d{1,3}(?![\d,])/, /\d+\s*מתוך\s*\d+/, /\d+\s*(?:תשובות|ריצות|הרצות|הופעות|אזכורים|פעמים)/, /\d+\s*%|%\s*\d+/];
@@ -186,7 +230,7 @@ export function parseRecs(raw) {
   try { const j = JSON.parse(t.slice(a, b + 1)); return Array.isArray(j.recommendations) ? j.recommendations : null; } catch { return null; }
 }
 
-// מחזיר רשימת בעיות (ריקה = תקין). ctx: { facts, llmsText, llmsOk, failedEngineNames, isPro }
+// מחזיר רשימת בעיות (ריקה = תקין). ctx: { facts, llmsText, llmsOk, failedEngineNames, isPro }. llmsText משמש גם כרשימת המועדים המפורסמים.
 export function validateRecs(recs, ctx) {
   const problems = [];
   if (!Array.isArray(recs) || recs.length !== 3) return ["צריך בדיוק 3 המלצות במערך recommendations"];
@@ -199,10 +243,19 @@ export function validateRecs(recs, ctx) {
     if (!ok.has(r.questionId)) problems.push(`המלצה ${n}: questionId "${r.questionId}" אינו מרשימת השאלות המותרות (${[...ok].join(", ")})`);
     const line = typeof r.proposedLine === "string" ? r.proposedLine.trim() : "";
     const free = `${r.title || ""} ${r.action || ""}`;
-    const d = findDate(`${free} ${line}`);
-    if (d) problems.push(`המלצה ${n}: מופיע תאריך ("${d}") — אסור להציע תאריכים או מועדי פתיחת מחזור`);
-    const sch = findSchedule(`${free} ${line}`);
-    if (sch) problems.push(`המלצה ${n}: מופיע יום בשבוע או שעה ("${sch}") — אסור להציע ימים או שעות של מחזור`);
+    // Pro: כל תאריך/יום/שעה נפסל, כמו קודם. ילדים (10.12.2026): נפסל רק מועד שלא מפורסם ב-llms.txt שהתקבל.
+    if (ctx.isPro) {
+      const d = findDate(`${free} ${line}`);
+      if (d) problems.push(`המלצה ${n}: מופיע תאריך ("${d}") — אסור להציע תאריכים או מועדי פתיחת מחזור`);
+      const sch = findSchedule(`${free} ${line}`);
+      if (sch) problems.push(`המלצה ${n}: מופיע יום בשבוע או שעה ("${sch}") — אסור להציע ימים או שעות של מחזור`);
+    } else {
+      const pub = ctx.llmsOk ? ctx.llmsText : "";
+      const d = findUnpublishedDate(`${free} ${line}`, pub);
+      if (d) problems.push(`המלצה ${n}: מופיע תאריך ("${d}") שאינו מפורסם ב-llms.txt — מותר לחזור רק על מועד שכתוב שם, אסור להציע או להמציא מועד`);
+      const sch = findUnpublishedSchedule(`${free} ${line}`, pub);
+      if (sch) problems.push(`המלצה ${n}: מופיע יום בשבוע או שעה ("${sch}") שאינם מפורסמים ב-llms.txt — מותר לחזור רק על מועד שכתוב שם, אסור להציע או להמציא מועד`);
+    }
     if (ctx.isPro) {
       const price = hasPriceAmount(`${free} ${line}`) ? "סכום כסף" : /החל\s+מ/.test(`${free} ${line}`) ? "החל מ" : null;
       if (price) problems.push(`המלצה ${n}: מופיע מחיר ("${price}") — באתר AI Lab Pro אין מחירים, אסור לכתוב מחיר, טווח מחירים או "החל מ"`);
