@@ -196,7 +196,12 @@ gtag('config', 'AW-18061574299');
         border: 1px dashed rgba(255,255,255,.26); background: rgba(255,255,255,.04);
     }
     .mobile-menu .m-adults a:active { background: rgba(255,255,255,.1); }
-    @media (min-width: 961px) and (max-width: 1140px) { .nav-links { gap: 18px; } .nav-more { padding-inline-start: 16px; } }
+    .nav-links > a, .nav-more-btn, .nav-cta { white-space: nowrap; }
+    @media (min-width: 961px) and (max-width: 1180px) {
+        .nav-inner { gap: 18px; }
+        .nav-links { gap: 15px; } .nav-links > a, .nav-more-btn { font-size: .9rem; }
+        .nav-more { padding-inline-start: 13px; } .nav-cta { padding: 11px 18px; font-size: .9rem; }
+    }
     /* ===== דסקטופ: "אי זכוכית צף" — הבר לא נוגע בקצוות, קפסולה מרחפת שמתכווצת בגלילה ===== */
     @media (min-width: 961px) {
         nav {
