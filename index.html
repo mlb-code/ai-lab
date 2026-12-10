@@ -164,7 +164,7 @@ gtag('config', 'AW-18061574299');
     .nav-cta:hover { background: var(--accent-deep); transform: translateY(-1px); }
     .nav-portal { background: transparent; border: 1.5px solid rgba(255,255,255,.26); }
     .nav-portal:hover { background: rgba(255,255,255,.08); border-color: var(--accent-bright); }
-    /* ===== "למבוגרים": פריט אחד בבר שנפתח לשני קישורים (שיעורים פרטיים ב-Starter, עסקים ב-Pro). 10.12.2026 ===== */
+    /* ===== "מבוגרים ועסקים": פריט אחד בבר שנפתח לשני קישורים (שיעורים פרטיים ב-Starter, עסקים ב-Pro). 10.12.2026 ===== */
     .nav-more { position: relative; display: inline-flex; align-items: center; padding-inline-start: 22px; border-inline-start: 1px solid rgba(255,255,255,.16); }
     .nav-more-btn {
         display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer;
@@ -189,8 +189,7 @@ gtag('config', 'AW-18061574299');
     .nav-links .nav-more-card a:hover { background: rgba(255,255,255,.09); }
     .nav-more-card a small { display: block; margin-top: 2px; font-weight: 500; font-size: .8rem; color: var(--on-night-soft); }
     /* מובייל: שורה אחת בתחתית רשימת התפריט, שני שבבים קטנים זה לצד זה (לא מוסיפה שתי שורות מלאות) */
-    .m-adults { width: min(480px, 100%); flex-shrink: 0; display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: var(--mm-gap, 7px); position: relative; z-index: 1; }
-    .m-adults > span { font-size: .78rem; font-weight: 600; color: rgba(226,229,255,.62); padding-inline: 4px 2px; white-space: nowrap; }
+    .m-adults { width: min(480px, 100%); flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--mm-gap, 7px); position: relative; z-index: 1; }
     .mobile-menu .m-adults a {
         display: block; text-align: center; padding: var(--mm-adult, 8px 8px); border-radius: 13px; white-space: nowrap;
         color: rgba(255,255,255,.9); text-decoration: none; font-weight: 600; font-size: var(--mm-adultfs, .84rem);
@@ -352,7 +351,7 @@ gtag('config', 'AW-18061574299');
         /* במסך נמוך במיוחד היהלום המצויר מוסתר — התווית לבדה עדיין פותחת את הסוכן */
         .m-gem .m-gem-core { display: none; }
     }
-    /* שורת "למבוגרים" (10.12.2026) מוסיפה שורה לתפריט: מדרגות ריווח צפופות יותר, כדי שהתפריט ימשיך להיכנס במסך אחד בכל גובה */
+    /* שורת "מבוגרים ועסקים" (10.12.2026) מוסיפה שורה לתפריט: מדרגות ריווח צפופות יותר, כדי שהתפריט ימשיך להיכנס במסך אחד בכל גובה */
     .mobile-menu { --mm-top: 74px; }
     @media (max-height: 845px) {
         .mobile-menu { --mm-top: 70px; --mm-bot: 14px; --mm-gem: 40px; --mm-gemgap: 6px; --mm-gemmb: 8px; --mm-gemfs: .79rem; --mm-gempad: 6px 15px;
@@ -2797,7 +2796,7 @@ gtag('config', 'AW-18061574299');
             <a href="#blog">בלוג</a>
             <a href="#faq">שאלות</a>
             <div class="nav-more" id="navMore">
-                <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="navMorePop">למבוגרים</button>
+                <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="navMorePop">מבוגרים ועסקים</button>
                 <div class="nav-more-pop" id="navMorePop">
                     <div class="nav-more-card">
                         <a href="https://starter.ai-lab.co.il/private/?utm_source=ailab&utm_medium=nav&utm_campaign=private-lessons" target="_blank" rel="noopener">שיעורים פרטיים ב-AI<small>למבוגרים, אחד על אחד בזום · AI Lab Starter</small></a>
@@ -2825,8 +2824,7 @@ gtag('config', 'AW-18061574299');
         <a class="mlink" href="#blog">בלוג</a>
         <a class="mlink" href="#faq">שאלות נפוצות</a>
     </div>
-    <div class="m-adults">
-        <span>למבוגרים:</span>
+    <div class="m-adults" aria-label="מבוגרים ועסקים">
         <a href="https://starter.ai-lab.co.il/private/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=private-lessons" target="_blank" rel="noopener">שיעורים פרטיים</a>
         <a href="https://pro.ai-lab.co.il/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=pro" target="_blank" rel="noopener">AI לעסקים</a>
     </div>
@@ -5111,7 +5109,7 @@ gtag('config', 'AW-18061574299');
 
     // ===== תפריט מובייל =====
     (function navMore(){
-        // "למבוגרים" בבר העליון. הפתיחה והסגירה מנוהלות כאן בלבד (מחלקה open), כדי שלחיצה על הכפתור תסגור באמת:
+        // "מבוגרים ועסקים" בבר העליון. הפתיחה והסגירה מנוהלות כאן בלבד (מחלקה open), כדי שלחיצה על הכפתור תסגור באמת:
         // ריחוף פותח, יציאה סוגרת, לחיצה מחליפה מצב, Escape ולחיצה בחוץ סוגרים.
         const box = document.getElementById('navMore'); if (!box) return;
         const btn = box.querySelector('.nav-more-btn');
