@@ -164,6 +164,40 @@ gtag('config', 'AW-18061574299');
     .nav-cta:hover { background: var(--accent-deep); transform: translateY(-1px); }
     .nav-portal { background: transparent; border: 1.5px solid rgba(255,255,255,.26); }
     .nav-portal:hover { background: rgba(255,255,255,.08); border-color: var(--accent-bright); }
+    /* ===== "למבוגרים": פריט אחד בבר שנפתח לשני קישורים (שיעורים פרטיים ב-Starter, עסקים ב-Pro). 10.12.2026 ===== */
+    .nav-more { position: relative; display: inline-flex; align-items: center; padding-inline-start: 22px; border-inline-start: 1px solid rgba(255,255,255,.16); }
+    .nav-more-btn {
+        display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; cursor: pointer;
+        color: var(--on-night-soft); font-family: inherit; font-weight: 600; font-size: .95rem; transition: color .2s;
+    }
+    .nav-more-btn::after { content: ""; width: 6px; height: 6px; border-left: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(-45deg); transition: transform .2s; }
+    .nav-more:hover .nav-more-btn, .nav-more:focus-within .nav-more-btn, .nav-more.open .nav-more-btn { color: var(--on-night); }
+    .nav-more.open .nav-more-btn::after, .nav-more:hover .nav-more-btn::after { transform: translateY(1px) rotate(135deg); }
+    .nav-more-pop {
+        position: absolute; top: 100%; inset-inline-end: -14px; padding-top: 16px; width: 268px;
+        opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity .18s, transform .18s, visibility .18s;
+    }
+    .nav-more:hover .nav-more-pop, .nav-more:focus-within .nav-more-pop, .nav-more.open .nav-more-pop { opacity: 1; visibility: visible; transform: none; }
+    .nav-more-card {
+        display: grid; gap: 4px; padding: 8px; border-radius: 20px;
+        background: linear-gradient(163deg, rgba(214,220,248,.12), rgba(140,148,198,.07)), rgba(14,18,48,.94);
+        border: 1px solid rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 22px 60px rgba(0,0,0,.5);
+        backdrop-filter: blur(24px) saturate(1.5); -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    }
+    .nav-links .nav-more-card a { display: block; padding: 11px 14px; border-radius: 14px; color: var(--on-night); font-size: .95rem; line-height: 1.35; }
+    .nav-links .nav-more-card a::after { display: none; }
+    .nav-links .nav-more-card a:hover { background: rgba(255,255,255,.09); }
+    .nav-more-card a small { display: block; margin-top: 2px; font-weight: 500; font-size: .8rem; color: var(--on-night-soft); }
+    /* מובייל: שורה אחת בתחתית רשימת התפריט, שני שבבים קטנים זה לצד זה (לא מוסיפה שתי שורות מלאות) */
+    .m-adults { width: min(480px, 100%); flex-shrink: 0; display: grid; grid-template-columns: auto 1fr 1fr; align-items: center; gap: var(--mm-gap, 7px); position: relative; z-index: 1; }
+    .m-adults > span { font-size: .78rem; font-weight: 600; color: rgba(226,229,255,.62); padding-inline: 4px 2px; white-space: nowrap; }
+    .mobile-menu .m-adults a {
+        display: block; text-align: center; padding: var(--mm-adult, 8px 8px); border-radius: 13px; white-space: nowrap;
+        color: rgba(255,255,255,.9); text-decoration: none; font-weight: 600; font-size: var(--mm-adultfs, .84rem);
+        border: 1px dashed rgba(255,255,255,.26); background: rgba(255,255,255,.04);
+    }
+    .mobile-menu .m-adults a:active { background: rgba(255,255,255,.1); }
+    @media (min-width: 961px) and (max-width: 1140px) { .nav-links { gap: 18px; } .nav-more { padding-inline-start: 16px; } }
     /* ===== דסקטופ: "אי זכוכית צף" — הבר לא נוגע בקצוות, קפסולה מרחפת שמתכווצת בגלילה ===== */
     @media (min-width: 961px) {
         nav {
@@ -318,6 +352,25 @@ gtag('config', 'AW-18061574299');
         /* במסך נמוך במיוחד היהלום המצויר מוסתר — התווית לבדה עדיין פותחת את הסוכן */
         .m-gem .m-gem-core { display: none; }
     }
+    /* שורת "למבוגרים" (10.12.2026) מוסיפה שורה לתפריט: מדרגות ריווח צפופות יותר, כדי שהתפריט ימשיך להיכנס במסך אחד בכל גובה */
+    .mobile-menu { --mm-top: 74px; }
+    @media (max-height: 845px) {
+        .mobile-menu { --mm-top: 70px; --mm-bot: 14px; --mm-gem: 40px; --mm-gemgap: 6px; --mm-gemmb: 8px; --mm-gemfs: .79rem; --mm-gempad: 6px 15px;
+            --mm-gap: 6px; --mm-link: 8.5px 16px; --mm-linkfs: .93rem; --mm-actmt: 11px; --mm-btn: 11px 22px; --mm-socmt: 9px; --mm-soc: 35px; }
+    }
+    @media (max-height: 790px) {
+        .mobile-menu { --mm-top: 66px; --mm-gem: 30px; --mm-gemmb: 6px; --mm-gap: 5px; --mm-link: 6.5px 15px; --mm-btn: 9.5px 20px; --mm-actmt: 9px; --mm-socmt: 8px; --mm-adult: 6px 6px; --mm-adultfs: .82rem; }
+    }
+    @media (max-height: 705px) {
+        .mobile-menu { --mm-top: 62px; --mm-bot: 10px; --mm-gem: 28px; --mm-gemgap: 5px; --mm-gemfs: .75rem; --mm-gempad: 5px 13px; --mm-gap: 4px; --mm-link: 6px 14px; --mm-linkfs: .89rem; --mm-btn: 8.5px 20px; --mm-actmt: 8px; --mm-socmt: 7px; --mm-soc: 32px; --mm-adult: 5px 6px; --mm-adultfs: .8rem; }
+    }
+    @media (max-height: 660px) {
+        .mobile-menu { --mm-top: 58px; --mm-gem: 20px; --mm-gap: 3px; --mm-link: 5px 14px; --mm-btn: 7.5px 19px; --mm-actmt: 6px; --mm-socmt: 6px; --mm-soc: 30px; --mm-adult: 4px 6px; }
+    }
+    @media (max-height: 606px) {
+        .mobile-menu { --mm-top: 54px; --mm-bot: 8px; --mm-gem: 0px; --mm-gemgap: 0px; --mm-gemmb: 5px; --mm-link: 4px 13px; --mm-linkfs: .85rem; --mm-btn: 7px 18px; --mm-actmt: 5px; --mm-socmt: 5px; --mm-soc: 27px; --mm-adult: 3.5px 6px; --mm-adultfs: .78rem; }
+    }
+    @media (max-height: 550px) { .mobile-menu { --mm-top: 50px; --mm-link: 3px 13px; --mm-btn: 6px 18px; } }
 
     /* ===== פס "איך זה עובד" — המסר שהלימודים בזום, מיד מתחת להירו ===== */
     .zbar { padding: 6px 0 4px; }
@@ -2743,6 +2796,15 @@ gtag('config', 'AW-18061574299');
             <a href="#community">קהילה</a>
             <a href="#blog">בלוג</a>
             <a href="#faq">שאלות</a>
+            <div class="nav-more" id="navMore">
+                <button type="button" class="nav-more-btn" aria-haspopup="true" aria-expanded="false" aria-controls="navMorePop">למבוגרים</button>
+                <div class="nav-more-pop" id="navMorePop">
+                    <div class="nav-more-card">
+                        <a href="https://starter.ai-lab.co.il/private/?utm_source=ailab&utm_medium=nav&utm_campaign=private-lessons" target="_blank" rel="noopener">שיעורים פרטיים ב-AI<small>למבוגרים, אחד על אחד בזום · AI Lab Starter</small></a>
+                        <a href="https://pro.ai-lab.co.il/?utm_source=ailab&utm_medium=nav&utm_campaign=pro" target="_blank" rel="noopener">AI לעסקים<small>סוכני AI, אוטומציות ומערכות · AI Lab Pro</small></a>
+                    </div>
+                </div>
+            </div>
         </div>
         <a href="https://my.ai-lab.co.il" class="nav-cta nav-portal">אזור אישי</a>
         <a href="https://my.ai-lab.co.il/join" class="nav-cta">הרשמה</a>
@@ -2762,6 +2824,11 @@ gtag('config', 'AW-18061574299');
         <a class="mlink" href="#community">קהילה</a>
         <a class="mlink" href="#blog">בלוג</a>
         <a class="mlink" href="#faq">שאלות נפוצות</a>
+    </div>
+    <div class="m-adults">
+        <span>למבוגרים:</span>
+        <a href="https://starter.ai-lab.co.il/private/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=private-lessons" target="_blank" rel="noopener">שיעורים פרטיים</a>
+        <a href="https://pro.ai-lab.co.il/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=pro" target="_blank" rel="noopener">AI לעסקים</a>
     </div>
     <div class="m-actions">
         <a href="https://my.ai-lab.co.il/join" class="btn btn-primary">הרשמה</a>
@@ -5043,6 +5110,15 @@ gtag('config', 'AW-18061574299');
     })();
 
     // ===== תפריט מובייל =====
+    (function navMore(){
+        // "למבוגרים" בבר העליון: נפתח בריחוף ובמקלדת (CSS), ובלחיצה/מגע דרך המחלקה open
+        const box = document.getElementById('navMore'); if (!box) return;
+        const btn = box.querySelector('.nav-more-btn');
+        const set = on => { box.classList.toggle('open', on); btn.setAttribute('aria-expanded', on ? 'true' : 'false'); };
+        btn.addEventListener('click', e => { e.stopPropagation(); set(!box.classList.contains('open')); });
+        document.addEventListener('click', e => { if (!box.contains(e.target)) set(false); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') { set(false); btn.blur(); } });
+    })();
     (function mobileMenu(){
         const burger = document.getElementById('burger');
         const menu = document.getElementById('mobileMenu');
