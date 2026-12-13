@@ -802,7 +802,7 @@ details.parents .p-body{padding:0 22px 20px; font-size:18px; line-height:1.7}
       }
       if(c.tool && c.tool.url){
         h += '<section class="card slides-cta"><span style="font-size:46px" aria-hidden="true">'+esc(c.tool.emoji || "🧰")+'</span><p><b>'+rich(c.tool.title || "כלי לשיעור")+'</b>'+(c.tool.text ? '<br>'+rich(c.tool.text) : '')+'</p>'+
-             '<a class="btn teal" href="'+esc(c.tool.url)+'" target="_blank" rel="noopener" style="text-decoration:none">'+esc(c.tool.button || "פתיחה ▶")+'</a></section>';
+             '<a class="btn teal" href="'+esc(c.tool.url)+'"'+(c.tool.download ? ' download="'+esc(c.tool.download)+'"' : ' target="_blank" rel="noopener"')+' style="text-decoration:none">'+esc(c.tool.button || "פתיחה ▶")+'</a></section>';
       }
       var vid = c.video && ytId(c.video.url);
       if(vid){
