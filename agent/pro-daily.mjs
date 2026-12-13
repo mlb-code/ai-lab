@@ -21,8 +21,9 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 try {
   const t = await token();
   const y = { startDate: "yesterday", endDate: "yesterday" }, w = { startDate: "7daysAgo", endDate: "yesterday" };
+  // 13.12.2026: cta_click אינו "שיחת היכרות" (אין כפתור כזה באתר): הוא נורה בכל לחיצה על קישור וואטסאפ (שנספרת גם כ-whatsapp_click), על קישור לטופס ועל פרויקט. לא מסכמים אותו עם whatsapp_click ולא מציגים כפניות.
   const EV = ["whatsapp_click", "generate_lead", "cta_click", "select_product", "calculator_use"];
-  const names = { whatsapp_click: "וואטסאפ", generate_lead: "טפסים (לידים)", cta_click: "שיחת היכרות", select_product: "בחירת מוצר", calculator_use: "מחשבון" };
+  const names = { whatsapp_click: "וואטסאפ", generate_lead: "טפסים (לידים)", cta_click: "לחיצות על כפתורים (כולל וואטסאפ; לא פניות)", select_product: "בחירת מוצר", calculator_use: "מחשבון" };
   const [ty, tw, evy, evw, src] = await Promise.all([
     report(t, { dateRanges: [y], metrics: [{ name: "sessions" }, { name: "totalUsers" }] }),
     report(t, { dateRanges: [w], metrics: [{ name: "sessions" }, { name: "totalUsers" }] }),
