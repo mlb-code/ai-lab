@@ -24,7 +24,7 @@ window.MIA_META = {
     { n: 3,  date: "2026-11-29", part: "computers", icon: "🗂️", title: "המשרד של מיה — קבצים ותיקיות" },
     { n: 4,  date: "2026-12-06", part: "computers", icon: "🌐", title: "איך עובד האינטרנט?" },
     { n: 5,  date: "2026-12-13", part: "computers", icon: "🎨", title: "מציירים את העסק — Paint ומשחקים" },
-    { n: 6,  date: "2026-12-20", part: "computers", icon: "📝", title: "כותבים כמו מקצוענים — מעבד תמלילים" },
+    { n: 6,  date: "2026-12-20", part: "computers", icon: "🔌", title: "מהטלפון למחשב — עם כבל ועם וואטסאפ" },
     { n: 7,  date: "2026-12-27", part: "computers", icon: "🧮", title: "כמה ארוויח? — גיליון אלקטרוני" },
     { n: 8,  date: "2027-01-03", part: "computers", icon: "🎨", title: "הפלייר שלי — עיצוב ותמונות" },
     { n: 9,  date: "2027-01-10", part: "computers", icon: "📊", title: "מציגים את העסק — מצגת" },
