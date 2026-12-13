@@ -47,7 +47,8 @@ def table(headers, rows):
 
 def ours(name):
     """קמפיין של AI Lab (ילדים או Pro) — לא פוסטים מקודמים של עסקים אחרים באותו חשבון."""
-    return "AI Lab" in name or name.startswith(("Pro", "ילדים"))
+    # 13.12.2026: קמפיינים של מכונת המודעות נקראים "מכונת מודעות · ..." (ילדים ונוער, Starter); בלי זה הוסתרו מהדוח
+    return "AI Lab" in name or name.startswith(("Pro", "ילדים", "מכונת מודעות"))
 
 
 def ads_block(summary):
