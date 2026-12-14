@@ -296,6 +296,22 @@ footer p{color:var(--muted); margin:0 0 16px}
   .pz-bottom .pz-btn{min-width:88px}
   .pz-stage{padding:20px 16px}
 }
+/* basic course — collapsed into one button */
+#baseCourse{margin-top:44px}
+.base-toggle{display:flex; align-items:center; gap:14px; width:100%; padding:16px 18px; cursor:pointer; color:var(--ink); text-align:start; font:inherit; border-color:rgba(139,141,255,.35)}
+.base-toggle:hover{border-color:var(--violet); background:rgba(139,141,255,.1)}
+.base-toggle:focus-visible{outline:3px solid var(--amber); outline-offset:3px}
+.bt-ic{flex:none; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; color:#0A0E27; background:linear-gradient(135deg,var(--cyan),var(--violet))}
+.bt-ic svg{width:22px; height:22px}
+.bt-text{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+.bt-kicker{font-size:12.5px; font-weight:700; letter-spacing:.6px; text-transform:uppercase; color:var(--violet)}
+.bt-title{font-family:var(--f-head); font-size:22px; line-height:1.2}
+.bt-sub{font-size:14.5px; color:var(--muted)}
+.bt-act{flex:none; display:flex; align-items:center; gap:6px; font-weight:700; font-size:14.5px; color:var(--cyan)}
+.bt-act svg{width:20px; height:20px; transition:transform .25s}
+.base-toggle[aria-expanded="true"] .bt-act svg{transform:rotate(180deg)}
+@media (max-width:560px){ .base-toggle{flex-wrap:wrap} .bt-act{width:100%; justify-content:center; padding-top:8px; border-top:1px solid var(--line)} .bt-title{font-size:19px} }
+
 /* advanced course */
 .course-chip{display:inline-block; margin-inline-start:10px; padding:3px 11px; border-radius:999px; font-size:13px; font-weight:700; vertical-align:middle; font-family:var(--f-body); background:rgba(77,214,232,.12); color:var(--cyan); border:1px solid rgba(77,214,232,.35)}
 .course-chip.done{background:rgba(139,141,255,.14); color:var(--violet); border-color:rgba(139,141,255,.4)}
@@ -424,12 +440,19 @@ footer p{color:var(--muted); margin:0 0 16px}
       </ul>
     </section>
 
-    <section aria-labelledby="journeyTitle">
-      <div class="journey-head">
-        <h2 id="journeyTitle"><span data-i18n="journey"></span><span class="course-chip done hidden" id="baseChip" data-i18n="baseChip"></span></h2>
-        <p data-i18n="journeySub"></p>
+    <section aria-labelledby="journeyTitle" id="baseCourse">
+      <button type="button" class="base-toggle panel" id="baseToggle" aria-expanded="false" aria-controls="baseWrap">
+        <span class="bt-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></span>
+        <span class="bt-text">
+          <span class="bt-kicker" data-i18n="baseKicker"></span>
+          <span class="bt-title" id="journeyTitle"><span data-i18n="journey"></span><span class="course-chip done hidden" id="baseChip" data-i18n="baseChip"></span></span>
+          <span class="bt-sub" data-i18n="journeySub"></span>
+        </span>
+        <span class="bt-act"><span id="baseToggleLbl"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+      </button>
+      <div id="baseWrap" hidden>
+        <ol class="journey" id="journey"></ol>
       </div>
-      <ol class="journey" id="journey"></ol>
     </section>
 
     <section aria-labelledby="journeyAdvTitle" id="advanced">
@@ -517,7 +540,7 @@ footer p{color:var(--muted); margin:0 0 16px}
       courseBase:"AI & Entrepreneurship", courseAdv:"Programming with AI",
       progAdv:function(d){return "Advanced course · "+d+" of 8 lessons completed"},
       doneAllTitle:"You finished both courses. You're a real builder!",
-      journeyAdv:"Programming with AI", advChip:"Advanced course", baseChip:"Completed ✓",
+      journeyAdv:"Programming with AI", advChip:"Advanced course", baseChip:"Completed ✓", baseKicker:"Your first course", baseShow:"Show lessons", baseHide:"Hide lessons",
       journeyAdvSub:"8 stops: your website gets a database, user accounts, live data, its own AI assistant — and a Demo Day.",
       copyPrompt:"Copy prompt", copied:"✔ Copied! Paste it in Claude",
       setupTitle:"Before lesson 1", setupSub:"A few things to get ready, so we can start right away:",
@@ -558,7 +581,7 @@ footer p{color:var(--muted); margin:0 0 16px}
       courseBase:"בינה מלאכותית ויזמות", courseAdv:"תכנות באמצעות AI",
       progAdv:function(d){return "קורס מתקדם · "+d+" מתוך 8 שיעורים הושלמו"},
       doneAllTitle:"סיימת את שני הקורסים. את בונה אמיתית!",
-      journeyAdv:"תכנות באמצעות AI", advChip:"קורס מתקדם", baseChip:"הושלם ✓",
+      journeyAdv:"תכנות באמצעות AI", advChip:"קורס מתקדם", baseChip:"הושלם ✓", baseKicker:"הקורס הראשון שלך", baseShow:"הצגת השיעורים", baseHide:"הסתרת השיעורים",
       journeyAdvSub:"8 תחנות: לאתר שלך יהיו מאגר נתונים, חשבונות משתמשים, מידע חי, עוזר AI משלו — ויום הדגמה.",
       copyPrompt:"העתקת הפרומפט", copied:"✔ הועתק! מדביקים ב-Claude",
       setupTitle:"לפני שיעור 1", setupSub:"כמה דברים להכין כדי שנוכל להתחיל מיד:",
@@ -702,6 +725,14 @@ footer p{color:var(--muted); margin:0 0 16px}
     openSet[i] = open; b.setAttribute("aria-expanded", String(open));
     panel.hidden = !open; b.querySelector("span").textContent = open ? t("close") : t("open");
   }
+  var baseOpen = null;
+  function setBaseOpen(open){
+    baseOpen = open;
+    document.getElementById("baseWrap").hidden = !open;
+    document.getElementById("baseToggle").setAttribute("aria-expanded", String(open));
+    document.getElementById("baseToggleLbl").textContent = open ? t("baseHide") : t("baseShow");
+  }
+  document.getElementById("baseToggle").addEventListener("click", function(){ setBaseOpen(!baseOpen); });
   document.getElementById("journey").addEventListener("click", onJourneyClick);
   document.getElementById("journeyAdv").addEventListener("click", onJourneyClick);
 
@@ -774,6 +805,7 @@ footer p{color:var(--muted); margin:0 0 16px}
     document.getElementById("progText").textContent = advPhase ? T[lang].progAdv(done) : T[lang].progText(done);
     document.querySelector(".hello .course").textContent = advPhase ? t("courseLineAdv") : t("courseLine");
     document.getElementById("baseChip").classList.toggle("hidden", !advPhase);
+    if(baseOpen === null) setBaseOpen(!advPhase); else document.getElementById("baseToggleLbl").textContent = baseOpen ? t("baseHide") : t("baseShow");
 
     // setup box only matters before lesson 1 ends
     document.getElementById("setup").classList.toggle("hidden", n >= END[0]);
