@@ -25,7 +25,7 @@ window.MIA_META = {
     { n: 4,  date: "2026-12-06", part: "computers", icon: "🌐", title: "איך עובד האינטרנט?" },
     { n: 5,  date: "2026-12-13", part: "computers", icon: "🎨", title: "מציירים את העסק — Paint ומשחקים" },
     { n: 6,  date: "2026-12-20", part: "computers", icon: "🔌", title: "מהטלפון למחשב — עם כבל ועם וואטסאפ" },
-    { n: 7,  date: "2026-12-27", part: "computers", icon: "📝", title: "כותבים כמו מקצוענים — המחירון ב-Word" },
+    { n: 7,  date: "2026-12-27", part: "ai", icon: "🤖", title: "פוגשים את הבינה המלאכותית — ChatGPT, Gemini ו-Claude" },
     { n: 8,  date: "2027-01-03", part: "computers", icon: "🧮", title: "כמה ארוויח? — גיליון אלקטרוני" },
     { n: 9,  date: "2027-01-10", part: "computers", icon: "🎨", title: "הפלייר שלי — עיצוב ותמונות" },
     { n: 10, date: "2027-01-17", part: "computers", icon: "📊", title: "מציגים את העסק — מצגת" },
