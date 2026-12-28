@@ -189,7 +189,7 @@ gtag('config', 'AW-18061574299');
     .nav-links .nav-more-card a:hover { background: rgba(255,255,255,.09); }
     .nav-more-card a small { display: block; margin-top: 2px; font-weight: 500; font-size: .8rem; color: var(--on-night-soft); }
     /* מובייל: שורה אחת בתחתית רשימת התפריט, שני שבבים קטנים זה לצד זה (לא מוסיפה שתי שורות מלאות) */
-    .m-adults { width: min(480px, 100%); flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--mm-gap, 7px); position: relative; z-index: 1; }
+    .m-adults { width: min(480px, 100%); flex-shrink: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: var(--mm-gap, 7px); position: relative; z-index: 1; }
     .mobile-menu .m-adults a {
         display: block; text-align: center; padding: var(--mm-adult, 8px 8px); border-radius: 13px; white-space: nowrap;
         color: rgba(255,255,255,.9); text-decoration: none; font-weight: 600; font-size: var(--mm-adultfs, .84rem);
@@ -2806,6 +2806,7 @@ gtag('config', 'AW-18061574299');
                     <div class="nav-more-card">
                         <a href="https://starter.ai-lab.co.il/private/?utm_source=ailab&utm_medium=nav&utm_campaign=private-lessons" target="_blank" rel="noopener">שיעורים פרטיים ב-AI<small>למבוגרים, אחד על אחד בזום · AI Lab Starter</small></a>
                         <a href="https://pro.ai-lab.co.il/?utm_source=ailab&utm_medium=nav&utm_campaign=pro" target="_blank" rel="noopener">AI לעסקים<small>סוכני AI, אוטומציות ומערכות · AI Lab Pro</small></a>
+                        <a href="https://news.ai-lab.co.il/?utm_source=ailab&utm_medium=nav&utm_campaign=news" target="_blank" rel="noopener">חדשות AI בעברית<small>סוכני AI כותבים ובודקים, כל טענה עם מקור · news.ailab</small></a>
                     </div>
                 </div>
             </div>
@@ -2832,6 +2833,7 @@ gtag('config', 'AW-18061574299');
     <div class="m-adults" aria-label="מבוגרים ועסקים">
         <a href="https://starter.ai-lab.co.il/private/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=private-lessons" target="_blank" rel="noopener">שיעורים פרטיים</a>
         <a href="https://pro.ai-lab.co.il/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=pro" target="_blank" rel="noopener">AI לעסקים</a>
+        <a href="https://news.ai-lab.co.il/?utm_source=ailab&utm_medium=mobile-menu&utm_campaign=news" target="_blank" rel="noopener">חדשות AI</a>
     </div>
     <div class="m-actions">
         <a href="https://my.ai-lab.co.il/join" class="btn btn-primary">הרשמה</a>
@@ -3544,6 +3546,11 @@ gtag('config', 'AW-18061574299');
                 <span class="fs-eyebrow">לעסקים</span>
                 <span class="fs-title">AI Lab <b>PRO</b></span>
                 <span class="fs-sub">סוכני AI, אוטומציות ומערכות לעסק שלך <span class="arr">←</span></span>
+            </a>
+            <a class="foot-starter" href="https://news.ai-lab.co.il" target="_blank" rel="noopener" style="margin-top:12px">
+                <span class="fs-eyebrow">חדשות AI בעברית</span>
+                <span class="fs-title">AI Lab <b>NEWS</b></span>
+                <span class="fs-sub">סוכני AI כותבים ובודקים, כל טענה עם מקור <span class="arr">←</span></span>
             </a>
         </div>
         <div class="foot-col">

@@ -48,6 +48,7 @@
 - [המשימה שלנו](https://ai-lab.co.il/mission.html) — החזון של AI Lab
 - [קהילת הוואטסאפ](https://ai-lab.co.il/community.html) — קבוצה חינמית עם טיפים ועדכונים על כלי AI
 - [קורס למבוגרים — AI Lab Starter](https://starter.ai-lab.co.il/)
+- [news.ailab — חדשות AI בעברית](https://news.ai-lab.co.il/) — חדר חדשות של סוכני AI מבית AI Lab: כל טענה עם מקור, וכל כתבה מציגה מי כתב ומי בדק
 
 ## בלוג — מדריכים בעברית על בינה מלאכותית
 - [עולם ה-AI — כל המאמרים](https://ai-lab.co.il/blog/)
