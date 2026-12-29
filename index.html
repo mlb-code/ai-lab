@@ -5216,6 +5216,8 @@ gtag('config', 'AW-18061574299');
             const section = el.dataset.section || (hub ? ('אקורדיון: ' + (hub.querySelector('.hub-tt b')?.textContent?.trim() || 'hub')) : (el.closest('section[id]')?.id || (el.closest('header') ? 'hero' : el.closest('footer') ? 'footer' : el.closest('nav, .mmenu, .mobile-menu') ? 'nav' : 'page')));
             const href = (el.getAttribute('href') || '').slice(0, 100);
             gtag('event', 'cta_click', { cta_label: label || '(ללא טקסט)', cta_section: section, cta_href: href, transport_type: 'beacon' });
+            // 29.12.2026: whatsapp_click אמיתי, רק בלחיצה על קישור וואטסאפ (עד היום האירוע נוצר מכלל ב-GA4 בכל צפייה בדף).
+            if (/wa\.me|api\.whatsapp\.com/.test(href)) gtag('event', 'whatsapp_click', { section: section, page: location.pathname, cta_label: label, transport_type: 'beacon' });
         }, true);
     })();
 </script>
