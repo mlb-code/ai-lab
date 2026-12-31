@@ -33,7 +33,7 @@
     document.getElementById('c').textContent=code;
     document.getElementById('b').onclick=function(){navigator.clipboard.writeText(code).then(function(){document.getElementById('m').textContent='הועתק ✓';});};
   } else if(err){
-    el.innerHTML='<h1 class="err">החיבור לא הושלם</h1><p>'+(desc||err)+'</p><p>אפשר לסגור את הדף ולנסות שוב.</p>';
+    el.innerHTML='<h1 class="err">החיבור לא הושלם</h1><p id="e"></p><p>אפשר לסגור את הדף ולנסות שוב.</p>';document.getElementById('e').textContent=(desc||err);
   } else {
     el.innerHTML='<h1>דף חיבור לטיקטוק</h1><p>הדף הזה משמש את צוות AI Lab לחיבור חשבון הטיקטוק לכלי הפרסום הפנימי. אין כאן תוכן לגולשים.</p>';
   }
