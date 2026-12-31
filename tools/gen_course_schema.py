@@ -6,6 +6,11 @@
 הסקריפט מחלץ את המערך (דרך node), בונה ItemList של אובייקטי Course,
 ומחליף את הבלוק בין הסמנים COURSE-SCHEMA:START / COURSE-SCHEMA:END ב-index.html.
 
+מאותו מערך נוצרת גם רשימת הקורסים הסטטית שבתוך <div id="decks"> (בין הסמנים
+COURSE-STATIC:START / COURSE-STATIC:END): שם, גיל, מחיר, מועד פתיחה, גודל קבוצה וקישור הרשמה,
+כדי שקורא בלי JavaScript (סוכני AI, curl) יקבל את אותם פרטים. בדפדפן הרשימה מוסתרת
+וה-JS מרוקן את #decks לפני שהוא בונה את החפיסות, כך שאין שינוי נראה.
+
 הרצה:   python3 tools/gen_course_schema.py            # כותב ל-index.html
         python3 tools/gen_course_schema.py --check    # רק בודק שהבלוק מעודכן (יציאה 1 אם לא)
         python3 tools/gen_course_schema.py --print    # מדפיס את ה-JSON בלבד
@@ -26,7 +31,10 @@ END = "<!-- COURSE-SCHEMA:END -->"
 
 SITE = "https://ai-lab.co.il"
 ORG_ID = SITE + "/#org"
-ENROLL_URL = "https://my.ai-lab.co.il/courses"
+ENROLL_URL = "https://my.ai-lab.co.il/courses"   # מפת הקורסים: כל הקבוצות והמקומות הפנויים
+JOIN_URL = "https://my.ai-lab.co.il/join"        # הרשמה: פתיחת חשבון הורה
+STATIC_START = "<!-- COURSE-STATIC:START (נוצר אוטומטית מ-tools/gen_course_schema.py — לא לערוך ידנית) -->"
+STATIC_END = "<!-- COURSE-STATIC:END -->"
 INSTRUCTOR = {"@type": "Person", "name": "מאיר לביא", "url": "https://www.linkedin.com/in/meirlavi"}
 TZ = "Asia/Jerusalem"
 WEEKS = 8
@@ -213,6 +221,50 @@ def render_block(schema: dict) -> str:
     return f'{START}\n    <script type="application/ld+json">\n{js}\n    </script>\n    {END}'
 
 
+def esc(s: str) -> str:
+    return (s or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+# אותן תוויות סטטוס שמוצגות בכרטיסים (STATUS ב-index.html)
+STATUS_HE = {"open": "ההרשמה פתוחה", "first": "מחזור ראשון בקרוב", "soon": "בקרוב"}
+
+
+def static_item(co: dict) -> str:
+    """שורה אחת לקורס, מאותם שדות שהכרטיס ב-JS מציג (גיל, מספר מפגשים, מחיר, מועד, כפתור)."""
+    name = clean(co["name"])
+    parts = [f"גיל {clean(co.get('age'))}, קבוצות נפרדות לפי גיל",
+             f"{clean(co.get('count') or '8 מפגשים')} חיים בזום",
+             "עד 5 תלמידים בקבוצה"]
+    if co.get("prereq"):
+        parts.append(clean(co["prereq"]))
+    line = f"<strong>{esc(name)}</strong>: {esc(clean(co.get('tag')))} " + esc(", ".join(parts)) + "."
+    has_cta = co.get("status") == "open" or co.get("price")   # כמו ctaFor ב-index.html
+    if co.get("price"):
+        line += f" מחיר: {esc(clean(co['price']))}."
+        if co.get("extra") and not co.get("extraFree"):
+            line += f" נדרש בנוסף: {esc(clean(co['extra']))}"
+    if co.get("start"):
+        line += f" {esc(clean(co['start']))}."
+    elif has_cta:
+        line += f" {STATUS_HE.get(co.get('status'), 'בקרוב')}."
+    else:
+        line += " נפתח בקרוב."
+    if has_cta:
+        from urllib.parse import quote
+        href = f"{ENROLL_URL}/{quote(co['slug'], safe='')}" if co.get("slug") else JOIN_URL
+        line += f' <a href="{href}">פרטים והרשמה: {esc(name)}</a>'
+    return f"<li>{line}</li>"
+
+
+def render_static(courses: list) -> str:
+    items = "\n".join(static_item(c) for c in courses)
+    return (f'{STATIC_START}\n<div class="decks-static">\n'
+            f'<p>הקורסים של AI Lab לילדים ונוער: מפגשים חיים בזום, פעם בשבוע, כשעה כל מפגש, עד 5 תלמידים בקבוצת גיל.</p>\n'
+            f'<ul>\n{items}\n</ul>\n'
+            f'<p><a href="{JOIN_URL}">הרשמה</a> · <a href="{ENROLL_URL}">כל הקבוצות והמקומות הפנויים</a></p>\n'
+            f'</div>\n{STATIC_END}')
+
+
 def main():
     html = INDEX.read_text(encoding="utf-8")
     courses = extract_courses(html)
@@ -233,16 +285,24 @@ def main():
         sys.exit(f"לא נמצאו הסמנים {START!r} / {END!r} ב-index.html")
     new_html = pat.sub(lambda _: block, html, count=1)
 
+    static = render_static(courses)
+    if "חינם" in static or "ללא עלות" in static:
+        sys.exit("הרשימה הסטטית מכילה 'חינם' / 'ללא עלות' — לתקן את המקור לפני כתיבה")
+    spat = re.compile(re.escape(STATIC_START) + r".*?" + re.escape(STATIC_END), re.S)
+    if not spat.search(new_html):
+        sys.exit(f"לא נמצאו הסמנים {STATIC_START!r} / {STATIC_END!r} ב-index.html")
+    new_html = spat.sub(lambda _: static, new_html, count=1)
+
     if "--check" in sys.argv:
         if new_html != html:
-            sys.exit("סכמת הקורסים ב-index.html אינה מעודכנת — להריץ python3 tools/gen_course_schema.py")
-        print("סכמת הקורסים מעודכנת.")
+            sys.exit("סכמת הקורסים או הרשימה הסטטית ב-index.html אינן מעודכנות — להריץ python3 tools/gen_course_schema.py")
+        print("סכמת הקורסים והרשימה הסטטית מעודכנות.")
         return
     if new_html == html:
         print("אין שינוי.")
         return
     INDEX.write_text(new_html, encoding="utf-8")
-    print(f"נכתבו {len(schema['itemListElement'])} קורסים לסכמה ב-index.html ({len(block):,} תווים).")
+    print(f"נכתבו {len(schema['itemListElement'])} קורסים לסכמה ו-{len(courses)} לרשימה הסטטית ב-index.html ({len(block):,} תווים).")
 
 
 if __name__ == "__main__":

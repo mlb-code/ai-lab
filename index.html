@@ -1384,6 +1384,8 @@ gtag('config', 'AW-18061574299');
     .cat-head p { color: var(--ink-soft); font-size: .97rem; margin-top: 6px; }
 
     .decks { display: flex; justify-content: center; gap: 22px; flex-wrap: wrap; margin-bottom: 14px; }
+    /* רשימת קורסים סטטית לקוראים בלי JS (סוכני AI): מוסתרת בדפדפן, ה-JS מוחק אותה ובונה את החפיסות */
+    .decks-static { display: none; }
     .deck {
         position: relative; width: 156px; border: 0; cursor: pointer;
         border-radius: 18px; padding: 19px 13px 15px;
@@ -2758,7 +2760,7 @@ gtag('config', 'AW-18061574299');
         {
           "@type": "RegisterAction",
           "name": "הרשמה לקורס",
-          "target": { "@type": "EntryPoint", "urlTemplate": "https://my.ai-lab.co.il/courses", "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"], "inLanguage": "he" },
+          "target": { "@type": "EntryPoint", "urlTemplate": "https://my.ai-lab.co.il/join", "actionPlatform": ["https://schema.org/DesktopWebPlatform", "https://schema.org/MobileWebPlatform"], "inLanguage": "he" },
           "object": { "@id": "https://ai-lab.co.il/#courses-list" }
         },
         {
@@ -2784,6 +2786,8 @@ gtag('config', 'AW-18061574299');
     </script>
     <!-- COURSE-SCHEMA:END -->
     <script src="/clarity.js" defer></script>
+    <!-- בלי JavaScript: מציגים את רשימת הקורסים הסטטית ואת המקטעים שמתגלים בגלילה -->
+    <noscript><style>.decks-static { display: block; width: 100%; min-width: 0; box-sizing: border-box; padding: 0 14px; text-align: right; color: #E8EAF6; line-height: 1.7; } .decks-static a { color: #9FE8F0; } .decks-static li { margin-bottom: 8px; } .reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
 
@@ -3348,7 +3352,7 @@ gtag('config', 'AW-18061574299');
                 </details>
                 <details>
                     <summary>איך משלמים?</summary>
-                    <div class="faq-a">הכל דרך <a href="https://my.ai-lab.co.il/register">האזור האישי של ההורים</a>: בוחרים לילד קורס וקבוצה, ומשלמים בדף סליקה מאובטח בכרטיס אשראי, Apple Pay, Google Pay או ביט. מיד אחרי התשלום האזור האישי של הילד נפתח, וההורה מקבל אישור במייל.</div>
+                    <div class="faq-a">הכל דרך <a href="https://my.ai-lab.co.il/join">האזור האישי של ההורים</a>: בוחרים לילד קורס וקבוצה, ומשלמים בדף סליקה מאובטח בכרטיס אשראי, Apple Pay, Google Pay או ביט. מיד אחרי התשלום האזור האישי של הילד נפתח, וההורה מקבל אישור במייל.</div>
                 </details>
             </div>
             <div class="faq-cta reveal">
@@ -3394,7 +3398,24 @@ gtag('config', 'AW-18061574299');
                     <h3>מה מתאים לילד שלך?</h3>
                     <p>לחצו על חפיסה — והקלפים שלה נפרשים. כל קלף נפתח לסילבוס המלא.</p>
                 </div>
-                <div class="decks" id="decks"></div>
+                <div class="decks" id="decks"><!-- COURSE-STATIC:START (נוצר אוטומטית מ-tools/gen_course_schema.py — לא לערוך ידנית) -->
+<div class="decks-static">
+<p>הקורסים של AI Lab לילדים ונוער: מפגשים חיים בזום, פעם בשבוע, כשעה כל מפגש, עד 5 תלמידים בקבוצת גיל.</p>
+<ul>
+<li><strong>בינה מלאכותית ויזמות</strong>: מקימים מיזם אמיתי ובונים לו אתר ראשון עם AI — נקודת הפתיחה של כל תלמיד במרכז. גיל 9+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה. מחיר: 990 ₪. נדרש בנוסף: מנוי Claude Pro (כ-20 דולר לחודש), נרכש על ידי ההורה ישירות מ-Anthropic. לא כלול במחיר הקורס. מתחילים 4.1.2027, בימים ב׳ או ג׳. <a href="https://my.ai-lab.co.il/courses/%D7%99%D7%96%D7%9E%D7%95%D7%AA">פרטים והרשמה: בינה מלאכותית ויזמות</a></li>
+<li><strong>יצירת סרטונים ב-AI</strong>: מפיקים סרטונים אמיתיים עם כלי ה-AI החדשים — כולל עולם יוצרי התוכן. גיל 10+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה. מחיר: 1,290 ₪. נדרש בנוסף: מנוי Google Flow (כ-20 דולר לחודש), נרכש על ידי ההורה ישירות מגוגל. לא כלול במחיר הקורס. מחזור ראשון בקרוב. <a href="https://my.ai-lab.co.il/courses/%D7%99%D7%A6%D7%99%D7%A8%D7%AA-%D7%A1%D7%A8%D7%98%D7%95%D7%A0%D7%99%D7%9D-%D7%91-AI">פרטים והרשמה: יצירת סרטונים ב-AI</a></li>
+<li><strong>שיווק</strong>: הופכים מיזם למותג: עיצוב, מיתוג וקמפיין אמיתי ראשון. גיל 10+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה. נפתח בקרוב.</li>
+<li><strong>מוזיקה והפקה ב-AI</strong>: כותבים, מפיקים ומוציאים שיר אמיתי — מהמילים ועד העטיפה. גיל 9+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה. נפתח בקרוב.</li>
+<li><strong>עמידה מול קהל ופיצ'ינג</strong>: הופכים פחד במה לכוח — ומסיימים בדמו-דיי אמיתי מול קהל. גיל 10+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה. נפתח בקרוב.</li>
+<li><strong>כסף חכם עם AI</strong>: מבוא לשוק ההון וחשיבה ביקורתית על כסף — בסימולציה, בלי סיכון. גיל 12+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה. מחיר: 1,190 ₪. בקרוב. <a href="https://my.ai-lab.co.il/courses/%D7%9B%D7%A1%D7%A3-%D7%95%D7%97%D7%A9%D7%99%D7%91%D7%94-%D7%A4%D7%99%D7%A0%D7%A0%D7%A1%D7%99%D7%AA">פרטים והרשמה: כסף חכם עם AI</a></li>
+<li><strong>תכנות באמצעות AI</strong>: הקורס המתקדם: Vibe Coding אמיתי עם Claude Code ו-GitHub — בונים מערכת שלמה, לא רק אתר. גיל 11+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה, אחרי קורס בסיס. מחיר: 1,290 ₪. נדרש בנוסף: מנוי Claude Pro (כ-20 דולר לחודש), נרכש על ידי ההורה ישירות מ-Anthropic. לא כלול במחיר הקורס. מתחילים 6.1.2027, ביום ד׳ ב-17:00. <a href="https://my.ai-lab.co.il/courses/%D7%AA%D7%9B%D7%A0%D7%95%D7%AA-%D7%91%D7%90%D7%9E%D7%A6%D7%A2%D7%95%D7%AA-AI">פרטים והרשמה: תכנות באמצעות AI</a></li>
+<li><strong>צוות סוכני AI</strong>: הרמה שאחרי המתקדם: לא סוכן אחד — צוות שלם שעובד בשבילך מסביב לשעון. גיל 12+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה, אחרי תכנות ב-AI. נפתח בקרוב.</li>
+<li><strong>סרטונים 2 — &quot;האולפן&quot;</strong>: מסרטון בודד להפקה שלמה: מיני-סדרה ועבודה ללקוח אמיתי. גיל 10+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה, אחרי סרטונים ב-AI. נפתח בקרוב.</li>
+<li><strong>השקעות ושוק ההון לנוער</strong>: ההמשך של כסף חכם עם AI — לומדים שוק ההון בגובה העיניים. תוכן לימודי בלבד, לא ייעוץ השקעות. גיל 13+, קבוצות נפרדות לפי גיל, 8 מפגשים חיים בזום, עד 5 תלמידים בקבוצה, אחרי כסף חכם עם AI. נפתח בקרוב.</li>
+</ul>
+<p><a href="https://my.ai-lab.co.il/join">הרשמה</a> · <a href="https://my.ai-lab.co.il/courses">כל הקבוצות והמקומות הפנויים</a></p>
+</div>
+<!-- COURSE-STATIC:END --></div>
                 <div class="fan-stage" id="fanStage"></div>
             </div>
         </div>
@@ -3758,6 +3779,7 @@ gtag('config', 'AW-18061574299');
             { id: 'stage',  em: '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:0px;flex-shrink:0;color:#fff"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>', label: 'במה והשפעה',     c1: '#F59E0B', c2: '#F43F5E', glow: 'rgba(245,158,11,.4)' }
         ];
         const decksEl = document.getElementById('decks'), stage = document.getElementById('fanStage');
+        decksEl.textContent = ''; // מוחקים את הרשימה הסטטית (לקוראים בלי JS) לפני בניית החפיסות
         const byCat = id => COURSES.map((co, i) => ({ co, i })).filter(x => (x.co.cat || []).includes(id));
 
         const deckBtns = DECKS.map(d => {
