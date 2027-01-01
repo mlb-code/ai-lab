@@ -1,10 +1,16 @@
 {
-  "month": "2026-12",
-  "report": "agent/geo/reports/דוח-GEO-2026-12.md",
-  "summary": "agent/geo/results/2026-12/summary.json",
-  "generatedAt": "2026-12-02T02:01:44.118Z",
-  "mentionRate": 0.375,
-  "totalCost": 2.197,
+  "month": "2027-01",
+  "measuredEngines": [
+    "anthropic"
+  ],
+  "failedEngines": [
+    "gemini"
+  ],
+  "report": "agent/geo/reports/דוח-GEO-2027-01.md",
+  "summary": "agent/geo/results/2027-01/summary.json",
+  "generatedAt": "2027-01-01T05:48:44.433Z",
+  "mentionRate": 0.2222222222222222,
+  "totalCost": 1.637,
   "missingKeys": [
     "perplexity",
     "xai"
