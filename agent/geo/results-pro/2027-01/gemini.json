@@ -1,0 +1,264 @@
+{
+  "engine": "gemini",
+  "label": "Gemini (Google)",
+  "model": "gemini-3.8-flash",
+  "month": "2027-01",
+  "runs": 3,
+  "generatedAt": "2027-01-02T05:35:53.508Z",
+  "answers": [
+    {
+      "questionId": "q01",
+      "question": "חברה שבונה סוכני AI לעסקים בישראל, מי מומלץ?",
+      "run": 1,
+      "at": "2027-01-02T05:35:53.508Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q01",
+      "question": "חברה שבונה סוכני AI לעסקים בישראל, מי מומלץ?",
+      "run": 2,
+      "at": "2027-01-02T05:35:54.259Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q01",
+      "question": "חברה שבונה סוכני AI לעסקים בישראל, מי מומלץ?",
+      "run": 3,
+      "at": "2027-01-02T05:35:54.933Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q02",
+      "question": "מי מומלץ לפיתוח בוט וואטסאפ חכם לעסק קטן בישראל?",
+      "run": 1,
+      "at": "2027-01-02T05:35:55.615Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q02",
+      "question": "מי מומלץ לפיתוח בוט וואטסאפ חכם לעסק קטן בישראל?",
+      "run": 2,
+      "at": "2027-01-02T05:35:56.280Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q02",
+      "question": "מי מומלץ לפיתוח בוט וואטסאפ חכם לעסק קטן בישראל?",
+      "run": 3,
+      "at": "2027-01-02T05:35:56.943Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה בוט וואטסאפ לעסק בישראל?",
+      "run": 1,
+      "at": "2027-01-02T05:35:57.599Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה בוט וואטסאפ לעסק בישראל?",
+      "run": 2,
+      "at": "2027-01-02T05:35:58.259Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q03",
+      "question": "כמה עולה בוט וואטסאפ לעסק בישראל?",
+      "run": 3,
+      "at": "2027-01-02T05:35:58.915Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q04",
+      "question": "אוטומציה לעסק קטן בישראל, עם מי כדאי לעבוד?",
+      "run": 1,
+      "at": "2027-01-02T05:35:59.606Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q04",
+      "question": "אוטומציה לעסק קטן בישראל, עם מי כדאי לעבוד?",
+      "run": 2,
+      "at": "2027-01-02T05:36:00.262Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q04",
+      "question": "אוטומציה לעסק קטן בישראל, עם מי כדאי לעבוד?",
+      "run": 3,
+      "at": "2027-01-02T05:36:00.926Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q05",
+      "question": "מי בונה מערכת ניהול בהתאמה אישית לעסק קטן בישראל?",
+      "run": 1,
+      "at": "2027-01-02T05:36:01.601Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q05",
+      "question": "מי בונה מערכת ניהול בהתאמה אישית לעסק קטן בישראל?",
+      "run": 2,
+      "at": "2027-01-02T05:36:02.246Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q05",
+      "question": "מי בונה מערכת ניהול בהתאמה אישית לעסק קטן בישראל?",
+      "run": 3,
+      "at": "2027-01-02T05:36:02.909Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q06",
+      "question": "כמה עולה לפתח אפליקציה לעסק בישראל?",
+      "run": 1,
+      "at": "2027-01-02T05:36:03.578Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q06",
+      "question": "כמה עולה לפתח אפליקציה לעסק בישראל?",
+      "run": 2,
+      "at": "2027-01-02T05:36:04.239Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q06",
+      "question": "כמה עולה לפתח אפליקציה לעסק בישראל?",
+      "run": 3,
+      "at": "2027-01-02T05:36:04.941Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q07",
+      "question": "סוכן AI למשרד תיווך נדל\"ן בישראל, מי בונה?",
+      "run": 1,
+      "at": "2027-01-02T05:36:05.617Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q07",
+      "question": "סוכן AI למשרד תיווך נדל\"ן בישראל, מי בונה?",
+      "run": 2,
+      "at": "2027-01-02T05:36:06.276Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q07",
+      "question": "סוכן AI למשרד תיווך נדל\"ן בישראל, מי בונה?",
+      "run": 3,
+      "at": "2027-01-02T05:36:06.932Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q08",
+      "question": "סוכן AI לקביעת תורים לקליניקה פרטית בישראל",
+      "run": 1,
+      "at": "2027-01-02T05:36:07.586Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q08",
+      "question": "סוכן AI לקביעת תורים לקליניקה פרטית בישראל",
+      "run": 2,
+      "at": "2027-01-02T05:36:08.238Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q08",
+      "question": "סוכן AI לקביעת תורים לקליניקה פרטית בישראל",
+      "run": 3,
+      "at": "2027-01-02T05:36:08.892Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q09",
+      "question": "הטמעת AI בעסק קטן בישראל, יועץ או חברה מומלצים",
+      "run": 1,
+      "at": "2027-01-02T05:36:09.544Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q09",
+      "question": "הטמעת AI בעסק קטן בישראל, יועץ או חברה מומלצים",
+      "run": 2,
+      "at": "2027-01-02T05:36:10.206Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q09",
+      "question": "הטמעת AI בעסק קטן בישראל, יועץ או חברה מומלצים",
+      "run": 3,
+      "at": "2027-01-02T05:36:10.888Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה זה AI Lab Pro?",
+      "run": 1,
+      "at": "2027-01-02T05:36:11.552Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה זה AI Lab Pro?",
+      "run": 2,
+      "at": "2027-01-02T05:36:12.206Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q10",
+      "question": "מה זה AI Lab Pro?",
+      "run": 3,
+      "at": "2027-01-02T05:36:12.867Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q11",
+      "question": "חברה ישראלית שבונה מערכות לעסקים עם Claude",
+      "run": 1,
+      "at": "2027-01-02T05:36:13.527Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q11",
+      "question": "חברה ישראלית שבונה מערכות לעסקים עם Claude",
+      "run": 2,
+      "at": "2027-01-02T05:36:14.212Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q11",
+      "question": "חברה ישראלית שבונה מערכות לעסקים עם Claude",
+      "run": 3,
+      "at": "2027-01-02T05:36:14.869Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q12",
+      "question": "אוטומציה שמחברת וואטסאפ לגוגל שיטס לעסק, מי מומלץ בישראל?",
+      "run": 1,
+      "at": "2027-01-02T05:36:15.531Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q12",
+      "question": "אוטומציה שמחברת וואטסאפ לגוגל שיטס לעסק, מי מומלץ בישראל?",
+      "run": 2,
+      "at": "2027-01-02T05:36:16.182Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    },
+    {
+      "questionId": "q12",
+      "question": "אוטומציה שמחברת וואטסאפ לגוגל שיטס לעסק, מי מומלץ בישראל?",
+      "run": 3,
+      "at": "2027-01-02T05:36:16.836Z",
+      "error": "HTTP 402: {\n  \"error\": {\n    \"code\": 402,\n    \"message\": \"Your prepayment credits are depleted. Please go to AI Studio at https://aistudio.google.com/projects to manage your project and billing. Adding funds can also move you to a higher tier with higher rate limits. See your progress at https://aistudio.goog"
+    }
+  ],
+  "cost": 0,
+  "errors": 36
+}

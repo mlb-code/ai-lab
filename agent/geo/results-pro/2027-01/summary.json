@@ -1,0 +1,2048 @@
+{
+  "month": "2027-01",
+  "generatedAt": "2027-01-02T05:52:18.049Z",
+  "runsPerQuestion": 3,
+  "engines": {
+    "gemini": {
+      "label": "Gemini (Google)",
+      "model": "gemini-3.8-flash",
+      "runs": 0,
+      "errors": 36,
+      "fatal": null,
+      "state": "failed",
+      "failReason": "שגיאת API (HTTP 402): HTTP 402: { \"error\": { \"code\": 402, \"message\": \"Your prepayment credits are depl",
+      "mentionedRuns": 0,
+      "mentionRate": 0,
+      "questionsWith": 0,
+      "questionsTotal": 12,
+      "citedRuns": 0,
+      "seenInResultsRuns": 0,
+      "searchedRuns": 0,
+      "avgPosition": null,
+      "firstPlaceRuns": 0,
+      "cost": 0,
+      "byQuestion": {
+        "q01": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q02": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q03": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q04": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q05": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q06": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q07": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q08": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q09": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q10": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q11": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q12": {
+          "runs": 0,
+          "mentioned": 0,
+          "bestPosition": 99
+        }
+      }
+    },
+    "anthropic": {
+      "label": "Claude (Anthropic)",
+      "model": "claude-sonnet-5",
+      "runs": 36,
+      "errors": 0,
+      "fatal": null,
+      "state": "ok",
+      "failReason": null,
+      "mentionedRuns": 3,
+      "mentionRate": 0.08333333333333333,
+      "questionsWith": 1,
+      "questionsTotal": 12,
+      "citedRuns": 0,
+      "seenInResultsRuns": 0,
+      "searchedRuns": 28,
+      "avgPosition": 1,
+      "firstPlaceRuns": 3,
+      "cost": 2.3124,
+      "byQuestion": {
+        "q01": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q02": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q03": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q04": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q05": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q06": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q07": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q08": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q09": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q10": {
+          "runs": 3,
+          "mentioned": 3,
+          "bestPosition": 1
+        },
+        "q11": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        },
+        "q12": {
+          "runs": 3,
+          "mentioned": 0,
+          "bestPosition": 99
+        }
+      }
+    }
+  },
+  "measuredEngines": [
+    "anthropic"
+  ],
+  "missingKeys": [
+    "perplexity",
+    "xai"
+  ],
+  "overall": {
+    "runs": 36,
+    "mentionedRuns": 3,
+    "mentionRate": 0.08333333333333333,
+    "questionsWith": 1,
+    "questionsTotal": 12,
+    "citedRuns": 0
+  },
+  "competitors": [
+    {
+      "id": "automaziot",
+      "name": "אוטומציות AI",
+      "answers": 7,
+      "questions": [
+        "q02",
+        "q07",
+        "q08",
+        "q09",
+        "q12"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 2
+    },
+    {
+      "id": "stsiconic",
+      "name": "STSICONIC",
+      "answers": 6,
+      "questions": [
+        "q01",
+        "q04",
+        "q08",
+        "q11"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 3
+    },
+    {
+      "id": "achiya",
+      "name": "Achiya Automation",
+      "answers": 6,
+      "questions": [
+        "q02",
+        "q03",
+        "q08",
+        "q12"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 1
+    },
+    {
+      "id": "optimate",
+      "name": "Optimate",
+      "answers": 2,
+      "questions": [
+        "q01",
+        "q02"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 2
+    },
+    {
+      "id": "smartbizz",
+      "name": "SmartBizz",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 0
+    },
+    {
+      "id": "doctorai",
+      "name": "DoctorAI",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ],
+      "engines": [
+        "anthropic"
+      ],
+      "aheadOfUs": 0
+    }
+  ],
+  "discovered": [
+    {
+      "name": "nativai.co.il",
+      "kind": "domain",
+      "answers": 7,
+      "questions": [
+        "q01",
+        "q02",
+        "q03",
+        "q04",
+        "q11"
+      ]
+    },
+    {
+      "name": "focus-crm.co.il",
+      "kind": "domain",
+      "answers": 6,
+      "questions": [
+        "q02",
+        "q03"
+      ]
+    },
+    {
+      "name": "sound-check.co.il",
+      "kind": "domain",
+      "answers": 5,
+      "questions": [
+        "q02",
+        "q03",
+        "q08"
+      ]
+    },
+    {
+      "name": "Meta",
+      "kind": "org",
+      "answers": 5,
+      "questions": [
+        "q02",
+        "q03",
+        "q08",
+        "q12"
+      ]
+    },
+    {
+      "name": "yossilevi.co.il",
+      "kind": "domain",
+      "answers": 5,
+      "questions": [
+        "q03",
+        "q04"
+      ]
+    },
+    {
+      "name": "ckdigital360.co.il",
+      "kind": "domain",
+      "answers": 5,
+      "questions": [
+        "q04",
+        "q12"
+      ]
+    },
+    {
+      "name": "studio-pro.co.il",
+      "kind": "domain",
+      "answers": 4,
+      "questions": [
+        "q03",
+        "q09"
+      ]
+    },
+    {
+      "name": "npcoding.co.il",
+      "kind": "domain",
+      "answers": 4,
+      "questions": [
+        "q06",
+        "q11"
+      ]
+    },
+    {
+      "name": "sfb.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "red-ghost.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "vibrate.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "Zoye",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "WATI",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "bestai.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q02",
+        "q08"
+      ]
+    },
+    {
+      "name": "Vibrate",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q02",
+        "q08"
+      ]
+    },
+    {
+      "name": "ocw.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "connectop.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "evpweb.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q04",
+        "q12"
+      ]
+    },
+    {
+      "name": "velolinx.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q04",
+        "q08"
+      ]
+    },
+    {
+      "name": "wizzo.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "next-tech.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "givatayimplus.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "appdevelopment.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "voops.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "digiapps.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "rotel.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "media-deal.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q07",
+        "q11"
+      ]
+    },
+    {
+      "name": "AI Lab Pro",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q10"
+      ]
+    },
+    {
+      "name": "AI Lab Pro 360",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q10"
+      ]
+    },
+    {
+      "name": "AI Labs Pro",
+      "kind": "org",
+      "answers": 3,
+      "questions": [
+        "q10"
+      ]
+    },
+    {
+      "name": "wwcrm.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "muladigital.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "agentskills.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "autocal.co.il",
+      "kind": "domain",
+      "answers": 3,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "3ai.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q01",
+        "q11"
+      ]
+    },
+    {
+      "name": "aihebrew.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "aibuddy.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q01",
+        "q09"
+      ]
+    },
+    {
+      "name": "Gambot",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "360dialog",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q02",
+        "q12"
+      ]
+    },
+    {
+      "name": "stra.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "oweb.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "globalsms.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "ManyChat",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "TaskMe",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "mumble.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q03",
+        "q08"
+      ]
+    },
+    {
+      "name": "aiterra.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q03",
+        "q08"
+      ]
+    },
+    {
+      "name": "fullness.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q03",
+        "q08"
+      ]
+    },
+    {
+      "name": "mybusiness.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q03",
+        "q08"
+      ]
+    },
+    {
+      "name": "alma-ai.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "ab-sync.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "expert.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "scalex.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "thecyborg.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "basecrm.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "twise.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "digivici.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "Priority",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "businessautomation.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q04",
+        "q12"
+      ]
+    },
+    {
+      "name": "Rivhit",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q04",
+        "q05"
+      ]
+    },
+    {
+      "name": "misterbit.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "cardudis.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "webitnow.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "nadlancrm.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "dnamedia.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "infinityfinance.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Deal360",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "RealOffice.AI",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Nadlan CRM",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "eSelf AI",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "prospira.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "clinic-ai.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "dotcome.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "waza.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "tiffulit.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "PlexiMe",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Prospira",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "DotCome",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Waza",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "pc.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q08",
+        "q11"
+      ]
+    },
+    {
+      "name": "Twilio",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q08",
+        "q12"
+      ]
+    },
+    {
+      "name": "letsai.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q09",
+        "q11"
+      ]
+    },
+    {
+      "name": "CloudZone",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Abra",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "AllCloud",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "mendy-media.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "hawkdigital.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "orday.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "smartsend.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "waam-it.co.il",
+      "kind": "domain",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Orday",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "SmartSend",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "WAAM-it (בלאסטר)",
+      "kind": "org",
+      "answers": 2,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "voiceagents.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "seoagency.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "digital-office.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "AI21 Labs",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "NiCE",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "Wonderful",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "AI BUDDY",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "Clutch",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q01"
+      ]
+    },
+    {
+      "name": "lynxbe.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "capterra.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "AllChat",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "OCTBOT",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "Lynxbe",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "CommBox",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "Signals",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "Automatix",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "WBsender",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q02"
+      ]
+    },
+    {
+      "name": "taskme.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "גמבוט",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q03"
+      ]
+    },
+    {
+      "name": "digitalix.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "optimally.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "Zapier",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "Make",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "n8n",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "Monday.com",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "Zoho CRM",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "חשבונית ירוקה",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "iCount",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q04"
+      ]
+    },
+    {
+      "name": "Priority Software",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q05"
+      ]
+    },
+    {
+      "name": "igates.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "mrmake.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "sys-tech.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "simple-web.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "sgo.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "level-app.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q06"
+      ]
+    },
+    {
+      "name": "Madlan",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Infinity Finance",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Media-Deal",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "matchi.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "geo-israel.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Matchi",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "BrokerCRM",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Madlan (Localize)",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "Yad2 (Yadata)",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q07"
+      ]
+    },
+    {
+      "name": "clinic-ai",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "ebnlaw.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "alaw.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "wblaw.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "ai4law.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "weblaw.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "spike.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "GreenAPI",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Google",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Microsoft",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Medesk",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Simple Office",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Dynamics",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "רשות הגנת הפרטיות",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "Clinic-AI",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q08"
+      ]
+    },
+    {
+      "name": "funder.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "netanelai.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "משרד הכלכלה והתעשייה",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "הסוכנות לעסקים קטנים ובינוניים",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "לשכת המסחר",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "התאחדות התעשיינים",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "רשות החדשנות",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "משרד הכלכלה",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "קשר עסקי",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q09"
+      ]
+    },
+    {
+      "name": "Autometa",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q10"
+      ]
+    },
+    {
+      "name": "anthropic-il.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "jvo.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Anthropic",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Decart",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Amazon Bedrock",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "voicenter.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "gadgety.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "NATIV-AI",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "E3E Technologies",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "lever.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "e-shop.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "course.data-pulse.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "benai.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "datamind.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "3AI (AIAIAI)",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "LEVER",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Orchestra-Labs",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "e-shop.co.il",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "DataPulse",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "benai.co.il",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Irregular",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "Brandlight",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q11"
+      ]
+    },
+    {
+      "name": "ChatBot IL",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "ryse.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "lixfix.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Mendy Media",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Hawk Digital",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "loryads.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "triggerword.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "bizing.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "smartup.co.il",
+      "kind": "domain",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "GREEN-API",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Vonage",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "אינפורו (InforU)",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "Autocal",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "wwcrm",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    },
+    {
+      "name": "businessautomation",
+      "kind": "org",
+      "answers": 1,
+      "questions": [
+        "q12"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "אתר ישראלי אחר",
+      "count": 161,
+      "hosts": [
+        [
+          "focus-crm.co.il",
+          12
+        ],
+        [
+          "wizzo.co.il",
+          10
+        ],
+        [
+          "bestai.co.il",
+          8
+        ],
+        [
+          "ckdigital360.co.il",
+          8
+        ],
+        [
+          "yossilevi.co.il",
+          6
+        ],
+        [
+          "givatayimplus.co.il",
+          6
+        ]
+      ]
+    },
+    {
+      "kind": "אתר זר אחר",
+      "count": 73,
+      "hosts": [
+        [
+          "ai-lab-pro.com",
+          6
+        ],
+        [
+          "jpost.com",
+          5
+        ],
+        [
+          "zoye.io",
+          4
+        ],
+        [
+          "danaiapp.org",
+          4
+        ],
+        [
+          "realoffice.ai",
+          3
+        ],
+        [
+          "plexi.me",
+          3
+        ]
+      ]
+    },
+    {
+      "kind": "אתר מתחרה",
+      "count": 34,
+      "hosts": [
+        [
+          "automaziot.ai",
+          13
+        ],
+        [
+          "achiya-automation.com",
+          8
+        ],
+        [
+          "stsiconic.com",
+          5
+        ],
+        [
+          "doctorai.co.il",
+          5
+        ],
+        [
+          "optimate.co.il",
+          2
+        ],
+        [
+          "smartbizz.co.il",
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "אתר חדשות",
+      "count": 7,
+      "hosts": [
+        [
+          "themarker.com",
+          6
+        ],
+        [
+          "en.globes.co.il",
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "רשת חברתית / כללי",
+      "count": 4,
+      "hosts": [
+        [
+          "youtube.com",
+          4
+        ]
+      ]
+    },
+    {
+      "kind": "מוסד ישראלי (אקדמיה/ממשל/עמותה)",
+      "count": 3,
+      "hosts": [
+        [
+          "horizon.org.il",
+          2
+        ],
+        [
+          "govextra.gov.il",
+          1
+        ]
+      ]
+    },
+    {
+      "kind": "ויקיפדיה",
+      "count": 1,
+      "hosts": [
+        [
+          "en.wikipedia.org",
+          1
+        ]
+      ]
+    }
+  ],
+  "ourPages": {},
+  "totalCost": 2.409,
+  "stoppedForBudget": false,
+  "budget": 5,
+  "accuracy": {
+    "status": "ok",
+    "reason": "",
+    "answersTotal": 3,
+    "answersChecked": 3,
+    "engines": [
+      "anthropic"
+    ],
+    "counts": {
+      "correct": 0,
+      "wrong": 0,
+      "unverifiable": 0
+    },
+    "claims": [],
+    "dropped": 0,
+    "model": "claude-haiku-5-5",
+    "checkedAt": "2027-01-02T05:52:43.635Z"
+  }
+}
